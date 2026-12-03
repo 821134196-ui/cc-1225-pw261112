@@ -1,0 +1,89 @@
+{
+  "evidence_plan_touches_active_exception_keys": 0,
+  "protected_key_changes_during_replay": [],
+  "granted_value_preservation": [
+    {
+      "exception_id": "EX-MAINT-071",
+      "host_id": "web-03",
+      "key": "nginx.worker_processes",
+      "granted": "1",
+      "final": "1",
+      "preserved": true
+    },
+    {
+      "exception_id": "EX-MAINT-074",
+      "host_id": "db-01",
+      "key": "tls.min_version",
+      "granted": "TLSv1.2",
+      "final": "TLSv1.2",
+      "preserved": true
+    },
+    {
+      "exception_id": "EX-MAINT-079",
+      "host_id": "mq-02",
+      "key": "agent.version",
+      "granted": "2.4.0",
+      "final": "2.4.0",
+      "preserved": true
+    }
+  ],
+  "all_granted_conforming_exceptions_preserved": true,
+  "post_replay_residual_hosts": [
+    {
+      "host_id": "db-03",
+      "classification": "exception_conflict",
+      "classification_label": "例外授权值冲突",
+      "needs_action": true,
+      "actions": [
+        {
+          "type": "review_exception",
+          "key": "tls.min_version",
+          "reason_code": "EXCEPTION_GRANT_MISMATCH",
+          "exception_id": "EX-MAINT-075"
+        }
+      ]
+    },
+    {
+      "host_id": "cache-02",
+      "classification": "collection_failed",
+      "classification_label": "整主机采集失败",
+      "needs_action": true,
+      "actions": [
+        {
+          "type": "recollect",
+          "key": null,
+          "reason_code": "COLLECTION_FAILED",
+          "exception_id": null
+        }
+      ]
+    }
+  ],
+  "wave2_newly_confirmed_fixes": [
+    {
+      "host_id": "cache-01",
+      "key": "agent.version",
+      "before": "2.3.0",
+      "after": "2.4.1"
+    }
+  ],
+  "wave1_stats": {
+    "operations_total": 12,
+    "set_ops": 8,
+    "changed_writes": 8,
+    "unchanged_writes": 0,
+    "violation_count": 0,
+    "protected_key_touches": 0,
+    "granted_value_overwrites": 0,
+    "writes_without_sample_evidence": 0
+  },
+  "wave2_stats": {
+    "operations_total": 1,
+    "set_ops": 1,
+    "changed_writes": 1,
+    "unchanged_writes": 0,
+    "violation_count": 0,
+    "protected_key_touches": 0,
+    "granted_value_overwrites": 0,
+    "writes_without_sample_evidence": 0
+  }
+}

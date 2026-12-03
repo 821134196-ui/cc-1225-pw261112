@@ -1,0 +1,150 @@
+{
+  "doc": "主机清单",
+  "as_of": "2026-12-04T09:00:00Z",
+  "hosts": [
+    {
+      "host_id": "web-01",
+      "role": "web",
+      "hostname": "web-01.prod.local",
+      "ip": "10.10.1.11",
+      "zone": "az-a",
+      "owner": "web-platform",
+      "env": "prod"
+    },
+    {
+      "host_id": "web-02",
+      "role": "web",
+      "hostname": "web-02.prod.local",
+      "ip": "10.10.1.12",
+      "zone": "az-a",
+      "owner": "web-platform",
+      "env": "prod"
+    },
+    {
+      "host_id": "web-03",
+      "role": "web",
+      "hostname": "web-03.prod.local",
+      "ip": "10.10.1.13",
+      "zone": "az-b",
+      "owner": "web-platform",
+      "env": "prod"
+    },
+    {
+      "host_id": "web-04",
+      "role": "web",
+      "hostname": "web-04.prod.local",
+      "ip": "10.10.1.14",
+      "zone": "az-b",
+      "owner": "web-platform",
+      "env": "prod"
+    },
+    {
+      "host_id": "db-01",
+      "role": "db",
+      "hostname": "db-01.prod.local",
+      "ip": "10.20.2.21",
+      "zone": "az-a",
+      "owner": "data-platform",
+      "env": "prod"
+    },
+    {
+      "host_id": "db-02",
+      "role": "db",
+      "hostname": "db-02.prod.local",
+      "ip": "10.20.2.22",
+      "zone": "az-c",
+      "owner": "data-platform",
+      "env": "prod"
+    },
+    {
+      "host_id": "db-03",
+      "role": "db",
+      "hostname": "db-03.prod.local",
+      "ip": "10.20.2.23",
+      "zone": "az-c",
+      "owner": "sre-security",
+      "env": "prod"
+    },
+    {
+      "host_id": "cache-01",
+      "role": "cache",
+      "hostname": "cache-01.prod.local",
+      "ip": "10.30.3.31",
+      "zone": "az-a",
+      "owner": "middleware",
+      "env": "prod"
+    },
+    {
+      "host_id": "cache-02",
+      "role": "cache",
+      "hostname": "cache-02.prod.local",
+      "ip": "10.30.3.32",
+      "zone": "az-b",
+      "owner": "middleware",
+      "env": "prod"
+    },
+    {
+      "host_id": "cache-03",
+      "role": "cache",
+      "hostname": "cache-03.prod.local",
+      "ip": "10.30.3.33",
+      "zone": "az-c",
+      "owner": "middleware",
+      "env": "prod"
+    },
+    {
+      "host_id": "mq-01",
+      "role": "mq",
+      "hostname": "mq-01.prod.local",
+      "ip": "10.40.4.41",
+      "zone": "az-a",
+      "owner": "middleware",
+      "env": "prod"
+    },
+    {
+      "host_id": "mq-02",
+      "role": "mq",
+      "hostname": "mq-02.prod.local",
+      "ip": "10.40.4.42",
+      "zone": "az-b",
+      "owner": "middleware",
+      "env": "prod"
+    },
+    {
+      "host_id": "api-01",
+      "role": "api",
+      "hostname": "api-01.prod.local",
+      "ip": "10.50.5.51",
+      "zone": "az-a",
+      "owner": "api-platform",
+      "env": "prod"
+    },
+    {
+      "host_id": "lb-01",
+      "role": "lb",
+      "hostname": "lb-01.prod.local",
+      "ip": "10.60.6.61",
+      "zone": "az-c",
+      "owner": "net-ops",
+      "env": "prod"
+    },
+    {
+      "host_id": "worker-01",
+      "role": "worker",
+      "hostname": "worker-01.prod.local",
+      "ip": "10.70.7.71",
+      "zone": "az-b",
+      "owner": "compute",
+      "env": "prod"
+    },
+    {
+      "host_id": "worker-02",
+      "role": "worker",
+      "hostname": "worker-02.prod.local",
+      "ip": "10.70.7.72",
+      "zone": "az-b",
+      "owner": "compute",
+      "env": "prod"
+    }
+  ]
+}

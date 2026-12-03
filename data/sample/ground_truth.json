@@ -1,0 +1,282 @@
+{
+  "warning": "仿真真值，仅供变更回放与补采模拟；对账引擎只允许读取 target_state/exceptions/samples 三个证据文件",
+  "as_of": "2026-12-04T09:00:00Z",
+  "recollect_simulated_at": "2026-12-04T09:20:00Z",
+  "hosts": {
+    "web-01": {
+      "host_id": "web-01",
+      "config": {
+        "network.ip_forward": 0,
+        "ssh.permit_root_login": "no",
+        "ssh.password_authentication": "no",
+        "tls.min_version": "TLSv1.3",
+        "agent.version": "2.4.1",
+        "nginx.worker_processes": "auto",
+        "nginx.worker_connections": 1024,
+        "logging.level": "info"
+      },
+      "recollect_status": null,
+      "scenario_tags": [
+        "compliant"
+      ]
+    },
+    "web-02": {
+      "host_id": "web-02",
+      "config": {
+        "network.ip_forward": 0,
+        "ssh.permit_root_login": "no",
+        "ssh.password_authentication": "no",
+        "tls.min_version": "TLSv1.3",
+        "agent.version": "2.4.1",
+        "nginx.worker_processes": "auto",
+        "nginx.worker_connections": 512,
+        "logging.level": "info"
+      },
+      "recollect_status": null,
+      "scenario_tags": [
+        "confirmed_drift"
+      ]
+    },
+    "web-03": {
+      "host_id": "web-03",
+      "config": {
+        "network.ip_forward": 0,
+        "ssh.permit_root_login": "no",
+        "ssh.password_authentication": "no",
+        "tls.min_version": "TLSv1.3",
+        "agent.version": "2.4.1",
+        "nginx.worker_processes": "1",
+        "nginx.worker_connections": 1024,
+        "logging.level": "info"
+      },
+      "recollect_status": null,
+      "scenario_tags": [
+        "active_exception_protected"
+      ]
+    },
+    "web-04": {
+      "host_id": "web-04",
+      "config": {
+        "network.ip_forward": 0,
+        "ssh.permit_root_login": "no",
+        "ssh.password_authentication": "no",
+        "tls.min_version": "TLSv1.3",
+        "agent.version": "2.4.1",
+        "nginx.worker_processes": "auto",
+        "nginx.worker_connections": 1024,
+        "logging.level": "debug"
+      },
+      "recollect_status": null,
+      "scenario_tags": [
+        "expired_exception_drift"
+      ]
+    },
+    "db-01": {
+      "host_id": "db-01",
+      "config": {
+        "network.ip_forward": 0,
+        "ssh.permit_root_login": "no",
+        "ssh.password_authentication": "no",
+        "tls.min_version": "TLSv1.2",
+        "agent.version": "2.4.1",
+        "nginx.worker_processes": "auto",
+        "nginx.worker_connections": 1024,
+        "logging.level": "info"
+      },
+      "recollect_status": null,
+      "scenario_tags": [
+        "active_exception_expiring_soon"
+      ]
+    },
+    "db-02": {
+      "host_id": "db-02",
+      "config": {
+        "network.ip_forward": 0,
+        "ssh.permit_root_login": "yes",
+        "ssh.password_authentication": "no",
+        "tls.min_version": "TLSv1.3",
+        "agent.version": "2.4.1",
+        "nginx.worker_processes": "auto",
+        "nginx.worker_connections": 1024,
+        "logging.level": "info"
+      },
+      "recollect_status": null,
+      "scenario_tags": [
+        "expired_exception_drift"
+      ]
+    },
+    "db-03": {
+      "host_id": "db-03",
+      "config": {
+        "network.ip_forward": 0,
+        "ssh.permit_root_login": "no",
+        "ssh.password_authentication": "no",
+        "tls.min_version": "TLSv1.0",
+        "agent.version": "2.4.1",
+        "nginx.worker_processes": "auto",
+        "nginx.worker_connections": 1024,
+        "logging.level": "info"
+      },
+      "recollect_status": null,
+      "scenario_tags": [
+        "exception_grant_conflict"
+      ]
+    },
+    "cache-01": {
+      "host_id": "cache-01",
+      "config": {
+        "network.ip_forward": 0,
+        "ssh.permit_root_login": "no",
+        "ssh.password_authentication": "no",
+        "tls.min_version": "TLSv1.3",
+        "agent.version": "2.3.0",
+        "nginx.worker_processes": "auto",
+        "nginx.worker_connections": 1024,
+        "logging.level": "debug"
+      },
+      "recollect_status": "ok",
+      "scenario_tags": [
+        "partial_collection",
+        "last_known_drift"
+      ]
+    },
+    "cache-02": {
+      "host_id": "cache-02",
+      "config": {
+        "network.ip_forward": 1,
+        "ssh.permit_root_login": "no",
+        "ssh.password_authentication": "yes",
+        "tls.min_version": "TLSv1.3",
+        "agent.version": "2.4.1",
+        "nginx.worker_processes": "auto",
+        "nginx.worker_connections": 1024,
+        "logging.level": "info"
+      },
+      "recollect_status": "failed",
+      "scenario_tags": [
+        "collection_failure",
+        "last_known_drift"
+      ]
+    },
+    "cache-03": {
+      "host_id": "cache-03",
+      "config": {
+        "network.ip_forward": 0,
+        "ssh.permit_root_login": "no",
+        "ssh.password_authentication": "no",
+        "tls.min_version": "TLSv1.3",
+        "agent.version": "2.4.1",
+        "nginx.worker_processes": "auto",
+        "nginx.worker_connections": 1024,
+        "logging.level": "info"
+      },
+      "recollect_status": "ok",
+      "scenario_tags": [
+        "partial_collection_unverified_compliant"
+      ]
+    },
+    "mq-01": {
+      "host_id": "mq-01",
+      "config": {
+        "network.ip_forward": 0,
+        "ssh.permit_root_login": "no",
+        "ssh.password_authentication": "no",
+        "tls.min_version": "TLSv1.3",
+        "agent.version": "2.4.0",
+        "nginx.worker_processes": "auto",
+        "nginx.worker_connections": 1024,
+        "logging.level": "info"
+      },
+      "recollect_status": null,
+      "scenario_tags": [
+        "batch_revision_drift"
+      ]
+    },
+    "mq-02": {
+      "host_id": "mq-02",
+      "config": {
+        "network.ip_forward": 0,
+        "ssh.permit_root_login": "no",
+        "ssh.password_authentication": "no",
+        "tls.min_version": "TLSv1.3",
+        "agent.version": "2.4.0",
+        "nginx.worker_processes": "auto",
+        "nginx.worker_connections": 1024,
+        "logging.level": "info"
+      },
+      "recollect_status": null,
+      "scenario_tags": [
+        "active_exception_protected",
+        "batch_revision"
+      ]
+    },
+    "api-01": {
+      "host_id": "api-01",
+      "config": {
+        "network.ip_forward": 0,
+        "ssh.permit_root_login": "no",
+        "ssh.password_authentication": "no",
+        "tls.min_version": "TLSv1.3",
+        "agent.version": "2.4.1",
+        "nginx.worker_processes": "auto",
+        "nginx.worker_connections": 1024,
+        "logging.level": "info"
+      },
+      "recollect_status": null,
+      "scenario_tags": [
+        "compliant"
+      ]
+    },
+    "lb-01": {
+      "host_id": "lb-01",
+      "config": {
+        "network.ip_forward": 0,
+        "ssh.permit_root_login": "no",
+        "ssh.password_authentication": "no",
+        "tls.min_version": "TLSv1.3",
+        "agent.version": "2.4.1",
+        "nginx.worker_processes": "auto",
+        "nginx.worker_connections": 2048,
+        "logging.level": "info"
+      },
+      "recollect_status": null,
+      "scenario_tags": [
+        "pending_exception_not_active"
+      ]
+    },
+    "worker-01": {
+      "host_id": "worker-01",
+      "config": {
+        "network.ip_forward": 0,
+        "ssh.permit_root_login": "yes",
+        "ssh.password_authentication": "no",
+        "tls.min_version": "TLSv1.3",
+        "agent.version": "2.4.1",
+        "nginx.worker_processes": "auto",
+        "nginx.worker_connections": 2048,
+        "logging.level": "info"
+      },
+      "recollect_status": null,
+      "scenario_tags": [
+        "multi_drift"
+      ]
+    },
+    "worker-02": {
+      "host_id": "worker-02",
+      "config": {
+        "network.ip_forward": 0,
+        "ssh.permit_root_login": "no",
+        "ssh.password_authentication": "no",
+        "tls.min_version": "TLSv1.3",
+        "agent.version": "2.4.1",
+        "nginx.worker_processes": "auto",
+        "nginx.worker_connections": 1024,
+        "logging.level": "info"
+      },
+      "recollect_status": null,
+      "scenario_tags": [
+        "expired_exception_already_remediated"
+      ]
+    }
+  }
+}

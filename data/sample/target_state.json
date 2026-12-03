@@ -1,0 +1,93 @@
+{
+  "doc": "目标状态（期望配置）与修订历史；对账时按 effective_at 折叠修订",
+  "as_of": "2026-12-04T09:00:00Z",
+  "key_catalog": [
+    {
+      "key": "network.ip_forward",
+      "type": "int",
+      "target": 0,
+      "baseline": 0,
+      "description": "内核 IPv4 转发开关"
+    },
+    {
+      "key": "ssh.permit_root_login",
+      "type": "str",
+      "target": "no",
+      "baseline": "no",
+      "description": "SSH 是否允许 root 直接登录"
+    },
+    {
+      "key": "ssh.password_authentication",
+      "type": "str",
+      "target": "no",
+      "baseline": "no",
+      "description": "SSH 是否允许密码认证"
+    },
+    {
+      "key": "tls.min_version",
+      "type": "str",
+      "target": "TLSv1.3",
+      "baseline": "TLSv1.2",
+      "description": "TLS 最低协议版本"
+    },
+    {
+      "key": "agent.version",
+      "type": "str",
+      "target": "2.4.1",
+      "baseline": "2.4.0",
+      "description": "配置代理 agent 版本"
+    },
+    {
+      "key": "nginx.worker_processes",
+      "type": "str",
+      "target": "auto",
+      "baseline": "auto",
+      "description": "Nginx worker 进程数"
+    },
+    {
+      "key": "nginx.worker_connections",
+      "type": "int",
+      "target": 1024,
+      "baseline": 1024,
+      "description": "Nginx 单个 worker 最大连接数"
+    },
+    {
+      "key": "logging.level",
+      "type": "str",
+      "target": "info",
+      "baseline": "info",
+      "description": "服务日志级别"
+    }
+  ],
+  "revisions": [
+    {
+      "revision_id": "rev-baseline-20261101",
+      "effective_at": "2026-11-01T00:00:00Z",
+      "kind": "baseline",
+      "title": "目标状态基线（2026-11 版）",
+      "operator": "config-catalog",
+      "changes": {
+        "network.ip_forward": 0,
+        "ssh.permit_root_login": "no",
+        "ssh.password_authentication": "no",
+        "tls.min_version": "TLSv1.2",
+        "agent.version": "2.4.0",
+        "nginx.worker_processes": "auto",
+        "nginx.worker_connections": 1024,
+        "logging.level": "info"
+      }
+    },
+    {
+      "revision_id": "rev-batch-20261203-tls-agent",
+      "effective_at": "2026-12-03T00:00:00Z",
+      "kind": "batch",
+      "title": "批量修订：全站 TLS 最低版本升至 TLSv1.3、配置代理升至 2.4.1",
+      "operator": "release-bot",
+      "scope": "fleet",
+      "changes": {
+        "tls.min_version": "TLSv1.3",
+        "agent.version": "2.4.1"
+      }
+    }
+  ]
+}

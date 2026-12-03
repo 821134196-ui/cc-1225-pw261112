@@ -1,0 +1,162 @@
+{
+  "web-01": {
+    "network.ip_forward": 0,
+    "ssh.permit_root_login": "no",
+    "ssh.password_authentication": "no",
+    "tls.min_version": "TLSv1.3",
+    "agent.version": "2.4.1",
+    "nginx.worker_processes": "auto",
+    "nginx.worker_connections": 1024,
+    "logging.level": "info"
+  },
+  "web-02": {
+    "network.ip_forward": 0,
+    "ssh.permit_root_login": "no",
+    "ssh.password_authentication": "no",
+    "tls.min_version": "TLSv1.3",
+    "agent.version": "2.4.1",
+    "nginx.worker_processes": "auto",
+    "nginx.worker_connections": 1024,
+    "logging.level": "info"
+  },
+  "web-03": {
+    "network.ip_forward": 0,
+    "ssh.permit_root_login": "no",
+    "ssh.password_authentication": "no",
+    "tls.min_version": "TLSv1.3",
+    "agent.version": "2.4.1",
+    "nginx.worker_processes": "auto",
+    "nginx.worker_connections": 1024,
+    "logging.level": "info"
+  },
+  "web-04": {
+    "network.ip_forward": 0,
+    "ssh.permit_root_login": "no",
+    "ssh.password_authentication": "no",
+    "tls.min_version": "TLSv1.3",
+    "agent.version": "2.4.1",
+    "nginx.worker_processes": "auto",
+    "nginx.worker_connections": 1024,
+    "logging.level": "info"
+  },
+  "db-01": {
+    "network.ip_forward": 0,
+    "ssh.permit_root_login": "no",
+    "ssh.password_authentication": "no",
+    "tls.min_version": "TLSv1.3",
+    "agent.version": "2.4.1",
+    "nginx.worker_processes": "auto",
+    "nginx.worker_connections": 1024,
+    "logging.level": "info"
+  },
+  "db-02": {
+    "network.ip_forward": 0,
+    "ssh.permit_root_login": "no",
+    "ssh.password_authentication": "no",
+    "tls.min_version": "TLSv1.3",
+    "agent.version": "2.4.1",
+    "nginx.worker_processes": "auto",
+    "nginx.worker_connections": 1024,
+    "logging.level": "info"
+  },
+  "db-03": {
+    "network.ip_forward": 0,
+    "ssh.permit_root_login": "no",
+    "ssh.password_authentication": "no",
+    "tls.min_version": "TLSv1.3",
+    "agent.version": "2.4.1",
+    "nginx.worker_processes": "auto",
+    "nginx.worker_connections": 1024,
+    "logging.level": "info"
+  },
+  "cache-01": {
+    "network.ip_forward": 0,
+    "ssh.permit_root_login": "no",
+    "ssh.password_authentication": "no",
+    "tls.min_version": "TLSv1.3",
+    "agent.version": "2.4.1",
+    "nginx.worker_processes": "auto",
+    "nginx.worker_connections": 1024,
+    "logging.level": "info"
+  },
+  "cache-02": {
+    "network.ip_forward": 0,
+    "ssh.permit_root_login": "no",
+    "ssh.password_authentication": "no",
+    "tls.min_version": "TLSv1.3",
+    "agent.version": "2.4.1",
+    "nginx.worker_processes": "auto",
+    "nginx.worker_connections": 1024,
+    "logging.level": "info"
+  },
+  "cache-03": {
+    "network.ip_forward": 0,
+    "ssh.permit_root_login": "no",
+    "ssh.password_authentication": "no",
+    "tls.min_version": "TLSv1.3",
+    "agent.version": "2.4.1",
+    "nginx.worker_processes": "auto",
+    "nginx.worker_connections": 1024,
+    "logging.level": "info"
+  },
+  "mq-01": {
+    "network.ip_forward": 0,
+    "ssh.permit_root_login": "no",
+    "ssh.password_authentication": "no",
+    "tls.min_version": "TLSv1.3",
+    "agent.version": "2.4.1",
+    "nginx.worker_processes": "auto",
+    "nginx.worker_connections": 1024,
+    "logging.level": "info"
+  },
+  "mq-02": {
+    "network.ip_forward": 0,
+    "ssh.permit_root_login": "no",
+    "ssh.password_authentication": "no",
+    "tls.min_version": "TLSv1.3",
+    "agent.version": "2.4.1",
+    "nginx.worker_processes": "auto",
+    "nginx.worker_connections": 1024,
+    "logging.level": "info"
+  },
+  "api-01": {
+    "network.ip_forward": 0,
+    "ssh.permit_root_login": "no",
+    "ssh.password_authentication": "no",
+    "tls.min_version": "TLSv1.3",
+    "agent.version": "2.4.1",
+    "nginx.worker_processes": "auto",
+    "nginx.worker_connections": 1024,
+    "logging.level": "info"
+  },
+  "lb-01": {
+    "network.ip_forward": 0,
+    "ssh.permit_root_login": "no",
+    "ssh.password_authentication": "no",
+    "tls.min_version": "TLSv1.3",
+    "agent.version": "2.4.1",
+    "nginx.worker_processes": "auto",
+    "nginx.worker_connections": 1024,
+    "logging.level": "info"
+  },
+  "worker-01": {
+    "network.ip_forward": 0,
+    "ssh.permit_root_login": "no",
+    "ssh.password_authentication": "no",
+    "tls.min_version": "TLSv1.3",
+    "agent.version": "2.4.1",
+    "nginx.worker_processes": "auto",
+    "nginx.worker_connections": 1024,
+    "logging.level": "info"
+  },
+  "worker-02": {
+    "network.ip_forward": 0,
+    "ssh.permit_root_login": "no",
+    "ssh.password_authentication": "no",
+    "tls.min_version": "TLSv1.3",
+    "agent.version": "2.4.1",
+    "nginx.worker_processes": "auto",
+    "nginx.worker_connections": 1024,
+    "logging.level": "info"
+  }
+}

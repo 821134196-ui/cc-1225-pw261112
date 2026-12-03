@@ -1,0 +1,350 @@
+{
+  "doc": "主机配置采样（证据）；status=ok|partial|failed",
+  "batch_collected_at": "2026-12-04T08:30:00Z",
+  "as_of": "2026-12-04T09:00:00Z",
+  "hosts": [
+    {
+      "host_id": "web-01",
+      "status": "ok",
+      "collected_at": "2026-12-04T08:46:44Z",
+      "collector": "host-agent/2.4.1",
+      "config": {
+        "network.ip_forward": 0,
+        "ssh.permit_root_login": "no",
+        "ssh.password_authentication": "no",
+        "tls.min_version": "TLSv1.3",
+        "agent.version": "2.4.1",
+        "nginx.worker_processes": "auto",
+        "nginx.worker_connections": 1024,
+        "logging.level": "info"
+      },
+      "missing_keys": [],
+      "collection_errors": []
+    },
+    {
+      "host_id": "web-02",
+      "status": "ok",
+      "collected_at": "2026-12-04T08:30:53Z",
+      "collector": "host-agent/2.4.1",
+      "config": {
+        "network.ip_forward": 0,
+        "ssh.permit_root_login": "no",
+        "ssh.password_authentication": "no",
+        "tls.min_version": "TLSv1.3",
+        "agent.version": "2.4.1",
+        "nginx.worker_processes": "auto",
+        "nginx.worker_connections": 512,
+        "logging.level": "info"
+      },
+      "missing_keys": [],
+      "collection_errors": []
+    },
+    {
+      "host_id": "web-03",
+      "status": "ok",
+      "collected_at": "2026-12-04T08:43:16Z",
+      "collector": "host-agent/2.4.1",
+      "config": {
+        "network.ip_forward": 0,
+        "ssh.permit_root_login": "no",
+        "ssh.password_authentication": "no",
+        "tls.min_version": "TLSv1.3",
+        "agent.version": "2.4.1",
+        "nginx.worker_processes": "1",
+        "nginx.worker_connections": 1024,
+        "logging.level": "info"
+      },
+      "missing_keys": [],
+      "collection_errors": []
+    },
+    {
+      "host_id": "web-04",
+      "status": "ok",
+      "collected_at": "2026-12-04T08:34:40Z",
+      "collector": "host-agent/2.4.1",
+      "config": {
+        "network.ip_forward": 0,
+        "ssh.permit_root_login": "no",
+        "ssh.password_authentication": "no",
+        "tls.min_version": "TLSv1.3",
+        "agent.version": "2.4.1",
+        "nginx.worker_processes": "auto",
+        "nginx.worker_connections": 1024,
+        "logging.level": "debug"
+      },
+      "missing_keys": [],
+      "collection_errors": []
+    },
+    {
+      "host_id": "db-01",
+      "status": "ok",
+      "collected_at": "2026-12-04T08:39:26Z",
+      "collector": "host-agent/2.4.1",
+      "config": {
+        "network.ip_forward": 0,
+        "ssh.permit_root_login": "no",
+        "ssh.password_authentication": "no",
+        "tls.min_version": "TLSv1.2",
+        "agent.version": "2.4.1",
+        "nginx.worker_processes": "auto",
+        "nginx.worker_connections": 1024,
+        "logging.level": "info"
+      },
+      "missing_keys": [],
+      "collection_errors": []
+    },
+    {
+      "host_id": "db-02",
+      "status": "ok",
+      "collected_at": "2026-12-04T08:38:58Z",
+      "collector": "host-agent/2.4.1",
+      "config": {
+        "network.ip_forward": 0,
+        "ssh.permit_root_login": "yes",
+        "ssh.password_authentication": "no",
+        "tls.min_version": "TLSv1.3",
+        "agent.version": "2.4.1",
+        "nginx.worker_processes": "auto",
+        "nginx.worker_connections": 1024,
+        "logging.level": "info"
+      },
+      "missing_keys": [],
+      "collection_errors": []
+    },
+    {
+      "host_id": "db-03",
+      "status": "ok",
+      "collected_at": "2026-12-04T08:37:07Z",
+      "collector": "host-agent/2.4.1",
+      "config": {
+        "network.ip_forward": 0,
+        "ssh.permit_root_login": "no",
+        "ssh.password_authentication": "no",
+        "tls.min_version": "TLSv1.0",
+        "agent.version": "2.4.1",
+        "nginx.worker_processes": "auto",
+        "nginx.worker_connections": 1024,
+        "logging.level": "info"
+      },
+      "missing_keys": [],
+      "collection_errors": []
+    },
+    {
+      "host_id": "cache-01",
+      "status": "partial",
+      "collected_at": "2026-12-04T08:52:20Z",
+      "collector": "host-agent/2.4.1",
+      "config": {
+        "network.ip_forward": 0,
+        "ssh.permit_root_login": "no",
+        "ssh.password_authentication": "no",
+        "tls.min_version": "TLSv1.3",
+        "nginx.worker_processes": "auto",
+        "nginx.worker_connections": 1024,
+        "logging.level": "debug"
+      },
+      "missing_keys": [
+        "agent.version"
+      ],
+      "collection_errors": [
+        {
+          "scope": "key",
+          "key": "agent.version",
+          "code": "KEY_READ_TIMEOUT",
+          "message": "读取 agent.version 超时（30s），该项未出现在采样中"
+        }
+      ],
+      "prior_sample": {
+        "collected_at": "2026-12-03T08:31:00Z",
+        "collector": "host-agent/2.4.0",
+        "status": "ok",
+        "config": {
+          "network.ip_forward": 0,
+          "ssh.permit_root_login": "no",
+          "ssh.password_authentication": "no",
+          "tls.min_version": "TLSv1.3",
+          "agent.version": "2.3.0",
+          "nginx.worker_processes": "auto",
+          "nginx.worker_connections": 1024,
+          "logging.level": "debug"
+        },
+        "note": "昨日例行采样；仅作为缺失键的历史线索，不替代当前证据"
+      }
+    },
+    {
+      "host_id": "cache-02",
+      "status": "failed",
+      "collected_at": "2026-12-04T08:54:03Z",
+      "collector": "host-agent/2.4.1",
+      "config": {},
+      "missing_keys": [
+        "network.ip_forward",
+        "ssh.permit_root_login",
+        "ssh.password_authentication",
+        "tls.min_version",
+        "agent.version",
+        "nginx.worker_processes",
+        "nginx.worker_connections",
+        "logging.level"
+      ],
+      "collection_errors": [
+        {
+          "scope": "host",
+          "key": null,
+          "code": "HOST_UNREACHABLE",
+          "message": "agent 端口 9100 连接被拒绝，整主机采集失败"
+        }
+      ],
+      "prior_sample": {
+        "collected_at": "2026-12-03T08:31:00Z",
+        "collector": "host-agent/2.4.0",
+        "status": "ok",
+        "config": {
+          "network.ip_forward": 1,
+          "ssh.permit_root_login": "no",
+          "ssh.password_authentication": "yes",
+          "tls.min_version": "TLSv1.3",
+          "agent.version": "2.4.1",
+          "nginx.worker_processes": "auto",
+          "nginx.worker_connections": 1024,
+          "logging.level": "info"
+        },
+        "note": "昨日例行采样；仅作为缺失键的历史线索，不替代当前证据"
+      }
+    },
+    {
+      "host_id": "cache-03",
+      "status": "partial",
+      "collected_at": "2026-12-04T08:42:30Z",
+      "collector": "host-agent/2.4.1",
+      "config": {
+        "network.ip_forward": 0,
+        "ssh.permit_root_login": "no",
+        "ssh.password_authentication": "no",
+        "tls.min_version": "TLSv1.3",
+        "agent.version": "2.4.1",
+        "nginx.worker_processes": "auto",
+        "nginx.worker_connections": 1024
+      },
+      "missing_keys": [
+        "logging.level"
+      ],
+      "collection_errors": [
+        {
+          "scope": "key",
+          "key": "logging.level",
+          "code": "KEY_UNSUPPORTED",
+          "message": "当前采集器版本不支持 logging.level 的批量读取"
+        }
+      ]
+    },
+    {
+      "host_id": "mq-01",
+      "status": "ok",
+      "collected_at": "2026-12-04T08:48:51Z",
+      "collector": "host-agent/2.4.1",
+      "config": {
+        "network.ip_forward": 0,
+        "ssh.permit_root_login": "no",
+        "ssh.password_authentication": "no",
+        "tls.min_version": "TLSv1.3",
+        "agent.version": "2.4.0",
+        "nginx.worker_processes": "auto",
+        "nginx.worker_connections": 1024,
+        "logging.level": "info"
+      },
+      "missing_keys": [],
+      "collection_errors": []
+    },
+    {
+      "host_id": "mq-02",
+      "status": "ok",
+      "collected_at": "2026-12-04T08:42:47Z",
+      "collector": "host-agent/2.4.1",
+      "config": {
+        "network.ip_forward": 0,
+        "ssh.permit_root_login": "no",
+        "ssh.password_authentication": "no",
+        "tls.min_version": "TLSv1.3",
+        "agent.version": "2.4.0",
+        "nginx.worker_processes": "auto",
+        "nginx.worker_connections": 1024,
+        "logging.level": "info"
+      },
+      "missing_keys": [],
+      "collection_errors": []
+    },
+    {
+      "host_id": "api-01",
+      "status": "ok",
+      "collected_at": "2026-12-04T08:56:13Z",
+      "collector": "host-agent/2.4.1",
+      "config": {
+        "network.ip_forward": 0,
+        "ssh.permit_root_login": "no",
+        "ssh.password_authentication": "no",
+        "tls.min_version": "TLSv1.3",
+        "agent.version": "2.4.1",
+        "nginx.worker_processes": "auto",
+        "nginx.worker_connections": 1024,
+        "logging.level": "info"
+      },
+      "missing_keys": [],
+      "collection_errors": []
+    },
+    {
+      "host_id": "lb-01",
+      "status": "ok",
+      "collected_at": "2026-12-04T08:59:57Z",
+      "collector": "host-agent/2.4.1",
+      "config": {
+        "network.ip_forward": 0,
+        "ssh.permit_root_login": "no",
+        "ssh.password_authentication": "no",
+        "tls.min_version": "TLSv1.3",
+        "agent.version": "2.4.1",
+        "nginx.worker_processes": "auto",
+        "nginx.worker_connections": 2048,
+        "logging.level": "info"
+      },
+      "missing_keys": [],
+      "collection_errors": []
+    },
+    {
+      "host_id": "worker-01",
+      "status": "ok",
+      "collected_at": "2026-12-04T08:50:04Z",
+      "collector": "host-agent/2.4.1",
+      "config": {
+        "network.ip_forward": 0,
+        "ssh.permit_root_login": "yes",
+        "ssh.password_authentication": "no",
+        "tls.min_version": "TLSv1.3",
+        "agent.version": "2.4.1",
+        "nginx.worker_processes": "auto",
+        "nginx.worker_connections": 2048,
+        "logging.level": "info"
+      },
+      "missing_keys": [],
+      "collection_errors": []
+    },
+    {
+      "host_id": "worker-02",
+      "status": "ok",
+      "collected_at": "2026-12-04T08:39:58Z",
+      "collector": "host-agent/2.4.1",
+      "config": {
+        "network.ip_forward": 0,
+        "ssh.permit_root_login": "no",
+        "ssh.password_authentication": "no",
+        "tls.min_version": "TLSv1.3",
+        "agent.version": "2.4.1",
+        "nginx.worker_processes": "auto",
+        "nginx.worker_connections": 1024,
+        "logging.level": "info"
+      },
+      "missing_keys": [],
+      "collection_errors": []
+    }
+  ]
+}

@@ -1,0 +1,312 @@
+{
+  "tool": "config-reconcile-demo",
+  "seed": 20261204,
+  "as_of": "2026-12-04T09:00:00Z",
+  "batch_collected_at": "2026-12-04T08:30:00Z",
+  "generated_files": [
+    "inventory.json",
+    "target_state.json",
+    "exceptions.json",
+    "samples.json",
+    "ground_truth.json",
+    "manifest.json"
+  ],
+  "time_travel_checks": [
+    {
+      "at": "2026-12-05T13:00:00Z",
+      "expect_hosts": [
+        "db-01"
+      ],
+      "note": "EX-MAINT-074 于 2026-12-05T12:00Z 到期；推进 1 小时后 db-01 的 TLS 偏离应从“授权”翻转为“到期未纠正”，需要动作。"
+    }
+  ],
+  "scenarios": [
+    {
+      "host_id": "web-01",
+      "role": "web",
+      "tags": [
+        "compliant"
+      ],
+      "description": "全量采样成功，所有配置项与当前目标一致。",
+      "expect": {
+        "needs_action": false,
+        "classification": "compliant",
+        "set_keys": [],
+        "recollect": false,
+        "review": false
+      }
+    },
+    {
+      "host_id": "web-02",
+      "role": "web",
+      "tags": [
+        "confirmed_drift"
+      ],
+      "description": "worker 连接数被改为 512，无任何例外覆盖，属确认的未授权偏离。",
+      "expect": {
+        "needs_action": true,
+        "classification": "drift_unauthorized",
+        "set_keys": [
+          "nginx.worker_connections"
+        ],
+        "recollect": false,
+        "review": false
+      }
+    },
+    {
+      "host_id": "web-03",
+      "role": "web",
+      "tags": [
+        "active_exception_protected"
+      ],
+      "description": "有效维护例外 EX-MAINT-071 授权单 worker 模式（至 12-10），实测值与授权一致。",
+      "expect": {
+        "needs_action": false,
+        "classification": "authorized_exception",
+        "set_keys": [],
+        "recollect": false,
+        "review": false,
+        "protected_keys": [
+          "nginx.worker_processes"
+        ]
+      }
+    },
+    {
+      "host_id": "web-04",
+      "role": "web",
+      "tags": [
+        "expired_exception_drift"
+      ],
+      "description": "debug 日志例外 EX-MAINT-058 已于 11-27 到期，但主机仍停留在 debug。",
+      "expect": {
+        "needs_action": true,
+        "classification": "expired_exception_drift",
+        "set_keys": [
+          "logging.level"
+        ],
+        "recollect": false,
+        "review": false
+      }
+    },
+    {
+      "host_id": "db-01",
+      "role": "db",
+      "tags": [
+        "active_exception_expiring_soon"
+      ],
+      "description": "有效例外 EX-MAINT-074 授权保留 TLS1.2，将于 12-05 12:00 到期（基准时刻后约 27 小时）。",
+      "expect": {
+        "needs_action": false,
+        "classification": "authorized_exception",
+        "set_keys": [],
+        "recollect": false,
+        "review": false,
+        "protected_keys": [
+          "tls.min_version"
+        ],
+        "watch_exception": "EX-MAINT-074"
+      }
+    },
+    {
+      "host_id": "db-02",
+      "role": "db",
+      "tags": [
+        "expired_exception_drift"
+      ],
+      "description": "root SSH 例外 EX-MAINT-066 已于 11-28 到期，root 登录仍为 yes。",
+      "expect": {
+        "needs_action": true,
+        "classification": "expired_exception_drift",
+        "set_keys": [
+          "ssh.permit_root_login"
+        ],
+        "recollect": false,
+        "review": false
+      }
+    },
+    {
+      "host_id": "db-03",
+      "role": "db",
+      "tags": [
+        "exception_grant_conflict"
+      ],
+      "description": "有效例外 EX-MAINT-075 授权 TLSv1.2，但实测为更弱的 TLSv1.0：例外不能为实际值背书，需人工复核，禁止自动覆盖。",
+      "expect": {
+        "needs_action": true,
+        "classification": "exception_conflict",
+        "set_keys": [],
+        "recollect": false,
+        "review": true,
+        "protected_keys": [
+          "tls.min_version"
+        ]
+      }
+    },
+    {
+      "host_id": "cache-01",
+      "role": "cache",
+      "tags": [
+        "partial_collection",
+        "last_known_drift"
+      ],
+      "description": "局部采集失败：agent.version 缺失；昨日采样显示其为 2.3.0（旧偏离），缺失不能视为已恢复；另有确认的 logging.level=debug 偏离。",
+      "expect": {
+        "needs_action": true,
+        "classification": "partial_collection_with_drift",
+        "set_keys": [
+          "logging.level"
+        ],
+        "recollect": true,
+        "review": false,
+        "unknown_keys": [
+          "agent.version"
+        ]
+      }
+    },
+    {
+      "host_id": "cache-02",
+      "role": "cache",
+      "tags": [
+        "collection_failure",
+        "last_known_drift"
+      ],
+      "description": "整主机采集失败，本次无任何配置证据；昨日采样显示 ip_forward=1、password_auth=yes，不能判定已恢复。",
+      "expect": {
+        "needs_action": true,
+        "classification": "collection_failed",
+        "set_keys": [],
+        "recollect": true,
+        "review": false,
+        "unknown_keys": [
+          "network.ip_forward",
+          "ssh.permit_root_login",
+          "ssh.password_authentication",
+          "tls.min_version",
+          "agent.version",
+          "nginx.worker_processes",
+          "nginx.worker_connections",
+          "logging.level"
+        ]
+      }
+    },
+    {
+      "host_id": "cache-03",
+      "role": "cache",
+      "tags": [
+        "partial_collection_unverified_compliant"
+      ],
+      "description": "仅 logging.level 采集缺失；仿真真值为 info（本已合规），但证据缺失仍须补采验证，不能直接判合规。",
+      "expect": {
+        "needs_action": true,
+        "classification": "collection_gap",
+        "set_keys": [],
+        "recollect": true,
+        "review": false,
+        "unknown_keys": [
+          "logging.level"
+        ]
+      }
+    },
+    {
+      "host_id": "mq-01",
+      "role": "mq",
+      "tags": [
+        "batch_revision_drift"
+      ],
+      "description": "批量修订 rev-batch-20261203 将 agent.version 目标提升到 2.4.1，主机仍为旧基线 2.4.0。",
+      "expect": {
+        "needs_action": true,
+        "classification": "drift_unauthorized",
+        "set_keys": [
+          "agent.version"
+        ],
+        "recollect": false,
+        "review": false
+      }
+    },
+    {
+      "host_id": "mq-02",
+      "role": "mq",
+      "tags": [
+        "active_exception_protected",
+        "batch_revision"
+      ],
+      "description": "同样停留在 2.4.0，但有效例外 EX-MAINT-079 明确授权升级冻结（至 12-12），批量修订不得冲掉该例外。",
+      "expect": {
+        "needs_action": false,
+        "classification": "authorized_exception",
+        "set_keys": [],
+        "recollect": false,
+        "review": false,
+        "protected_keys": [
+          "agent.version"
+        ]
+      }
+    },
+    {
+      "host_id": "api-01",
+      "role": "api",
+      "tags": [
+        "compliant"
+      ],
+      "description": "全量合规主机。",
+      "expect": {
+        "needs_action": false,
+        "classification": "compliant",
+        "set_keys": [],
+        "recollect": false,
+        "review": false
+      }
+    },
+    {
+      "host_id": "lb-01",
+      "role": "lb",
+      "tags": [
+        "pending_exception_not_active"
+      ],
+      "description": "例外 EX-MAINT-080 要到 12-10 才生效；基准时刻它尚不是有效例外，当前 2048 属未授权偏离，应纠正。",
+      "expect": {
+        "needs_action": true,
+        "classification": "pending_exception_drift",
+        "set_keys": [
+          "nginx.worker_connections"
+        ],
+        "recollect": false,
+        "review": false
+      }
+    },
+    {
+      "host_id": "worker-01",
+      "role": "worker",
+      "tags": [
+        "multi_drift"
+      ],
+      "description": "同一主机存在两项无例外覆盖的确认偏离。",
+      "expect": {
+        "needs_action": true,
+        "classification": "drift_unauthorized",
+        "set_keys": [
+          "ssh.permit_root_login",
+          "nginx.worker_connections"
+        ],
+        "recollect": false,
+        "review": false
+      }
+    },
+    {
+      "host_id": "worker-02",
+      "role": "worker",
+      "tags": [
+        "expired_exception_already_remediated"
+      ],
+      "description": "例外 EX-MAINT-055 已到期且主机已把 ip_forward 恢复为 0：例外记录存在但当前无偏离，无需动作。",
+      "expect": {
+        "needs_action": false,
+        "classification": "compliant",
+        "set_keys": [],
+        "recollect": false,
+        "review": false
+      }
+    }
+  ]
+}

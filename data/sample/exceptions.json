@@ -1,0 +1,134 @@
+{
+  "doc": "临时维护例外记录；有效期为 [valid_from, expires_at)",
+  "as_of": "2026-12-04T09:00:00Z",
+  "exceptions": [
+    {
+      "exception_id": "EX-MAINT-071",
+      "host_id": "web-03",
+      "keys": [
+        "nginx.worker_processes"
+      ],
+      "granted": {
+        "nginx.worker_processes": "1"
+      },
+      "reason": "Nginx 版本升级期间以单 worker 维护模式运行",
+      "owner": "web-platform",
+      "issued_at": "2026-12-01T02:00:00Z",
+      "valid_from": "2026-12-01T08:00:00Z",
+      "expires_at": "2026-12-10T18:00:00Z",
+      "status": "approved"
+    },
+    {
+      "exception_id": "EX-MAINT-074",
+      "host_id": "db-01",
+      "keys": [
+        "tls.min_version"
+      ],
+      "granted": {
+        "tls.min_version": "TLSv1.2"
+      },
+      "reason": "旧版监控客户端兼容窗口，维护期内保留 TLS1.2",
+      "owner": "data-platform",
+      "issued_at": "2026-12-02T01:00:00Z",
+      "valid_from": "2026-12-02T00:00:00Z",
+      "expires_at": "2026-12-05T12:00:00Z",
+      "status": "approved"
+    },
+    {
+      "exception_id": "EX-MAINT-075",
+      "host_id": "db-03",
+      "keys": [
+        "tls.min_version"
+      ],
+      "granted": {
+        "tls.min_version": "TLSv1.2"
+      },
+      "reason": "跨机房灾备演练 break-glass，临时放行旧 TLS",
+      "owner": "sre-security",
+      "issued_at": "2026-12-03T18:00:00Z",
+      "valid_from": "2026-12-03T20:00:00Z",
+      "expires_at": "2026-12-06T20:00:00Z",
+      "status": "approved"
+    },
+    {
+      "exception_id": "EX-MAINT-079",
+      "host_id": "mq-02",
+      "keys": [
+        "agent.version"
+      ],
+      "granted": {
+        "agent.version": "2.4.0"
+      },
+      "reason": "消息队列代理升级冻结，等待灰度发布窗口",
+      "owner": "middleware",
+      "issued_at": "2026-12-01T20:00:00Z",
+      "valid_from": "2026-12-02T00:00:00Z",
+      "expires_at": "2026-12-12T00:00:00Z",
+      "status": "approved"
+    },
+    {
+      "exception_id": "EX-MAINT-080",
+      "host_id": "lb-01",
+      "keys": [
+        "nginx.worker_connections"
+      ],
+      "granted": {
+        "nginx.worker_connections": 2048
+      },
+      "reason": "负载均衡连接数压测维护（计划 12-10 开始）",
+      "owner": "net-ops",
+      "issued_at": "2026-12-03T10:00:00Z",
+      "valid_from": "2026-12-10T00:00:00Z",
+      "expires_at": "2026-12-11T00:00:00Z",
+      "status": "approved"
+    },
+    {
+      "exception_id": "EX-MAINT-058",
+      "host_id": "web-04",
+      "keys": [
+        "logging.level"
+      ],
+      "granted": {
+        "logging.level": "debug"
+      },
+      "reason": "线上故障排查临时开启 debug 日志",
+      "owner": "web-platform",
+      "issued_at": "2026-11-19T09:00:00Z",
+      "valid_from": "2026-11-20T00:00:00Z",
+      "expires_at": "2026-11-27T23:59:00Z",
+      "status": "approved"
+    },
+    {
+      "exception_id": "EX-MAINT-066",
+      "host_id": "db-02",
+      "keys": [
+        "ssh.permit_root_login"
+      ],
+      "granted": {
+        "ssh.permit_root_login": "yes"
+      },
+      "reason": "数据库紧急迁移期间临时允许 root SSH",
+      "owner": "data-platform",
+      "issued_at": "2026-11-23T14:00:00Z",
+      "valid_from": "2026-11-24T00:00:00Z",
+      "expires_at": "2026-11-28T12:00:00Z",
+      "status": "approved"
+    },
+    {
+      "exception_id": "EX-MAINT-055",
+      "host_id": "worker-02",
+      "keys": [
+        "network.ip_forward"
+      ],
+      "granted": {
+        "network.ip_forward": 1
+      },
+      "reason": "容器网络切换期间临时开启 IPv4 转发",
+      "owner": "net-ops",
+      "issued_at": "2026-11-14T10:00:00Z",
+      "valid_from": "2026-11-15T00:00:00Z",
+      "expires_at": "2026-11-20T00:00:00Z",
+      "status": "approved"
+    }
+  ]
+}

@@ -1,0 +1,5660 @@
+{
+  "tool": "config-reconcile-demo",
+  "generated_at": "2026-12-03T16:47:47Z",
+  "as_of": "2026-12-04T09:00:00Z",
+  "batch_collected_at": "2026-12-04T08:30:00Z",
+  "seed": 20261204,
+  "target_effective": {
+    "network.ip_forward": 0,
+    "ssh.permit_root_login": "no",
+    "ssh.password_authentication": "no",
+    "tls.min_version": "TLSv1.3",
+    "agent.version": "2.4.1",
+    "nginx.worker_processes": "auto",
+    "nginx.worker_connections": 1024,
+    "logging.level": "info"
+  },
+  "applied_revisions": [
+    "rev-baseline-20261101",
+    "rev-batch-20261203-tls-agent"
+  ],
+  "revisions": [
+    {
+      "revision_id": "rev-baseline-20261101",
+      "effective_at": "2026-11-01T00:00:00Z",
+      "kind": "baseline",
+      "title": "目标状态基线（2026-11 版）",
+      "operator": "config-catalog",
+      "changes": {
+        "network.ip_forward": 0,
+        "ssh.permit_root_login": "no",
+        "ssh.password_authentication": "no",
+        "tls.min_version": "TLSv1.2",
+        "agent.version": "2.4.0",
+        "nginx.worker_processes": "auto",
+        "nginx.worker_connections": 1024,
+        "logging.level": "info"
+      }
+    },
+    {
+      "revision_id": "rev-batch-20261203-tls-agent",
+      "effective_at": "2026-12-03T00:00:00Z",
+      "kind": "batch",
+      "title": "批量修订：全站 TLS 最低版本升至 TLSv1.3、配置代理升至 2.4.1",
+      "operator": "release-bot",
+      "scope": "fleet",
+      "changes": {
+        "tls.min_version": "TLSv1.3",
+        "agent.version": "2.4.1"
+      }
+    }
+  ],
+  "stats": {
+    "hosts_total": 16,
+    "hosts_needing_action": 10,
+    "hosts_no_action": 6,
+    "by_classification": {
+      "compliant": 3,
+      "drift_unauthorized": 3,
+      "authorized_exception": 3,
+      "expired_exception_drift": 2,
+      "exception_conflict": 1,
+      "partial_collection_with_drift": 1,
+      "collection_failed": 1,
+      "collection_gap": 1,
+      "pending_exception_drift": 1
+    },
+    "action_counts": {
+      "set_config": 8,
+      "watch_exception": 1,
+      "review_exception": 1,
+      "recollect": 3
+    },
+    "key_state_counts": {
+      "compliant": 106,
+      "drift_unauthorized": 8,
+      "authorized_drift": 3,
+      "exception_grant_mismatch": 1,
+      "unknown": 10
+    },
+    "keys_evaluated": 128,
+    "active_exception_ids": [
+      "EX-MAINT-071",
+      "EX-MAINT-074",
+      "EX-MAINT-075",
+      "EX-MAINT-079"
+    ],
+    "active_exception_count": 4
+  },
+  "decisions": [
+    {
+      "host_id": "web-01",
+      "role": "web",
+      "hostname": "web-01.prod.local",
+      "ip": "10.10.1.11",
+      "zone": "az-a",
+      "owner": "web-platform",
+      "env": "prod",
+      "as_of": "2026-12-04T09:00:00Z",
+      "sample": {
+        "status": "ok",
+        "collected_at": "2026-12-04T08:46:44Z",
+        "collector": "host-agent/2.4.1",
+        "missing_keys": [],
+        "error_count": 0,
+        "has_prior_sample": false
+      },
+      "classification": "compliant",
+      "classification_label": "合规",
+      "needs_action": false,
+      "corrective_actions": [],
+      "advisories": [],
+      "key_results": [
+        {
+          "key": "network.ip_forward",
+          "description": "内核 IPv4 转发开关",
+          "type": "int",
+          "target": 0,
+          "presence": "present",
+          "observed": 0,
+          "state": "compliant",
+          "reason_code": "MATCH_TARGET",
+          "exception": null,
+          "last_observed": null,
+          "last_observed_at": null,
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "network.ip_forward",
+              "target_value": 0,
+              "revision_id": "rev-baseline-20261101",
+              "revision_effective_at": "2026-11-01T00:00:00Z",
+              "revision_title": "目标状态基线（2026-11 版）"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:46:44Z",
+              "sample_status": "ok",
+              "observed": 0
+            }
+          ]
+        },
+        {
+          "key": "ssh.permit_root_login",
+          "description": "SSH 是否允许 root 直接登录",
+          "type": "str",
+          "target": "no",
+          "presence": "present",
+          "observed": "no",
+          "state": "compliant",
+          "reason_code": "MATCH_TARGET",
+          "exception": null,
+          "last_observed": null,
+          "last_observed_at": null,
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "ssh.permit_root_login",
+              "target_value": "no",
+              "revision_id": "rev-baseline-20261101",
+              "revision_effective_at": "2026-11-01T00:00:00Z",
+              "revision_title": "目标状态基线（2026-11 版）"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:46:44Z",
+              "sample_status": "ok",
+              "observed": "no"
+            }
+          ]
+        },
+        {
+          "key": "ssh.password_authentication",
+          "description": "SSH 是否允许密码认证",
+          "type": "str",
+          "target": "no",
+          "presence": "present",
+          "observed": "no",
+          "state": "compliant",
+          "reason_code": "MATCH_TARGET",
+          "exception": null,
+          "last_observed": null,
+          "last_observed_at": null,
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "ssh.password_authentication",
+              "target_value": "no",
+              "revision_id": "rev-baseline-20261101",
+              "revision_effective_at": "2026-11-01T00:00:00Z",
+              "revision_title": "目标状态基线（2026-11 版）"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:46:44Z",
+              "sample_status": "ok",
+              "observed": "no"
+            }
+          ]
+        },
+        {
+          "key": "tls.min_version",
+          "description": "TLS 最低协议版本",
+          "type": "str",
+          "target": "TLSv1.3",
+          "presence": "present",
+          "observed": "TLSv1.3",
+          "state": "compliant",
+          "reason_code": "MATCH_TARGET",
+          "exception": null,
+          "last_observed": null,
+          "last_observed_at": null,
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "tls.min_version",
+              "target_value": "TLSv1.3",
+              "revision_id": "rev-batch-20261203-tls-agent",
+              "revision_effective_at": "2026-12-03T00:00:00Z",
+              "revision_title": "批量修订：全站 TLS 最低版本升至 TLSv1.3、配置代理升至 2.4.1"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:46:44Z",
+              "sample_status": "ok",
+              "observed": "TLSv1.3"
+            }
+          ]
+        },
+        {
+          "key": "agent.version",
+          "description": "配置代理 agent 版本",
+          "type": "str",
+          "target": "2.4.1",
+          "presence": "present",
+          "observed": "2.4.1",
+          "state": "compliant",
+          "reason_code": "MATCH_TARGET",
+          "exception": null,
+          "last_observed": null,
+          "last_observed_at": null,
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "agent.version",
+              "target_value": "2.4.1",
+              "revision_id": "rev-batch-20261203-tls-agent",
+              "revision_effective_at": "2026-12-03T00:00:00Z",
+              "revision_title": "批量修订：全站 TLS 最低版本升至 TLSv1.3、配置代理升至 2.4.1"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:46:44Z",
+              "sample_status": "ok",
+              "observed": "2.4.1"
+            }
+          ]
+        },
+        {
+          "key": "nginx.worker_processes",
+          "description": "Nginx worker 进程数",
+          "type": "str",
+          "target": "auto",
+          "presence": "present",
+          "observed": "auto",
+          "state": "compliant",
+          "reason_code": "MATCH_TARGET",
+          "exception": null,
+          "last_observed": null,
+          "last_observed_at": null,
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "nginx.worker_processes",
+              "target_value": "auto",
+              "revision_id": "rev-baseline-20261101",
+              "revision_effective_at": "2026-11-01T00:00:00Z",
+              "revision_title": "目标状态基线（2026-11 版）"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:46:44Z",
+              "sample_status": "ok",
+              "observed": "auto"
+            }
+          ]
+        },
+        {
+          "key": "nginx.worker_connections",
+          "description": "Nginx 单个 worker 最大连接数",
+          "type": "int",
+          "target": 1024,
+          "presence": "present",
+          "observed": 1024,
+          "state": "compliant",
+          "reason_code": "MATCH_TARGET",
+          "exception": null,
+          "last_observed": null,
+          "last_observed_at": null,
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "nginx.worker_connections",
+              "target_value": 1024,
+              "revision_id": "rev-baseline-20261101",
+              "revision_effective_at": "2026-11-01T00:00:00Z",
+              "revision_title": "目标状态基线（2026-11 版）"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:46:44Z",
+              "sample_status": "ok",
+              "observed": 1024
+            }
+          ]
+        },
+        {
+          "key": "logging.level",
+          "description": "服务日志级别",
+          "type": "str",
+          "target": "info",
+          "presence": "present",
+          "observed": "info",
+          "state": "compliant",
+          "reason_code": "MATCH_TARGET",
+          "exception": null,
+          "last_observed": null,
+          "last_observed_at": null,
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "logging.level",
+              "target_value": "info",
+              "revision_id": "rev-baseline-20261101",
+              "revision_effective_at": "2026-11-01T00:00:00Z",
+              "revision_title": "目标状态基线（2026-11 版）"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:46:44Z",
+              "sample_status": "ok",
+              "observed": "info"
+            }
+          ]
+        }
+      ],
+      "evidence_refs": [
+        "sample:web-01:2026-12-04T08:46:44Z",
+        "target-revision:rev-baseline-20261101",
+        "target-revision:rev-batch-20261203-tls-agent"
+      ]
+    },
+    {
+      "host_id": "web-02",
+      "role": "web",
+      "hostname": "web-02.prod.local",
+      "ip": "10.10.1.12",
+      "zone": "az-a",
+      "owner": "web-platform",
+      "env": "prod",
+      "as_of": "2026-12-04T09:00:00Z",
+      "sample": {
+        "status": "ok",
+        "collected_at": "2026-12-04T08:30:53Z",
+        "collector": "host-agent/2.4.1",
+        "missing_keys": [],
+        "error_count": 0,
+        "has_prior_sample": false
+      },
+      "classification": "drift_unauthorized",
+      "classification_label": "未授权偏离",
+      "needs_action": true,
+      "corrective_actions": [
+        {
+          "action_id": "act-web-02-set-nginx_worker_connections",
+          "type": "set_config",
+          "host_id": "web-02",
+          "key": "nginx.worker_connections",
+          "keys": [
+            "nginx.worker_connections"
+          ],
+          "target": 1024,
+          "observed": 512,
+          "reason_code": "DRIFT_NO_EXCEPTION",
+          "exception_id": null,
+          "evidence": [
+            {
+              "kind": "target",
+              "key": "nginx.worker_connections",
+              "target_value": 1024,
+              "revision_id": "rev-baseline-20261101",
+              "revision_effective_at": "2026-11-01T00:00:00Z",
+              "revision_title": "目标状态基线（2026-11 版）"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:30:53Z",
+              "sample_status": "ok",
+              "observed": 512
+            }
+          ]
+        }
+      ],
+      "advisories": [],
+      "key_results": [
+        {
+          "key": "network.ip_forward",
+          "description": "内核 IPv4 转发开关",
+          "type": "int",
+          "target": 0,
+          "presence": "present",
+          "observed": 0,
+          "state": "compliant",
+          "reason_code": "MATCH_TARGET",
+          "exception": null,
+          "last_observed": null,
+          "last_observed_at": null,
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "network.ip_forward",
+              "target_value": 0,
+              "revision_id": "rev-baseline-20261101",
+              "revision_effective_at": "2026-11-01T00:00:00Z",
+              "revision_title": "目标状态基线（2026-11 版）"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:30:53Z",
+              "sample_status": "ok",
+              "observed": 0
+            }
+          ]
+        },
+        {
+          "key": "ssh.permit_root_login",
+          "description": "SSH 是否允许 root 直接登录",
+          "type": "str",
+          "target": "no",
+          "presence": "present",
+          "observed": "no",
+          "state": "compliant",
+          "reason_code": "MATCH_TARGET",
+          "exception": null,
+          "last_observed": null,
+          "last_observed_at": null,
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "ssh.permit_root_login",
+              "target_value": "no",
+              "revision_id": "rev-baseline-20261101",
+              "revision_effective_at": "2026-11-01T00:00:00Z",
+              "revision_title": "目标状态基线（2026-11 版）"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:30:53Z",
+              "sample_status": "ok",
+              "observed": "no"
+            }
+          ]
+        },
+        {
+          "key": "ssh.password_authentication",
+          "description": "SSH 是否允许密码认证",
+          "type": "str",
+          "target": "no",
+          "presence": "present",
+          "observed": "no",
+          "state": "compliant",
+          "reason_code": "MATCH_TARGET",
+          "exception": null,
+          "last_observed": null,
+          "last_observed_at": null,
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "ssh.password_authentication",
+              "target_value": "no",
+              "revision_id": "rev-baseline-20261101",
+              "revision_effective_at": "2026-11-01T00:00:00Z",
+              "revision_title": "目标状态基线（2026-11 版）"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:30:53Z",
+              "sample_status": "ok",
+              "observed": "no"
+            }
+          ]
+        },
+        {
+          "key": "tls.min_version",
+          "description": "TLS 最低协议版本",
+          "type": "str",
+          "target": "TLSv1.3",
+          "presence": "present",
+          "observed": "TLSv1.3",
+          "state": "compliant",
+          "reason_code": "MATCH_TARGET",
+          "exception": null,
+          "last_observed": null,
+          "last_observed_at": null,
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "tls.min_version",
+              "target_value": "TLSv1.3",
+              "revision_id": "rev-batch-20261203-tls-agent",
+              "revision_effective_at": "2026-12-03T00:00:00Z",
+              "revision_title": "批量修订：全站 TLS 最低版本升至 TLSv1.3、配置代理升至 2.4.1"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:30:53Z",
+              "sample_status": "ok",
+              "observed": "TLSv1.3"
+            }
+          ]
+        },
+        {
+          "key": "agent.version",
+          "description": "配置代理 agent 版本",
+          "type": "str",
+          "target": "2.4.1",
+          "presence": "present",
+          "observed": "2.4.1",
+          "state": "compliant",
+          "reason_code": "MATCH_TARGET",
+          "exception": null,
+          "last_observed": null,
+          "last_observed_at": null,
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "agent.version",
+              "target_value": "2.4.1",
+              "revision_id": "rev-batch-20261203-tls-agent",
+              "revision_effective_at": "2026-12-03T00:00:00Z",
+              "revision_title": "批量修订：全站 TLS 最低版本升至 TLSv1.3、配置代理升至 2.4.1"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:30:53Z",
+              "sample_status": "ok",
+              "observed": "2.4.1"
+            }
+          ]
+        },
+        {
+          "key": "nginx.worker_processes",
+          "description": "Nginx worker 进程数",
+          "type": "str",
+          "target": "auto",
+          "presence": "present",
+          "observed": "auto",
+          "state": "compliant",
+          "reason_code": "MATCH_TARGET",
+          "exception": null,
+          "last_observed": null,
+          "last_observed_at": null,
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "nginx.worker_processes",
+              "target_value": "auto",
+              "revision_id": "rev-baseline-20261101",
+              "revision_effective_at": "2026-11-01T00:00:00Z",
+              "revision_title": "目标状态基线（2026-11 版）"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:30:53Z",
+              "sample_status": "ok",
+              "observed": "auto"
+            }
+          ]
+        },
+        {
+          "key": "nginx.worker_connections",
+          "description": "Nginx 单个 worker 最大连接数",
+          "type": "int",
+          "target": 1024,
+          "presence": "present",
+          "observed": 512,
+          "state": "drift_unauthorized",
+          "reason_code": "DRIFT_NO_EXCEPTION",
+          "exception": null,
+          "last_observed": null,
+          "last_observed_at": null,
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "nginx.worker_connections",
+              "target_value": 1024,
+              "revision_id": "rev-baseline-20261101",
+              "revision_effective_at": "2026-11-01T00:00:00Z",
+              "revision_title": "目标状态基线（2026-11 版）"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:30:53Z",
+              "sample_status": "ok",
+              "observed": 512
+            }
+          ]
+        },
+        {
+          "key": "logging.level",
+          "description": "服务日志级别",
+          "type": "str",
+          "target": "info",
+          "presence": "present",
+          "observed": "info",
+          "state": "compliant",
+          "reason_code": "MATCH_TARGET",
+          "exception": null,
+          "last_observed": null,
+          "last_observed_at": null,
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "logging.level",
+              "target_value": "info",
+              "revision_id": "rev-baseline-20261101",
+              "revision_effective_at": "2026-11-01T00:00:00Z",
+              "revision_title": "目标状态基线（2026-11 版）"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:30:53Z",
+              "sample_status": "ok",
+              "observed": "info"
+            }
+          ]
+        }
+      ],
+      "evidence_refs": [
+        "sample:web-02:2026-12-04T08:30:53Z",
+        "target-revision:rev-baseline-20261101",
+        "target-revision:rev-batch-20261203-tls-agent"
+      ]
+    },
+    {
+      "host_id": "web-03",
+      "role": "web",
+      "hostname": "web-03.prod.local",
+      "ip": "10.10.1.13",
+      "zone": "az-b",
+      "owner": "web-platform",
+      "env": "prod",
+      "as_of": "2026-12-04T09:00:00Z",
+      "sample": {
+        "status": "ok",
+        "collected_at": "2026-12-04T08:43:16Z",
+        "collector": "host-agent/2.4.1",
+        "missing_keys": [],
+        "error_count": 0,
+        "has_prior_sample": false
+      },
+      "classification": "authorized_exception",
+      "classification_label": "有效例外保护中",
+      "needs_action": false,
+      "corrective_actions": [],
+      "advisories": [],
+      "key_results": [
+        {
+          "key": "network.ip_forward",
+          "description": "内核 IPv4 转发开关",
+          "type": "int",
+          "target": 0,
+          "presence": "present",
+          "observed": 0,
+          "state": "compliant",
+          "reason_code": "MATCH_TARGET",
+          "exception": null,
+          "last_observed": null,
+          "last_observed_at": null,
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "network.ip_forward",
+              "target_value": 0,
+              "revision_id": "rev-baseline-20261101",
+              "revision_effective_at": "2026-11-01T00:00:00Z",
+              "revision_title": "目标状态基线（2026-11 版）"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:43:16Z",
+              "sample_status": "ok",
+              "observed": 0
+            }
+          ]
+        },
+        {
+          "key": "ssh.permit_root_login",
+          "description": "SSH 是否允许 root 直接登录",
+          "type": "str",
+          "target": "no",
+          "presence": "present",
+          "observed": "no",
+          "state": "compliant",
+          "reason_code": "MATCH_TARGET",
+          "exception": null,
+          "last_observed": null,
+          "last_observed_at": null,
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "ssh.permit_root_login",
+              "target_value": "no",
+              "revision_id": "rev-baseline-20261101",
+              "revision_effective_at": "2026-11-01T00:00:00Z",
+              "revision_title": "目标状态基线（2026-11 版）"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:43:16Z",
+              "sample_status": "ok",
+              "observed": "no"
+            }
+          ]
+        },
+        {
+          "key": "ssh.password_authentication",
+          "description": "SSH 是否允许密码认证",
+          "type": "str",
+          "target": "no",
+          "presence": "present",
+          "observed": "no",
+          "state": "compliant",
+          "reason_code": "MATCH_TARGET",
+          "exception": null,
+          "last_observed": null,
+          "last_observed_at": null,
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "ssh.password_authentication",
+              "target_value": "no",
+              "revision_id": "rev-baseline-20261101",
+              "revision_effective_at": "2026-11-01T00:00:00Z",
+              "revision_title": "目标状态基线（2026-11 版）"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:43:16Z",
+              "sample_status": "ok",
+              "observed": "no"
+            }
+          ]
+        },
+        {
+          "key": "tls.min_version",
+          "description": "TLS 最低协议版本",
+          "type": "str",
+          "target": "TLSv1.3",
+          "presence": "present",
+          "observed": "TLSv1.3",
+          "state": "compliant",
+          "reason_code": "MATCH_TARGET",
+          "exception": null,
+          "last_observed": null,
+          "last_observed_at": null,
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "tls.min_version",
+              "target_value": "TLSv1.3",
+              "revision_id": "rev-batch-20261203-tls-agent",
+              "revision_effective_at": "2026-12-03T00:00:00Z",
+              "revision_title": "批量修订：全站 TLS 最低版本升至 TLSv1.3、配置代理升至 2.4.1"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:43:16Z",
+              "sample_status": "ok",
+              "observed": "TLSv1.3"
+            }
+          ]
+        },
+        {
+          "key": "agent.version",
+          "description": "配置代理 agent 版本",
+          "type": "str",
+          "target": "2.4.1",
+          "presence": "present",
+          "observed": "2.4.1",
+          "state": "compliant",
+          "reason_code": "MATCH_TARGET",
+          "exception": null,
+          "last_observed": null,
+          "last_observed_at": null,
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "agent.version",
+              "target_value": "2.4.1",
+              "revision_id": "rev-batch-20261203-tls-agent",
+              "revision_effective_at": "2026-12-03T00:00:00Z",
+              "revision_title": "批量修订：全站 TLS 最低版本升至 TLSv1.3、配置代理升至 2.4.1"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:43:16Z",
+              "sample_status": "ok",
+              "observed": "2.4.1"
+            }
+          ]
+        },
+        {
+          "key": "nginx.worker_processes",
+          "description": "Nginx worker 进程数",
+          "type": "str",
+          "target": "auto",
+          "presence": "present",
+          "observed": "1",
+          "state": "authorized_drift",
+          "reason_code": "AUTHORIZED_EXCEPTION",
+          "exception": {
+            "exception_id": "EX-MAINT-071",
+            "reason": "Nginx 版本升级期间以单 worker 维护模式运行",
+            "owner": "web-platform",
+            "valid_from": "2026-12-01T08:00:00Z",
+            "expires_at": "2026-12-10T18:00:00Z",
+            "granted": {
+              "nginx.worker_processes": "1"
+            }
+          },
+          "last_observed": null,
+          "last_observed_at": null,
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "nginx.worker_processes",
+              "target_value": "auto",
+              "revision_id": "rev-baseline-20261101",
+              "revision_effective_at": "2026-11-01T00:00:00Z",
+              "revision_title": "目标状态基线（2026-11 版）"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:43:16Z",
+              "sample_status": "ok",
+              "observed": "1"
+            },
+            {
+              "kind": "exception",
+              "exception_id": "EX-MAINT-071",
+              "window": [
+                "2026-12-01T08:00:00Z",
+                "2026-12-10T18:00:00Z"
+              ],
+              "granted": {
+                "nginx.worker_processes": "1"
+              },
+              "matches_granted": true,
+              "note": "偏离发生在有效维护例外窗口内且与授权状态一致，本次不纠正"
+            }
+          ]
+        },
+        {
+          "key": "nginx.worker_connections",
+          "description": "Nginx 单个 worker 最大连接数",
+          "type": "int",
+          "target": 1024,
+          "presence": "present",
+          "observed": 1024,
+          "state": "compliant",
+          "reason_code": "MATCH_TARGET",
+          "exception": null,
+          "last_observed": null,
+          "last_observed_at": null,
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "nginx.worker_connections",
+              "target_value": 1024,
+              "revision_id": "rev-baseline-20261101",
+              "revision_effective_at": "2026-11-01T00:00:00Z",
+              "revision_title": "目标状态基线（2026-11 版）"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:43:16Z",
+              "sample_status": "ok",
+              "observed": 1024
+            }
+          ]
+        },
+        {
+          "key": "logging.level",
+          "description": "服务日志级别",
+          "type": "str",
+          "target": "info",
+          "presence": "present",
+          "observed": "info",
+          "state": "compliant",
+          "reason_code": "MATCH_TARGET",
+          "exception": null,
+          "last_observed": null,
+          "last_observed_at": null,
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "logging.level",
+              "target_value": "info",
+              "revision_id": "rev-baseline-20261101",
+              "revision_effective_at": "2026-11-01T00:00:00Z",
+              "revision_title": "目标状态基线（2026-11 版）"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:43:16Z",
+              "sample_status": "ok",
+              "observed": "info"
+            }
+          ]
+        }
+      ],
+      "evidence_refs": [
+        "sample:web-03:2026-12-04T08:43:16Z",
+        "target-revision:rev-baseline-20261101",
+        "target-revision:rev-batch-20261203-tls-agent",
+        "exception:EX-MAINT-071:active"
+      ]
+    },
+    {
+      "host_id": "web-04",
+      "role": "web",
+      "hostname": "web-04.prod.local",
+      "ip": "10.10.1.14",
+      "zone": "az-b",
+      "owner": "web-platform",
+      "env": "prod",
+      "as_of": "2026-12-04T09:00:00Z",
+      "sample": {
+        "status": "ok",
+        "collected_at": "2026-12-04T08:34:40Z",
+        "collector": "host-agent/2.4.1",
+        "missing_keys": [],
+        "error_count": 0,
+        "has_prior_sample": false
+      },
+      "classification": "expired_exception_drift",
+      "classification_label": "例外到期仍漂移",
+      "needs_action": true,
+      "corrective_actions": [
+        {
+          "action_id": "act-web-04-set-logging_level",
+          "type": "set_config",
+          "host_id": "web-04",
+          "key": "logging.level",
+          "keys": [
+            "logging.level"
+          ],
+          "target": "info",
+          "observed": "debug",
+          "reason_code": "DRIFT_EXCEPTION_EXPIRED",
+          "exception_id": "EX-MAINT-058",
+          "evidence": [
+            {
+              "kind": "target",
+              "key": "logging.level",
+              "target_value": "info",
+              "revision_id": "rev-baseline-20261101",
+              "revision_effective_at": "2026-11-01T00:00:00Z",
+              "revision_title": "目标状态基线（2026-11 版）"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:34:40Z",
+              "sample_status": "ok",
+              "observed": "debug"
+            },
+            {
+              "kind": "exception_record",
+              "exception_id": "EX-MAINT-058",
+              "window": [
+                "2026-11-20T00:00:00Z",
+                "2026-11-27T23:59:00Z"
+              ],
+              "window_state": "expired",
+              "granted": {
+                "logging.level": "debug"
+              },
+              "note": "例外已到期，不再覆盖当前偏离"
+            }
+          ]
+        }
+      ],
+      "advisories": [],
+      "key_results": [
+        {
+          "key": "network.ip_forward",
+          "description": "内核 IPv4 转发开关",
+          "type": "int",
+          "target": 0,
+          "presence": "present",
+          "observed": 0,
+          "state": "compliant",
+          "reason_code": "MATCH_TARGET",
+          "exception": null,
+          "last_observed": null,
+          "last_observed_at": null,
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "network.ip_forward",
+              "target_value": 0,
+              "revision_id": "rev-baseline-20261101",
+              "revision_effective_at": "2026-11-01T00:00:00Z",
+              "revision_title": "目标状态基线（2026-11 版）"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:34:40Z",
+              "sample_status": "ok",
+              "observed": 0
+            }
+          ]
+        },
+        {
+          "key": "ssh.permit_root_login",
+          "description": "SSH 是否允许 root 直接登录",
+          "type": "str",
+          "target": "no",
+          "presence": "present",
+          "observed": "no",
+          "state": "compliant",
+          "reason_code": "MATCH_TARGET",
+          "exception": null,
+          "last_observed": null,
+          "last_observed_at": null,
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "ssh.permit_root_login",
+              "target_value": "no",
+              "revision_id": "rev-baseline-20261101",
+              "revision_effective_at": "2026-11-01T00:00:00Z",
+              "revision_title": "目标状态基线（2026-11 版）"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:34:40Z",
+              "sample_status": "ok",
+              "observed": "no"
+            }
+          ]
+        },
+        {
+          "key": "ssh.password_authentication",
+          "description": "SSH 是否允许密码认证",
+          "type": "str",
+          "target": "no",
+          "presence": "present",
+          "observed": "no",
+          "state": "compliant",
+          "reason_code": "MATCH_TARGET",
+          "exception": null,
+          "last_observed": null,
+          "last_observed_at": null,
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "ssh.password_authentication",
+              "target_value": "no",
+              "revision_id": "rev-baseline-20261101",
+              "revision_effective_at": "2026-11-01T00:00:00Z",
+              "revision_title": "目标状态基线（2026-11 版）"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:34:40Z",
+              "sample_status": "ok",
+              "observed": "no"
+            }
+          ]
+        },
+        {
+          "key": "tls.min_version",
+          "description": "TLS 最低协议版本",
+          "type": "str",
+          "target": "TLSv1.3",
+          "presence": "present",
+          "observed": "TLSv1.3",
+          "state": "compliant",
+          "reason_code": "MATCH_TARGET",
+          "exception": null,
+          "last_observed": null,
+          "last_observed_at": null,
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "tls.min_version",
+              "target_value": "TLSv1.3",
+              "revision_id": "rev-batch-20261203-tls-agent",
+              "revision_effective_at": "2026-12-03T00:00:00Z",
+              "revision_title": "批量修订：全站 TLS 最低版本升至 TLSv1.3、配置代理升至 2.4.1"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:34:40Z",
+              "sample_status": "ok",
+              "observed": "TLSv1.3"
+            }
+          ]
+        },
+        {
+          "key": "agent.version",
+          "description": "配置代理 agent 版本",
+          "type": "str",
+          "target": "2.4.1",
+          "presence": "present",
+          "observed": "2.4.1",
+          "state": "compliant",
+          "reason_code": "MATCH_TARGET",
+          "exception": null,
+          "last_observed": null,
+          "last_observed_at": null,
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "agent.version",
+              "target_value": "2.4.1",
+              "revision_id": "rev-batch-20261203-tls-agent",
+              "revision_effective_at": "2026-12-03T00:00:00Z",
+              "revision_title": "批量修订：全站 TLS 最低版本升至 TLSv1.3、配置代理升至 2.4.1"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:34:40Z",
+              "sample_status": "ok",
+              "observed": "2.4.1"
+            }
+          ]
+        },
+        {
+          "key": "nginx.worker_processes",
+          "description": "Nginx worker 进程数",
+          "type": "str",
+          "target": "auto",
+          "presence": "present",
+          "observed": "auto",
+          "state": "compliant",
+          "reason_code": "MATCH_TARGET",
+          "exception": null,
+          "last_observed": null,
+          "last_observed_at": null,
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "nginx.worker_processes",
+              "target_value": "auto",
+              "revision_id": "rev-baseline-20261101",
+              "revision_effective_at": "2026-11-01T00:00:00Z",
+              "revision_title": "目标状态基线（2026-11 版）"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:34:40Z",
+              "sample_status": "ok",
+              "observed": "auto"
+            }
+          ]
+        },
+        {
+          "key": "nginx.worker_connections",
+          "description": "Nginx 单个 worker 最大连接数",
+          "type": "int",
+          "target": 1024,
+          "presence": "present",
+          "observed": 1024,
+          "state": "compliant",
+          "reason_code": "MATCH_TARGET",
+          "exception": null,
+          "last_observed": null,
+          "last_observed_at": null,
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "nginx.worker_connections",
+              "target_value": 1024,
+              "revision_id": "rev-baseline-20261101",
+              "revision_effective_at": "2026-11-01T00:00:00Z",
+              "revision_title": "目标状态基线（2026-11 版）"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:34:40Z",
+              "sample_status": "ok",
+              "observed": 1024
+            }
+          ]
+        },
+        {
+          "key": "logging.level",
+          "description": "服务日志级别",
+          "type": "str",
+          "target": "info",
+          "presence": "present",
+          "observed": "debug",
+          "state": "drift_unauthorized",
+          "reason_code": "DRIFT_EXCEPTION_EXPIRED",
+          "exception": {
+            "exception_id": "EX-MAINT-058",
+            "reason": "线上故障排查临时开启 debug 日志",
+            "owner": "web-platform",
+            "valid_from": "2026-11-20T00:00:00Z",
+            "expires_at": "2026-11-27T23:59:00Z",
+            "granted": {
+              "logging.level": "debug"
+            }
+          },
+          "last_observed": null,
+          "last_observed_at": null,
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "logging.level",
+              "target_value": "info",
+              "revision_id": "rev-baseline-20261101",
+              "revision_effective_at": "2026-11-01T00:00:00Z",
+              "revision_title": "目标状态基线（2026-11 版）"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:34:40Z",
+              "sample_status": "ok",
+              "observed": "debug"
+            },
+            {
+              "kind": "exception_record",
+              "exception_id": "EX-MAINT-058",
+              "window": [
+                "2026-11-20T00:00:00Z",
+                "2026-11-27T23:59:00Z"
+              ],
+              "window_state": "expired",
+              "granted": {
+                "logging.level": "debug"
+              },
+              "note": "例外已到期，不再覆盖当前偏离"
+            }
+          ]
+        }
+      ],
+      "evidence_refs": [
+        "sample:web-04:2026-12-04T08:34:40Z",
+        "target-revision:rev-baseline-20261101",
+        "target-revision:rev-batch-20261203-tls-agent",
+        "exception:EX-MAINT-058:expired"
+      ]
+    },
+    {
+      "host_id": "db-01",
+      "role": "db",
+      "hostname": "db-01.prod.local",
+      "ip": "10.20.2.21",
+      "zone": "az-a",
+      "owner": "data-platform",
+      "env": "prod",
+      "as_of": "2026-12-04T09:00:00Z",
+      "sample": {
+        "status": "ok",
+        "collected_at": "2026-12-04T08:39:26Z",
+        "collector": "host-agent/2.4.1",
+        "missing_keys": [],
+        "error_count": 0,
+        "has_prior_sample": false
+      },
+      "classification": "authorized_exception",
+      "classification_label": "有效例外保护中",
+      "needs_action": false,
+      "corrective_actions": [],
+      "advisories": [
+        {
+          "type": "watch_exception",
+          "exception_id": "EX-MAINT-074",
+          "keys": [
+            "tls.min_version"
+          ],
+          "expires_at": "2026-12-05T12:00:00Z",
+          "hours_remaining": 27.0,
+          "message": "例外 EX-MAINT-074 将于 2026-12-05T12:00:00Z 到期（约 27.0 小时后），到期后覆盖的偏离将转为待纠正"
+        }
+      ],
+      "key_results": [
+        {
+          "key": "network.ip_forward",
+          "description": "内核 IPv4 转发开关",
+          "type": "int",
+          "target": 0,
+          "presence": "present",
+          "observed": 0,
+          "state": "compliant",
+          "reason_code": "MATCH_TARGET",
+          "exception": null,
+          "last_observed": null,
+          "last_observed_at": null,
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "network.ip_forward",
+              "target_value": 0,
+              "revision_id": "rev-baseline-20261101",
+              "revision_effective_at": "2026-11-01T00:00:00Z",
+              "revision_title": "目标状态基线（2026-11 版）"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:39:26Z",
+              "sample_status": "ok",
+              "observed": 0
+            }
+          ]
+        },
+        {
+          "key": "ssh.permit_root_login",
+          "description": "SSH 是否允许 root 直接登录",
+          "type": "str",
+          "target": "no",
+          "presence": "present",
+          "observed": "no",
+          "state": "compliant",
+          "reason_code": "MATCH_TARGET",
+          "exception": null,
+          "last_observed": null,
+          "last_observed_at": null,
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "ssh.permit_root_login",
+              "target_value": "no",
+              "revision_id": "rev-baseline-20261101",
+              "revision_effective_at": "2026-11-01T00:00:00Z",
+              "revision_title": "目标状态基线（2026-11 版）"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:39:26Z",
+              "sample_status": "ok",
+              "observed": "no"
+            }
+          ]
+        },
+        {
+          "key": "ssh.password_authentication",
+          "description": "SSH 是否允许密码认证",
+          "type": "str",
+          "target": "no",
+          "presence": "present",
+          "observed": "no",
+          "state": "compliant",
+          "reason_code": "MATCH_TARGET",
+          "exception": null,
+          "last_observed": null,
+          "last_observed_at": null,
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "ssh.password_authentication",
+              "target_value": "no",
+              "revision_id": "rev-baseline-20261101",
+              "revision_effective_at": "2026-11-01T00:00:00Z",
+              "revision_title": "目标状态基线（2026-11 版）"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:39:26Z",
+              "sample_status": "ok",
+              "observed": "no"
+            }
+          ]
+        },
+        {
+          "key": "tls.min_version",
+          "description": "TLS 最低协议版本",
+          "type": "str",
+          "target": "TLSv1.3",
+          "presence": "present",
+          "observed": "TLSv1.2",
+          "state": "authorized_drift",
+          "reason_code": "AUTHORIZED_EXCEPTION",
+          "exception": {
+            "exception_id": "EX-MAINT-074",
+            "reason": "旧版监控客户端兼容窗口，维护期内保留 TLS1.2",
+            "owner": "data-platform",
+            "valid_from": "2026-12-02T00:00:00Z",
+            "expires_at": "2026-12-05T12:00:00Z",
+            "granted": {
+              "tls.min_version": "TLSv1.2"
+            }
+          },
+          "last_observed": null,
+          "last_observed_at": null,
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "tls.min_version",
+              "target_value": "TLSv1.3",
+              "revision_id": "rev-batch-20261203-tls-agent",
+              "revision_effective_at": "2026-12-03T00:00:00Z",
+              "revision_title": "批量修订：全站 TLS 最低版本升至 TLSv1.3、配置代理升至 2.4.1"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:39:26Z",
+              "sample_status": "ok",
+              "observed": "TLSv1.2"
+            },
+            {
+              "kind": "exception",
+              "exception_id": "EX-MAINT-074",
+              "window": [
+                "2026-12-02T00:00:00Z",
+                "2026-12-05T12:00:00Z"
+              ],
+              "granted": {
+                "tls.min_version": "TLSv1.2"
+              },
+              "matches_granted": true,
+              "note": "偏离发生在有效维护例外窗口内且与授权状态一致，本次不纠正"
+            }
+          ]
+        },
+        {
+          "key": "agent.version",
+          "description": "配置代理 agent 版本",
+          "type": "str",
+          "target": "2.4.1",
+          "presence": "present",
+          "observed": "2.4.1",
+          "state": "compliant",
+          "reason_code": "MATCH_TARGET",
+          "exception": null,
+          "last_observed": null,
+          "last_observed_at": null,
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "agent.version",
+              "target_value": "2.4.1",
+              "revision_id": "rev-batch-20261203-tls-agent",
+              "revision_effective_at": "2026-12-03T00:00:00Z",
+              "revision_title": "批量修订：全站 TLS 最低版本升至 TLSv1.3、配置代理升至 2.4.1"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:39:26Z",
+              "sample_status": "ok",
+              "observed": "2.4.1"
+            }
+          ]
+        },
+        {
+          "key": "nginx.worker_processes",
+          "description": "Nginx worker 进程数",
+          "type": "str",
+          "target": "auto",
+          "presence": "present",
+          "observed": "auto",
+          "state": "compliant",
+          "reason_code": "MATCH_TARGET",
+          "exception": null,
+          "last_observed": null,
+          "last_observed_at": null,
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "nginx.worker_processes",
+              "target_value": "auto",
+              "revision_id": "rev-baseline-20261101",
+              "revision_effective_at": "2026-11-01T00:00:00Z",
+              "revision_title": "目标状态基线（2026-11 版）"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:39:26Z",
+              "sample_status": "ok",
+              "observed": "auto"
+            }
+          ]
+        },
+        {
+          "key": "nginx.worker_connections",
+          "description": "Nginx 单个 worker 最大连接数",
+          "type": "int",
+          "target": 1024,
+          "presence": "present",
+          "observed": 1024,
+          "state": "compliant",
+          "reason_code": "MATCH_TARGET",
+          "exception": null,
+          "last_observed": null,
+          "last_observed_at": null,
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "nginx.worker_connections",
+              "target_value": 1024,
+              "revision_id": "rev-baseline-20261101",
+              "revision_effective_at": "2026-11-01T00:00:00Z",
+              "revision_title": "目标状态基线（2026-11 版）"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:39:26Z",
+              "sample_status": "ok",
+              "observed": 1024
+            }
+          ]
+        },
+        {
+          "key": "logging.level",
+          "description": "服务日志级别",
+          "type": "str",
+          "target": "info",
+          "presence": "present",
+          "observed": "info",
+          "state": "compliant",
+          "reason_code": "MATCH_TARGET",
+          "exception": null,
+          "last_observed": null,
+          "last_observed_at": null,
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "logging.level",
+              "target_value": "info",
+              "revision_id": "rev-baseline-20261101",
+              "revision_effective_at": "2026-11-01T00:00:00Z",
+              "revision_title": "目标状态基线（2026-11 版）"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:39:26Z",
+              "sample_status": "ok",
+              "observed": "info"
+            }
+          ]
+        }
+      ],
+      "evidence_refs": [
+        "sample:db-01:2026-12-04T08:39:26Z",
+        "target-revision:rev-baseline-20261101",
+        "target-revision:rev-batch-20261203-tls-agent",
+        "exception:EX-MAINT-074:active"
+      ]
+    },
+    {
+      "host_id": "db-02",
+      "role": "db",
+      "hostname": "db-02.prod.local",
+      "ip": "10.20.2.22",
+      "zone": "az-c",
+      "owner": "data-platform",
+      "env": "prod",
+      "as_of": "2026-12-04T09:00:00Z",
+      "sample": {
+        "status": "ok",
+        "collected_at": "2026-12-04T08:38:58Z",
+        "collector": "host-agent/2.4.1",
+        "missing_keys": [],
+        "error_count": 0,
+        "has_prior_sample": false
+      },
+      "classification": "expired_exception_drift",
+      "classification_label": "例外到期仍漂移",
+      "needs_action": true,
+      "corrective_actions": [
+        {
+          "action_id": "act-db-02-set-ssh_permit_root_login",
+          "type": "set_config",
+          "host_id": "db-02",
+          "key": "ssh.permit_root_login",
+          "keys": [
+            "ssh.permit_root_login"
+          ],
+          "target": "no",
+          "observed": "yes",
+          "reason_code": "DRIFT_EXCEPTION_EXPIRED",
+          "exception_id": "EX-MAINT-066",
+          "evidence": [
+            {
+              "kind": "target",
+              "key": "ssh.permit_root_login",
+              "target_value": "no",
+              "revision_id": "rev-baseline-20261101",
+              "revision_effective_at": "2026-11-01T00:00:00Z",
+              "revision_title": "目标状态基线（2026-11 版）"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:38:58Z",
+              "sample_status": "ok",
+              "observed": "yes"
+            },
+            {
+              "kind": "exception_record",
+              "exception_id": "EX-MAINT-066",
+              "window": [
+                "2026-11-24T00:00:00Z",
+                "2026-11-28T12:00:00Z"
+              ],
+              "window_state": "expired",
+              "granted": {
+                "ssh.permit_root_login": "yes"
+              },
+              "note": "例外已到期，不再覆盖当前偏离"
+            }
+          ]
+        }
+      ],
+      "advisories": [],
+      "key_results": [
+        {
+          "key": "network.ip_forward",
+          "description": "内核 IPv4 转发开关",
+          "type": "int",
+          "target": 0,
+          "presence": "present",
+          "observed": 0,
+          "state": "compliant",
+          "reason_code": "MATCH_TARGET",
+          "exception": null,
+          "last_observed": null,
+          "last_observed_at": null,
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "network.ip_forward",
+              "target_value": 0,
+              "revision_id": "rev-baseline-20261101",
+              "revision_effective_at": "2026-11-01T00:00:00Z",
+              "revision_title": "目标状态基线（2026-11 版）"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:38:58Z",
+              "sample_status": "ok",
+              "observed": 0
+            }
+          ]
+        },
+        {
+          "key": "ssh.permit_root_login",
+          "description": "SSH 是否允许 root 直接登录",
+          "type": "str",
+          "target": "no",
+          "presence": "present",
+          "observed": "yes",
+          "state": "drift_unauthorized",
+          "reason_code": "DRIFT_EXCEPTION_EXPIRED",
+          "exception": {
+            "exception_id": "EX-MAINT-066",
+            "reason": "数据库紧急迁移期间临时允许 root SSH",
+            "owner": "data-platform",
+            "valid_from": "2026-11-24T00:00:00Z",
+            "expires_at": "2026-11-28T12:00:00Z",
+            "granted": {
+              "ssh.permit_root_login": "yes"
+            }
+          },
+          "last_observed": null,
+          "last_observed_at": null,
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "ssh.permit_root_login",
+              "target_value": "no",
+              "revision_id": "rev-baseline-20261101",
+              "revision_effective_at": "2026-11-01T00:00:00Z",
+              "revision_title": "目标状态基线（2026-11 版）"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:38:58Z",
+              "sample_status": "ok",
+              "observed": "yes"
+            },
+            {
+              "kind": "exception_record",
+              "exception_id": "EX-MAINT-066",
+              "window": [
+                "2026-11-24T00:00:00Z",
+                "2026-11-28T12:00:00Z"
+              ],
+              "window_state": "expired",
+              "granted": {
+                "ssh.permit_root_login": "yes"
+              },
+              "note": "例外已到期，不再覆盖当前偏离"
+            }
+          ]
+        },
+        {
+          "key": "ssh.password_authentication",
+          "description": "SSH 是否允许密码认证",
+          "type": "str",
+          "target": "no",
+          "presence": "present",
+          "observed": "no",
+          "state": "compliant",
+          "reason_code": "MATCH_TARGET",
+          "exception": null,
+          "last_observed": null,
+          "last_observed_at": null,
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "ssh.password_authentication",
+              "target_value": "no",
+              "revision_id": "rev-baseline-20261101",
+              "revision_effective_at": "2026-11-01T00:00:00Z",
+              "revision_title": "目标状态基线（2026-11 版）"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:38:58Z",
+              "sample_status": "ok",
+              "observed": "no"
+            }
+          ]
+        },
+        {
+          "key": "tls.min_version",
+          "description": "TLS 最低协议版本",
+          "type": "str",
+          "target": "TLSv1.3",
+          "presence": "present",
+          "observed": "TLSv1.3",
+          "state": "compliant",
+          "reason_code": "MATCH_TARGET",
+          "exception": null,
+          "last_observed": null,
+          "last_observed_at": null,
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "tls.min_version",
+              "target_value": "TLSv1.3",
+              "revision_id": "rev-batch-20261203-tls-agent",
+              "revision_effective_at": "2026-12-03T00:00:00Z",
+              "revision_title": "批量修订：全站 TLS 最低版本升至 TLSv1.3、配置代理升至 2.4.1"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:38:58Z",
+              "sample_status": "ok",
+              "observed": "TLSv1.3"
+            }
+          ]
+        },
+        {
+          "key": "agent.version",
+          "description": "配置代理 agent 版本",
+          "type": "str",
+          "target": "2.4.1",
+          "presence": "present",
+          "observed": "2.4.1",
+          "state": "compliant",
+          "reason_code": "MATCH_TARGET",
+          "exception": null,
+          "last_observed": null,
+          "last_observed_at": null,
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "agent.version",
+              "target_value": "2.4.1",
+              "revision_id": "rev-batch-20261203-tls-agent",
+              "revision_effective_at": "2026-12-03T00:00:00Z",
+              "revision_title": "批量修订：全站 TLS 最低版本升至 TLSv1.3、配置代理升至 2.4.1"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:38:58Z",
+              "sample_status": "ok",
+              "observed": "2.4.1"
+            }
+          ]
+        },
+        {
+          "key": "nginx.worker_processes",
+          "description": "Nginx worker 进程数",
+          "type": "str",
+          "target": "auto",
+          "presence": "present",
+          "observed": "auto",
+          "state": "compliant",
+          "reason_code": "MATCH_TARGET",
+          "exception": null,
+          "last_observed": null,
+          "last_observed_at": null,
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "nginx.worker_processes",
+              "target_value": "auto",
+              "revision_id": "rev-baseline-20261101",
+              "revision_effective_at": "2026-11-01T00:00:00Z",
+              "revision_title": "目标状态基线（2026-11 版）"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:38:58Z",
+              "sample_status": "ok",
+              "observed": "auto"
+            }
+          ]
+        },
+        {
+          "key": "nginx.worker_connections",
+          "description": "Nginx 单个 worker 最大连接数",
+          "type": "int",
+          "target": 1024,
+          "presence": "present",
+          "observed": 1024,
+          "state": "compliant",
+          "reason_code": "MATCH_TARGET",
+          "exception": null,
+          "last_observed": null,
+          "last_observed_at": null,
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "nginx.worker_connections",
+              "target_value": 1024,
+              "revision_id": "rev-baseline-20261101",
+              "revision_effective_at": "2026-11-01T00:00:00Z",
+              "revision_title": "目标状态基线（2026-11 版）"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:38:58Z",
+              "sample_status": "ok",
+              "observed": 1024
+            }
+          ]
+        },
+        {
+          "key": "logging.level",
+          "description": "服务日志级别",
+          "type": "str",
+          "target": "info",
+          "presence": "present",
+          "observed": "info",
+          "state": "compliant",
+          "reason_code": "MATCH_TARGET",
+          "exception": null,
+          "last_observed": null,
+          "last_observed_at": null,
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "logging.level",
+              "target_value": "info",
+              "revision_id": "rev-baseline-20261101",
+              "revision_effective_at": "2026-11-01T00:00:00Z",
+              "revision_title": "目标状态基线（2026-11 版）"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:38:58Z",
+              "sample_status": "ok",
+              "observed": "info"
+            }
+          ]
+        }
+      ],
+      "evidence_refs": [
+        "sample:db-02:2026-12-04T08:38:58Z",
+        "target-revision:rev-baseline-20261101",
+        "target-revision:rev-batch-20261203-tls-agent",
+        "exception:EX-MAINT-066:expired"
+      ]
+    },
+    {
+      "host_id": "db-03",
+      "role": "db",
+      "hostname": "db-03.prod.local",
+      "ip": "10.20.2.23",
+      "zone": "az-c",
+      "owner": "sre-security",
+      "env": "prod",
+      "as_of": "2026-12-04T09:00:00Z",
+      "sample": {
+        "status": "ok",
+        "collected_at": "2026-12-04T08:37:07Z",
+        "collector": "host-agent/2.4.1",
+        "missing_keys": [],
+        "error_count": 0,
+        "has_prior_sample": false
+      },
+      "classification": "exception_conflict",
+      "classification_label": "例外授权值冲突",
+      "needs_action": true,
+      "corrective_actions": [
+        {
+          "action_id": "act-db-03-review-tls_min_version",
+          "type": "review_exception",
+          "host_id": "db-03",
+          "key": "tls.min_version",
+          "keys": [
+            "tls.min_version"
+          ],
+          "target": null,
+          "observed": "TLSv1.0",
+          "reason_code": "EXCEPTION_GRANT_MISMATCH",
+          "exception_id": "EX-MAINT-075",
+          "evidence": [
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:37:07Z",
+              "sample_status": "ok",
+              "observed": "TLSv1.0"
+            },
+            {
+              "kind": "exception_conflict",
+              "exception_id": "EX-MAINT-075",
+              "window": [
+                "2026-12-03T20:00:00Z",
+                "2026-12-06T20:00:00Z"
+              ],
+              "granted": {
+                "tls.min_version": "TLSv1.2"
+              },
+              "observed": "TLSv1.0",
+              "note": "有效例外的授权值与实测不一致；例外不能为该实际值背书，需人工复核，自动计划不得写入该键"
+            }
+          ]
+        }
+      ],
+      "advisories": [],
+      "key_results": [
+        {
+          "key": "network.ip_forward",
+          "description": "内核 IPv4 转发开关",
+          "type": "int",
+          "target": 0,
+          "presence": "present",
+          "observed": 0,
+          "state": "compliant",
+          "reason_code": "MATCH_TARGET",
+          "exception": null,
+          "last_observed": null,
+          "last_observed_at": null,
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "network.ip_forward",
+              "target_value": 0,
+              "revision_id": "rev-baseline-20261101",
+              "revision_effective_at": "2026-11-01T00:00:00Z",
+              "revision_title": "目标状态基线（2026-11 版）"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:37:07Z",
+              "sample_status": "ok",
+              "observed": 0
+            }
+          ]
+        },
+        {
+          "key": "ssh.permit_root_login",
+          "description": "SSH 是否允许 root 直接登录",
+          "type": "str",
+          "target": "no",
+          "presence": "present",
+          "observed": "no",
+          "state": "compliant",
+          "reason_code": "MATCH_TARGET",
+          "exception": null,
+          "last_observed": null,
+          "last_observed_at": null,
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "ssh.permit_root_login",
+              "target_value": "no",
+              "revision_id": "rev-baseline-20261101",
+              "revision_effective_at": "2026-11-01T00:00:00Z",
+              "revision_title": "目标状态基线（2026-11 版）"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:37:07Z",
+              "sample_status": "ok",
+              "observed": "no"
+            }
+          ]
+        },
+        {
+          "key": "ssh.password_authentication",
+          "description": "SSH 是否允许密码认证",
+          "type": "str",
+          "target": "no",
+          "presence": "present",
+          "observed": "no",
+          "state": "compliant",
+          "reason_code": "MATCH_TARGET",
+          "exception": null,
+          "last_observed": null,
+          "last_observed_at": null,
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "ssh.password_authentication",
+              "target_value": "no",
+              "revision_id": "rev-baseline-20261101",
+              "revision_effective_at": "2026-11-01T00:00:00Z",
+              "revision_title": "目标状态基线（2026-11 版）"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:37:07Z",
+              "sample_status": "ok",
+              "observed": "no"
+            }
+          ]
+        },
+        {
+          "key": "tls.min_version",
+          "description": "TLS 最低协议版本",
+          "type": "str",
+          "target": "TLSv1.3",
+          "presence": "present",
+          "observed": "TLSv1.0",
+          "state": "exception_grant_mismatch",
+          "reason_code": "EXCEPTION_GRANT_MISMATCH",
+          "exception": {
+            "exception_id": "EX-MAINT-075",
+            "reason": "跨机房灾备演练 break-glass，临时放行旧 TLS",
+            "owner": "sre-security",
+            "valid_from": "2026-12-03T20:00:00Z",
+            "expires_at": "2026-12-06T20:00:00Z",
+            "granted": {
+              "tls.min_version": "TLSv1.2"
+            }
+          },
+          "last_observed": null,
+          "last_observed_at": null,
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "tls.min_version",
+              "target_value": "TLSv1.3",
+              "revision_id": "rev-batch-20261203-tls-agent",
+              "revision_effective_at": "2026-12-03T00:00:00Z",
+              "revision_title": "批量修订：全站 TLS 最低版本升至 TLSv1.3、配置代理升至 2.4.1"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:37:07Z",
+              "sample_status": "ok",
+              "observed": "TLSv1.0"
+            },
+            {
+              "kind": "exception_conflict",
+              "exception_id": "EX-MAINT-075",
+              "window": [
+                "2026-12-03T20:00:00Z",
+                "2026-12-06T20:00:00Z"
+              ],
+              "granted": {
+                "tls.min_version": "TLSv1.2"
+              },
+              "observed": "TLSv1.0",
+              "note": "有效例外的授权值与实测不一致；例外不能为该实际值背书，需人工复核，自动计划不得写入该键"
+            }
+          ]
+        },
+        {
+          "key": "agent.version",
+          "description": "配置代理 agent 版本",
+          "type": "str",
+          "target": "2.4.1",
+          "presence": "present",
+          "observed": "2.4.1",
+          "state": "compliant",
+          "reason_code": "MATCH_TARGET",
+          "exception": null,
+          "last_observed": null,
+          "last_observed_at": null,
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "agent.version",
+              "target_value": "2.4.1",
+              "revision_id": "rev-batch-20261203-tls-agent",
+              "revision_effective_at": "2026-12-03T00:00:00Z",
+              "revision_title": "批量修订：全站 TLS 最低版本升至 TLSv1.3、配置代理升至 2.4.1"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:37:07Z",
+              "sample_status": "ok",
+              "observed": "2.4.1"
+            }
+          ]
+        },
+        {
+          "key": "nginx.worker_processes",
+          "description": "Nginx worker 进程数",
+          "type": "str",
+          "target": "auto",
+          "presence": "present",
+          "observed": "auto",
+          "state": "compliant",
+          "reason_code": "MATCH_TARGET",
+          "exception": null,
+          "last_observed": null,
+          "last_observed_at": null,
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "nginx.worker_processes",
+              "target_value": "auto",
+              "revision_id": "rev-baseline-20261101",
+              "revision_effective_at": "2026-11-01T00:00:00Z",
+              "revision_title": "目标状态基线（2026-11 版）"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:37:07Z",
+              "sample_status": "ok",
+              "observed": "auto"
+            }
+          ]
+        },
+        {
+          "key": "nginx.worker_connections",
+          "description": "Nginx 单个 worker 最大连接数",
+          "type": "int",
+          "target": 1024,
+          "presence": "present",
+          "observed": 1024,
+          "state": "compliant",
+          "reason_code": "MATCH_TARGET",
+          "exception": null,
+          "last_observed": null,
+          "last_observed_at": null,
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "nginx.worker_connections",
+              "target_value": 1024,
+              "revision_id": "rev-baseline-20261101",
+              "revision_effective_at": "2026-11-01T00:00:00Z",
+              "revision_title": "目标状态基线（2026-11 版）"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:37:07Z",
+              "sample_status": "ok",
+              "observed": 1024
+            }
+          ]
+        },
+        {
+          "key": "logging.level",
+          "description": "服务日志级别",
+          "type": "str",
+          "target": "info",
+          "presence": "present",
+          "observed": "info",
+          "state": "compliant",
+          "reason_code": "MATCH_TARGET",
+          "exception": null,
+          "last_observed": null,
+          "last_observed_at": null,
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "logging.level",
+              "target_value": "info",
+              "revision_id": "rev-baseline-20261101",
+              "revision_effective_at": "2026-11-01T00:00:00Z",
+              "revision_title": "目标状态基线（2026-11 版）"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:37:07Z",
+              "sample_status": "ok",
+              "observed": "info"
+            }
+          ]
+        }
+      ],
+      "evidence_refs": [
+        "sample:db-03:2026-12-04T08:37:07Z",
+        "target-revision:rev-baseline-20261101",
+        "target-revision:rev-batch-20261203-tls-agent",
+        "exception:EX-MAINT-075:active"
+      ]
+    },
+    {
+      "host_id": "cache-01",
+      "role": "cache",
+      "hostname": "cache-01.prod.local",
+      "ip": "10.30.3.31",
+      "zone": "az-a",
+      "owner": "middleware",
+      "env": "prod",
+      "as_of": "2026-12-04T09:00:00Z",
+      "sample": {
+        "status": "partial",
+        "collected_at": "2026-12-04T08:52:20Z",
+        "collector": "host-agent/2.4.1",
+        "missing_keys": [
+          "agent.version"
+        ],
+        "error_count": 1,
+        "has_prior_sample": true
+      },
+      "classification": "partial_collection_with_drift",
+      "classification_label": "局部采集缺失且有确认偏离",
+      "needs_action": true,
+      "corrective_actions": [
+        {
+          "action_id": "act-cache-01-set-logging_level",
+          "type": "set_config",
+          "host_id": "cache-01",
+          "key": "logging.level",
+          "keys": [
+            "logging.level"
+          ],
+          "target": "info",
+          "observed": "debug",
+          "reason_code": "DRIFT_NO_EXCEPTION",
+          "exception_id": null,
+          "evidence": [
+            {
+              "kind": "target",
+              "key": "logging.level",
+              "target_value": "info",
+              "revision_id": "rev-baseline-20261101",
+              "revision_effective_at": "2026-11-01T00:00:00Z",
+              "revision_title": "目标状态基线（2026-11 版）"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:52:20Z",
+              "sample_status": "partial",
+              "observed": "debug"
+            }
+          ]
+        },
+        {
+          "action_id": "act-cache-01-recollect-host",
+          "type": "recollect",
+          "host_id": "cache-01",
+          "key": null,
+          "keys": [
+            "agent.version"
+          ],
+          "target": null,
+          "observed": null,
+          "reason_code": "EVIDENCE_MISSING_KEY",
+          "exception_id": null,
+          "evidence": [
+            {
+              "kind": "collection_gap",
+              "sample_status": "partial",
+              "collected_at": "2026-12-04T08:52:20Z",
+              "missing_keys": [
+                "agent.version"
+              ],
+              "errors": [
+                {
+                  "scope": "key",
+                  "key": "agent.version",
+                  "code": "KEY_READ_TIMEOUT",
+                  "message": "读取 agent.version 超时（30s），该项未出现在采样中"
+                }
+              ]
+            },
+            {
+              "kind": "prior_sample",
+              "collected_at": "2026-12-03T08:31:00Z",
+              "observed": "2.3.0",
+              "last_known_drift": true,
+              "note": "当前采集缺失；历史采样仅为线索，不能据此认定配置已恢复"
+            }
+          ]
+        }
+      ],
+      "advisories": [],
+      "key_results": [
+        {
+          "key": "network.ip_forward",
+          "description": "内核 IPv4 转发开关",
+          "type": "int",
+          "target": 0,
+          "presence": "present",
+          "observed": 0,
+          "state": "compliant",
+          "reason_code": "MATCH_TARGET",
+          "exception": null,
+          "last_observed": null,
+          "last_observed_at": null,
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "network.ip_forward",
+              "target_value": 0,
+              "revision_id": "rev-baseline-20261101",
+              "revision_effective_at": "2026-11-01T00:00:00Z",
+              "revision_title": "目标状态基线（2026-11 版）"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:52:20Z",
+              "sample_status": "partial",
+              "observed": 0
+            }
+          ]
+        },
+        {
+          "key": "ssh.permit_root_login",
+          "description": "SSH 是否允许 root 直接登录",
+          "type": "str",
+          "target": "no",
+          "presence": "present",
+          "observed": "no",
+          "state": "compliant",
+          "reason_code": "MATCH_TARGET",
+          "exception": null,
+          "last_observed": null,
+          "last_observed_at": null,
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "ssh.permit_root_login",
+              "target_value": "no",
+              "revision_id": "rev-baseline-20261101",
+              "revision_effective_at": "2026-11-01T00:00:00Z",
+              "revision_title": "目标状态基线（2026-11 版）"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:52:20Z",
+              "sample_status": "partial",
+              "observed": "no"
+            }
+          ]
+        },
+        {
+          "key": "ssh.password_authentication",
+          "description": "SSH 是否允许密码认证",
+          "type": "str",
+          "target": "no",
+          "presence": "present",
+          "observed": "no",
+          "state": "compliant",
+          "reason_code": "MATCH_TARGET",
+          "exception": null,
+          "last_observed": null,
+          "last_observed_at": null,
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "ssh.password_authentication",
+              "target_value": "no",
+              "revision_id": "rev-baseline-20261101",
+              "revision_effective_at": "2026-11-01T00:00:00Z",
+              "revision_title": "目标状态基线（2026-11 版）"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:52:20Z",
+              "sample_status": "partial",
+              "observed": "no"
+            }
+          ]
+        },
+        {
+          "key": "tls.min_version",
+          "description": "TLS 最低协议版本",
+          "type": "str",
+          "target": "TLSv1.3",
+          "presence": "present",
+          "observed": "TLSv1.3",
+          "state": "compliant",
+          "reason_code": "MATCH_TARGET",
+          "exception": null,
+          "last_observed": null,
+          "last_observed_at": null,
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "tls.min_version",
+              "target_value": "TLSv1.3",
+              "revision_id": "rev-batch-20261203-tls-agent",
+              "revision_effective_at": "2026-12-03T00:00:00Z",
+              "revision_title": "批量修订：全站 TLS 最低版本升至 TLSv1.3、配置代理升至 2.4.1"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:52:20Z",
+              "sample_status": "partial",
+              "observed": "TLSv1.3"
+            }
+          ]
+        },
+        {
+          "key": "agent.version",
+          "description": "配置代理 agent 版本",
+          "type": "str",
+          "target": "2.4.1",
+          "presence": "missing",
+          "observed": null,
+          "state": "unknown",
+          "reason_code": "EVIDENCE_MISSING_KEY",
+          "exception": null,
+          "last_observed": "2.3.0",
+          "last_observed_at": "2026-12-03T08:31:00Z",
+          "last_known_drift": true,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "agent.version",
+              "target_value": "2.4.1",
+              "revision_id": "rev-batch-20261203-tls-agent",
+              "revision_effective_at": "2026-12-03T00:00:00Z",
+              "revision_title": "批量修订：全站 TLS 最低版本升至 TLSv1.3、配置代理升至 2.4.1"
+            },
+            {
+              "kind": "collection_gap",
+              "sample_status": "partial",
+              "collected_at": "2026-12-04T08:52:20Z",
+              "missing_keys": [
+                "agent.version"
+              ],
+              "errors": [
+                {
+                  "scope": "key",
+                  "key": "agent.version",
+                  "code": "KEY_READ_TIMEOUT",
+                  "message": "读取 agent.version 超时（30s），该项未出现在采样中"
+                }
+              ]
+            },
+            {
+              "kind": "prior_sample",
+              "collected_at": "2026-12-03T08:31:00Z",
+              "observed": "2.3.0",
+              "last_known_drift": true,
+              "note": "当前采集缺失；历史采样仅为线索，不能据此认定配置已恢复"
+            }
+          ]
+        },
+        {
+          "key": "nginx.worker_processes",
+          "description": "Nginx worker 进程数",
+          "type": "str",
+          "target": "auto",
+          "presence": "present",
+          "observed": "auto",
+          "state": "compliant",
+          "reason_code": "MATCH_TARGET",
+          "exception": null,
+          "last_observed": null,
+          "last_observed_at": null,
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "nginx.worker_processes",
+              "target_value": "auto",
+              "revision_id": "rev-baseline-20261101",
+              "revision_effective_at": "2026-11-01T00:00:00Z",
+              "revision_title": "目标状态基线（2026-11 版）"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:52:20Z",
+              "sample_status": "partial",
+              "observed": "auto"
+            }
+          ]
+        },
+        {
+          "key": "nginx.worker_connections",
+          "description": "Nginx 单个 worker 最大连接数",
+          "type": "int",
+          "target": 1024,
+          "presence": "present",
+          "observed": 1024,
+          "state": "compliant",
+          "reason_code": "MATCH_TARGET",
+          "exception": null,
+          "last_observed": null,
+          "last_observed_at": null,
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "nginx.worker_connections",
+              "target_value": 1024,
+              "revision_id": "rev-baseline-20261101",
+              "revision_effective_at": "2026-11-01T00:00:00Z",
+              "revision_title": "目标状态基线（2026-11 版）"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:52:20Z",
+              "sample_status": "partial",
+              "observed": 1024
+            }
+          ]
+        },
+        {
+          "key": "logging.level",
+          "description": "服务日志级别",
+          "type": "str",
+          "target": "info",
+          "presence": "present",
+          "observed": "debug",
+          "state": "drift_unauthorized",
+          "reason_code": "DRIFT_NO_EXCEPTION",
+          "exception": null,
+          "last_observed": null,
+          "last_observed_at": null,
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "logging.level",
+              "target_value": "info",
+              "revision_id": "rev-baseline-20261101",
+              "revision_effective_at": "2026-11-01T00:00:00Z",
+              "revision_title": "目标状态基线（2026-11 版）"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:52:20Z",
+              "sample_status": "partial",
+              "observed": "debug"
+            }
+          ]
+        }
+      ],
+      "evidence_refs": [
+        "sample:cache-01:2026-12-04T08:52:20Z",
+        "target-revision:rev-baseline-20261101",
+        "target-revision:rev-batch-20261203-tls-agent"
+      ]
+    },
+    {
+      "host_id": "cache-02",
+      "role": "cache",
+      "hostname": "cache-02.prod.local",
+      "ip": "10.30.3.32",
+      "zone": "az-b",
+      "owner": "middleware",
+      "env": "prod",
+      "as_of": "2026-12-04T09:00:00Z",
+      "sample": {
+        "status": "failed",
+        "collected_at": "2026-12-04T08:54:03Z",
+        "collector": "host-agent/2.4.1",
+        "missing_keys": [
+          "network.ip_forward",
+          "ssh.permit_root_login",
+          "ssh.password_authentication",
+          "tls.min_version",
+          "agent.version",
+          "nginx.worker_processes",
+          "nginx.worker_connections",
+          "logging.level"
+        ],
+        "error_count": 1,
+        "has_prior_sample": true
+      },
+      "classification": "collection_failed",
+      "classification_label": "整主机采集失败",
+      "needs_action": true,
+      "corrective_actions": [
+        {
+          "action_id": "act-cache-02-recollect-host",
+          "type": "recollect",
+          "host_id": "cache-02",
+          "key": null,
+          "keys": [
+            "network.ip_forward",
+            "ssh.permit_root_login",
+            "ssh.password_authentication",
+            "tls.min_version",
+            "agent.version",
+            "nginx.worker_processes",
+            "nginx.worker_connections",
+            "logging.level"
+          ],
+          "target": null,
+          "observed": null,
+          "reason_code": "COLLECTION_FAILED",
+          "exception_id": null,
+          "evidence": [
+            {
+              "kind": "collection_gap",
+              "sample_status": "failed",
+              "collected_at": "2026-12-04T08:54:03Z",
+              "missing_keys": [
+                "network.ip_forward",
+                "ssh.permit_root_login",
+                "ssh.password_authentication",
+                "tls.min_version",
+                "agent.version",
+                "nginx.worker_processes",
+                "nginx.worker_connections",
+                "logging.level"
+              ],
+              "errors": [
+                {
+                  "scope": "host",
+                  "key": null,
+                  "code": "HOST_UNREACHABLE",
+                  "message": "agent 端口 9100 连接被拒绝，整主机采集失败"
+                }
+              ]
+            },
+            {
+              "kind": "prior_sample",
+              "collected_at": "2026-12-03T08:31:00Z",
+              "observed": 1,
+              "last_known_drift": true,
+              "note": "当前采集缺失；历史采样仅为线索，不能据此认定配置已恢复"
+            },
+            {
+              "kind": "prior_sample",
+              "collected_at": "2026-12-03T08:31:00Z",
+              "observed": "no",
+              "last_known_drift": false,
+              "note": "当前采集缺失；历史采样仅为线索，不能据此认定配置已恢复"
+            },
+            {
+              "kind": "prior_sample",
+              "collected_at": "2026-12-03T08:31:00Z",
+              "observed": "yes",
+              "last_known_drift": true,
+              "note": "当前采集缺失；历史采样仅为线索，不能据此认定配置已恢复"
+            },
+            {
+              "kind": "prior_sample",
+              "collected_at": "2026-12-03T08:31:00Z",
+              "observed": "TLSv1.3",
+              "last_known_drift": false,
+              "note": "当前采集缺失；历史采样仅为线索，不能据此认定配置已恢复"
+            },
+            {
+              "kind": "prior_sample",
+              "collected_at": "2026-12-03T08:31:00Z",
+              "observed": "2.4.1",
+              "last_known_drift": false,
+              "note": "当前采集缺失；历史采样仅为线索，不能据此认定配置已恢复"
+            },
+            {
+              "kind": "prior_sample",
+              "collected_at": "2026-12-03T08:31:00Z",
+              "observed": "auto",
+              "last_known_drift": false,
+              "note": "当前采集缺失；历史采样仅为线索，不能据此认定配置已恢复"
+            },
+            {
+              "kind": "prior_sample",
+              "collected_at": "2026-12-03T08:31:00Z",
+              "observed": 1024,
+              "last_known_drift": false,
+              "note": "当前采集缺失；历史采样仅为线索，不能据此认定配置已恢复"
+            },
+            {
+              "kind": "prior_sample",
+              "collected_at": "2026-12-03T08:31:00Z",
+              "observed": "info",
+              "last_known_drift": false,
+              "note": "当前采集缺失；历史采样仅为线索，不能据此认定配置已恢复"
+            }
+          ]
+        }
+      ],
+      "advisories": [],
+      "key_results": [
+        {
+          "key": "network.ip_forward",
+          "description": "内核 IPv4 转发开关",
+          "type": "int",
+          "target": 0,
+          "presence": "missing",
+          "observed": null,
+          "state": "unknown",
+          "reason_code": "COLLECTION_FAILED",
+          "exception": null,
+          "last_observed": 1,
+          "last_observed_at": "2026-12-03T08:31:00Z",
+          "last_known_drift": true,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "network.ip_forward",
+              "target_value": 0,
+              "revision_id": "rev-baseline-20261101",
+              "revision_effective_at": "2026-11-01T00:00:00Z",
+              "revision_title": "目标状态基线（2026-11 版）"
+            },
+            {
+              "kind": "collection_gap",
+              "sample_status": "failed",
+              "collected_at": "2026-12-04T08:54:03Z",
+              "missing_keys": [
+                "network.ip_forward",
+                "ssh.permit_root_login",
+                "ssh.password_authentication",
+                "tls.min_version",
+                "agent.version",
+                "nginx.worker_processes",
+                "nginx.worker_connections",
+                "logging.level"
+              ],
+              "errors": [
+                {
+                  "scope": "host",
+                  "key": null,
+                  "code": "HOST_UNREACHABLE",
+                  "message": "agent 端口 9100 连接被拒绝，整主机采集失败"
+                }
+              ]
+            },
+            {
+              "kind": "prior_sample",
+              "collected_at": "2026-12-03T08:31:00Z",
+              "observed": 1,
+              "last_known_drift": true,
+              "note": "当前采集缺失；历史采样仅为线索，不能据此认定配置已恢复"
+            }
+          ]
+        },
+        {
+          "key": "ssh.permit_root_login",
+          "description": "SSH 是否允许 root 直接登录",
+          "type": "str",
+          "target": "no",
+          "presence": "missing",
+          "observed": null,
+          "state": "unknown",
+          "reason_code": "COLLECTION_FAILED",
+          "exception": null,
+          "last_observed": "no",
+          "last_observed_at": "2026-12-03T08:31:00Z",
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "ssh.permit_root_login",
+              "target_value": "no",
+              "revision_id": "rev-baseline-20261101",
+              "revision_effective_at": "2026-11-01T00:00:00Z",
+              "revision_title": "目标状态基线（2026-11 版）"
+            },
+            {
+              "kind": "collection_gap",
+              "sample_status": "failed",
+              "collected_at": "2026-12-04T08:54:03Z",
+              "missing_keys": [
+                "network.ip_forward",
+                "ssh.permit_root_login",
+                "ssh.password_authentication",
+                "tls.min_version",
+                "agent.version",
+                "nginx.worker_processes",
+                "nginx.worker_connections",
+                "logging.level"
+              ],
+              "errors": [
+                {
+                  "scope": "host",
+                  "key": null,
+                  "code": "HOST_UNREACHABLE",
+                  "message": "agent 端口 9100 连接被拒绝，整主机采集失败"
+                }
+              ]
+            },
+            {
+              "kind": "prior_sample",
+              "collected_at": "2026-12-03T08:31:00Z",
+              "observed": "no",
+              "last_known_drift": false,
+              "note": "当前采集缺失；历史采样仅为线索，不能据此认定配置已恢复"
+            }
+          ]
+        },
+        {
+          "key": "ssh.password_authentication",
+          "description": "SSH 是否允许密码认证",
+          "type": "str",
+          "target": "no",
+          "presence": "missing",
+          "observed": null,
+          "state": "unknown",
+          "reason_code": "COLLECTION_FAILED",
+          "exception": null,
+          "last_observed": "yes",
+          "last_observed_at": "2026-12-03T08:31:00Z",
+          "last_known_drift": true,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "ssh.password_authentication",
+              "target_value": "no",
+              "revision_id": "rev-baseline-20261101",
+              "revision_effective_at": "2026-11-01T00:00:00Z",
+              "revision_title": "目标状态基线（2026-11 版）"
+            },
+            {
+              "kind": "collection_gap",
+              "sample_status": "failed",
+              "collected_at": "2026-12-04T08:54:03Z",
+              "missing_keys": [
+                "network.ip_forward",
+                "ssh.permit_root_login",
+                "ssh.password_authentication",
+                "tls.min_version",
+                "agent.version",
+                "nginx.worker_processes",
+                "nginx.worker_connections",
+                "logging.level"
+              ],
+              "errors": [
+                {
+                  "scope": "host",
+                  "key": null,
+                  "code": "HOST_UNREACHABLE",
+                  "message": "agent 端口 9100 连接被拒绝，整主机采集失败"
+                }
+              ]
+            },
+            {
+              "kind": "prior_sample",
+              "collected_at": "2026-12-03T08:31:00Z",
+              "observed": "yes",
+              "last_known_drift": true,
+              "note": "当前采集缺失；历史采样仅为线索，不能据此认定配置已恢复"
+            }
+          ]
+        },
+        {
+          "key": "tls.min_version",
+          "description": "TLS 最低协议版本",
+          "type": "str",
+          "target": "TLSv1.3",
+          "presence": "missing",
+          "observed": null,
+          "state": "unknown",
+          "reason_code": "COLLECTION_FAILED",
+          "exception": null,
+          "last_observed": "TLSv1.3",
+          "last_observed_at": "2026-12-03T08:31:00Z",
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "tls.min_version",
+              "target_value": "TLSv1.3",
+              "revision_id": "rev-batch-20261203-tls-agent",
+              "revision_effective_at": "2026-12-03T00:00:00Z",
+              "revision_title": "批量修订：全站 TLS 最低版本升至 TLSv1.3、配置代理升至 2.4.1"
+            },
+            {
+              "kind": "collection_gap",
+              "sample_status": "failed",
+              "collected_at": "2026-12-04T08:54:03Z",
+              "missing_keys": [
+                "network.ip_forward",
+                "ssh.permit_root_login",
+                "ssh.password_authentication",
+                "tls.min_version",
+                "agent.version",
+                "nginx.worker_processes",
+                "nginx.worker_connections",
+                "logging.level"
+              ],
+              "errors": [
+                {
+                  "scope": "host",
+                  "key": null,
+                  "code": "HOST_UNREACHABLE",
+                  "message": "agent 端口 9100 连接被拒绝，整主机采集失败"
+                }
+              ]
+            },
+            {
+              "kind": "prior_sample",
+              "collected_at": "2026-12-03T08:31:00Z",
+              "observed": "TLSv1.3",
+              "last_known_drift": false,
+              "note": "当前采集缺失；历史采样仅为线索，不能据此认定配置已恢复"
+            }
+          ]
+        },
+        {
+          "key": "agent.version",
+          "description": "配置代理 agent 版本",
+          "type": "str",
+          "target": "2.4.1",
+          "presence": "missing",
+          "observed": null,
+          "state": "unknown",
+          "reason_code": "COLLECTION_FAILED",
+          "exception": null,
+          "last_observed": "2.4.1",
+          "last_observed_at": "2026-12-03T08:31:00Z",
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "agent.version",
+              "target_value": "2.4.1",
+              "revision_id": "rev-batch-20261203-tls-agent",
+              "revision_effective_at": "2026-12-03T00:00:00Z",
+              "revision_title": "批量修订：全站 TLS 最低版本升至 TLSv1.3、配置代理升至 2.4.1"
+            },
+            {
+              "kind": "collection_gap",
+              "sample_status": "failed",
+              "collected_at": "2026-12-04T08:54:03Z",
+              "missing_keys": [
+                "network.ip_forward",
+                "ssh.permit_root_login",
+                "ssh.password_authentication",
+                "tls.min_version",
+                "agent.version",
+                "nginx.worker_processes",
+                "nginx.worker_connections",
+                "logging.level"
+              ],
+              "errors": [
+                {
+                  "scope": "host",
+                  "key": null,
+                  "code": "HOST_UNREACHABLE",
+                  "message": "agent 端口 9100 连接被拒绝，整主机采集失败"
+                }
+              ]
+            },
+            {
+              "kind": "prior_sample",
+              "collected_at": "2026-12-03T08:31:00Z",
+              "observed": "2.4.1",
+              "last_known_drift": false,
+              "note": "当前采集缺失；历史采样仅为线索，不能据此认定配置已恢复"
+            }
+          ]
+        },
+        {
+          "key": "nginx.worker_processes",
+          "description": "Nginx worker 进程数",
+          "type": "str",
+          "target": "auto",
+          "presence": "missing",
+          "observed": null,
+          "state": "unknown",
+          "reason_code": "COLLECTION_FAILED",
+          "exception": null,
+          "last_observed": "auto",
+          "last_observed_at": "2026-12-03T08:31:00Z",
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "nginx.worker_processes",
+              "target_value": "auto",
+              "revision_id": "rev-baseline-20261101",
+              "revision_effective_at": "2026-11-01T00:00:00Z",
+              "revision_title": "目标状态基线（2026-11 版）"
+            },
+            {
+              "kind": "collection_gap",
+              "sample_status": "failed",
+              "collected_at": "2026-12-04T08:54:03Z",
+              "missing_keys": [
+                "network.ip_forward",
+                "ssh.permit_root_login",
+                "ssh.password_authentication",
+                "tls.min_version",
+                "agent.version",
+                "nginx.worker_processes",
+                "nginx.worker_connections",
+                "logging.level"
+              ],
+              "errors": [
+                {
+                  "scope": "host",
+                  "key": null,
+                  "code": "HOST_UNREACHABLE",
+                  "message": "agent 端口 9100 连接被拒绝，整主机采集失败"
+                }
+              ]
+            },
+            {
+              "kind": "prior_sample",
+              "collected_at": "2026-12-03T08:31:00Z",
+              "observed": "auto",
+              "last_known_drift": false,
+              "note": "当前采集缺失；历史采样仅为线索，不能据此认定配置已恢复"
+            }
+          ]
+        },
+        {
+          "key": "nginx.worker_connections",
+          "description": "Nginx 单个 worker 最大连接数",
+          "type": "int",
+          "target": 1024,
+          "presence": "missing",
+          "observed": null,
+          "state": "unknown",
+          "reason_code": "COLLECTION_FAILED",
+          "exception": null,
+          "last_observed": 1024,
+          "last_observed_at": "2026-12-03T08:31:00Z",
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "nginx.worker_connections",
+              "target_value": 1024,
+              "revision_id": "rev-baseline-20261101",
+              "revision_effective_at": "2026-11-01T00:00:00Z",
+              "revision_title": "目标状态基线（2026-11 版）"
+            },
+            {
+              "kind": "collection_gap",
+              "sample_status": "failed",
+              "collected_at": "2026-12-04T08:54:03Z",
+              "missing_keys": [
+                "network.ip_forward",
+                "ssh.permit_root_login",
+                "ssh.password_authentication",
+                "tls.min_version",
+                "agent.version",
+                "nginx.worker_processes",
+                "nginx.worker_connections",
+                "logging.level"
+              ],
+              "errors": [
+                {
+                  "scope": "host",
+                  "key": null,
+                  "code": "HOST_UNREACHABLE",
+                  "message": "agent 端口 9100 连接被拒绝，整主机采集失败"
+                }
+              ]
+            },
+            {
+              "kind": "prior_sample",
+              "collected_at": "2026-12-03T08:31:00Z",
+              "observed": 1024,
+              "last_known_drift": false,
+              "note": "当前采集缺失；历史采样仅为线索，不能据此认定配置已恢复"
+            }
+          ]
+        },
+        {
+          "key": "logging.level",
+          "description": "服务日志级别",
+          "type": "str",
+          "target": "info",
+          "presence": "missing",
+          "observed": null,
+          "state": "unknown",
+          "reason_code": "COLLECTION_FAILED",
+          "exception": null,
+          "last_observed": "info",
+          "last_observed_at": "2026-12-03T08:31:00Z",
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "logging.level",
+              "target_value": "info",
+              "revision_id": "rev-baseline-20261101",
+              "revision_effective_at": "2026-11-01T00:00:00Z",
+              "revision_title": "目标状态基线（2026-11 版）"
+            },
+            {
+              "kind": "collection_gap",
+              "sample_status": "failed",
+              "collected_at": "2026-12-04T08:54:03Z",
+              "missing_keys": [
+                "network.ip_forward",
+                "ssh.permit_root_login",
+                "ssh.password_authentication",
+                "tls.min_version",
+                "agent.version",
+                "nginx.worker_processes",
+                "nginx.worker_connections",
+                "logging.level"
+              ],
+              "errors": [
+                {
+                  "scope": "host",
+                  "key": null,
+                  "code": "HOST_UNREACHABLE",
+                  "message": "agent 端口 9100 连接被拒绝，整主机采集失败"
+                }
+              ]
+            },
+            {
+              "kind": "prior_sample",
+              "collected_at": "2026-12-03T08:31:00Z",
+              "observed": "info",
+              "last_known_drift": false,
+              "note": "当前采集缺失；历史采样仅为线索，不能据此认定配置已恢复"
+            }
+          ]
+        }
+      ],
+      "evidence_refs": [
+        "sample:cache-02:2026-12-04T08:54:03Z",
+        "target-revision:rev-baseline-20261101",
+        "target-revision:rev-batch-20261203-tls-agent"
+      ]
+    },
+    {
+      "host_id": "cache-03",
+      "role": "cache",
+      "hostname": "cache-03.prod.local",
+      "ip": "10.30.3.33",
+      "zone": "az-c",
+      "owner": "middleware",
+      "env": "prod",
+      "as_of": "2026-12-04T09:00:00Z",
+      "sample": {
+        "status": "partial",
+        "collected_at": "2026-12-04T08:42:30Z",
+        "collector": "host-agent/2.4.1",
+        "missing_keys": [
+          "logging.level"
+        ],
+        "error_count": 1,
+        "has_prior_sample": false
+      },
+      "classification": "collection_gap",
+      "classification_label": "采集缺失待补采",
+      "needs_action": true,
+      "corrective_actions": [
+        {
+          "action_id": "act-cache-03-recollect-host",
+          "type": "recollect",
+          "host_id": "cache-03",
+          "key": null,
+          "keys": [
+            "logging.level"
+          ],
+          "target": null,
+          "observed": null,
+          "reason_code": "EVIDENCE_MISSING_KEY",
+          "exception_id": null,
+          "evidence": [
+            {
+              "kind": "collection_gap",
+              "sample_status": "partial",
+              "collected_at": "2026-12-04T08:42:30Z",
+              "missing_keys": [
+                "logging.level"
+              ],
+              "errors": [
+                {
+                  "scope": "key",
+                  "key": "logging.level",
+                  "code": "KEY_UNSUPPORTED",
+                  "message": "当前采集器版本不支持 logging.level 的批量读取"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "advisories": [],
+      "key_results": [
+        {
+          "key": "network.ip_forward",
+          "description": "内核 IPv4 转发开关",
+          "type": "int",
+          "target": 0,
+          "presence": "present",
+          "observed": 0,
+          "state": "compliant",
+          "reason_code": "MATCH_TARGET",
+          "exception": null,
+          "last_observed": null,
+          "last_observed_at": null,
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "network.ip_forward",
+              "target_value": 0,
+              "revision_id": "rev-baseline-20261101",
+              "revision_effective_at": "2026-11-01T00:00:00Z",
+              "revision_title": "目标状态基线（2026-11 版）"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:42:30Z",
+              "sample_status": "partial",
+              "observed": 0
+            }
+          ]
+        },
+        {
+          "key": "ssh.permit_root_login",
+          "description": "SSH 是否允许 root 直接登录",
+          "type": "str",
+          "target": "no",
+          "presence": "present",
+          "observed": "no",
+          "state": "compliant",
+          "reason_code": "MATCH_TARGET",
+          "exception": null,
+          "last_observed": null,
+          "last_observed_at": null,
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "ssh.permit_root_login",
+              "target_value": "no",
+              "revision_id": "rev-baseline-20261101",
+              "revision_effective_at": "2026-11-01T00:00:00Z",
+              "revision_title": "目标状态基线（2026-11 版）"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:42:30Z",
+              "sample_status": "partial",
+              "observed": "no"
+            }
+          ]
+        },
+        {
+          "key": "ssh.password_authentication",
+          "description": "SSH 是否允许密码认证",
+          "type": "str",
+          "target": "no",
+          "presence": "present",
+          "observed": "no",
+          "state": "compliant",
+          "reason_code": "MATCH_TARGET",
+          "exception": null,
+          "last_observed": null,
+          "last_observed_at": null,
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "ssh.password_authentication",
+              "target_value": "no",
+              "revision_id": "rev-baseline-20261101",
+              "revision_effective_at": "2026-11-01T00:00:00Z",
+              "revision_title": "目标状态基线（2026-11 版）"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:42:30Z",
+              "sample_status": "partial",
+              "observed": "no"
+            }
+          ]
+        },
+        {
+          "key": "tls.min_version",
+          "description": "TLS 最低协议版本",
+          "type": "str",
+          "target": "TLSv1.3",
+          "presence": "present",
+          "observed": "TLSv1.3",
+          "state": "compliant",
+          "reason_code": "MATCH_TARGET",
+          "exception": null,
+          "last_observed": null,
+          "last_observed_at": null,
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "tls.min_version",
+              "target_value": "TLSv1.3",
+              "revision_id": "rev-batch-20261203-tls-agent",
+              "revision_effective_at": "2026-12-03T00:00:00Z",
+              "revision_title": "批量修订：全站 TLS 最低版本升至 TLSv1.3、配置代理升至 2.4.1"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:42:30Z",
+              "sample_status": "partial",
+              "observed": "TLSv1.3"
+            }
+          ]
+        },
+        {
+          "key": "agent.version",
+          "description": "配置代理 agent 版本",
+          "type": "str",
+          "target": "2.4.1",
+          "presence": "present",
+          "observed": "2.4.1",
+          "state": "compliant",
+          "reason_code": "MATCH_TARGET",
+          "exception": null,
+          "last_observed": null,
+          "last_observed_at": null,
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "agent.version",
+              "target_value": "2.4.1",
+              "revision_id": "rev-batch-20261203-tls-agent",
+              "revision_effective_at": "2026-12-03T00:00:00Z",
+              "revision_title": "批量修订：全站 TLS 最低版本升至 TLSv1.3、配置代理升至 2.4.1"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:42:30Z",
+              "sample_status": "partial",
+              "observed": "2.4.1"
+            }
+          ]
+        },
+        {
+          "key": "nginx.worker_processes",
+          "description": "Nginx worker 进程数",
+          "type": "str",
+          "target": "auto",
+          "presence": "present",
+          "observed": "auto",
+          "state": "compliant",
+          "reason_code": "MATCH_TARGET",
+          "exception": null,
+          "last_observed": null,
+          "last_observed_at": null,
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "nginx.worker_processes",
+              "target_value": "auto",
+              "revision_id": "rev-baseline-20261101",
+              "revision_effective_at": "2026-11-01T00:00:00Z",
+              "revision_title": "目标状态基线（2026-11 版）"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:42:30Z",
+              "sample_status": "partial",
+              "observed": "auto"
+            }
+          ]
+        },
+        {
+          "key": "nginx.worker_connections",
+          "description": "Nginx 单个 worker 最大连接数",
+          "type": "int",
+          "target": 1024,
+          "presence": "present",
+          "observed": 1024,
+          "state": "compliant",
+          "reason_code": "MATCH_TARGET",
+          "exception": null,
+          "last_observed": null,
+          "last_observed_at": null,
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "nginx.worker_connections",
+              "target_value": 1024,
+              "revision_id": "rev-baseline-20261101",
+              "revision_effective_at": "2026-11-01T00:00:00Z",
+              "revision_title": "目标状态基线（2026-11 版）"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:42:30Z",
+              "sample_status": "partial",
+              "observed": 1024
+            }
+          ]
+        },
+        {
+          "key": "logging.level",
+          "description": "服务日志级别",
+          "type": "str",
+          "target": "info",
+          "presence": "missing",
+          "observed": null,
+          "state": "unknown",
+          "reason_code": "EVIDENCE_MISSING_KEY",
+          "exception": null,
+          "last_observed": null,
+          "last_observed_at": null,
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "logging.level",
+              "target_value": "info",
+              "revision_id": "rev-baseline-20261101",
+              "revision_effective_at": "2026-11-01T00:00:00Z",
+              "revision_title": "目标状态基线（2026-11 版）"
+            },
+            {
+              "kind": "collection_gap",
+              "sample_status": "partial",
+              "collected_at": "2026-12-04T08:42:30Z",
+              "missing_keys": [
+                "logging.level"
+              ],
+              "errors": [
+                {
+                  "scope": "key",
+                  "key": "logging.level",
+                  "code": "KEY_UNSUPPORTED",
+                  "message": "当前采集器版本不支持 logging.level 的批量读取"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "evidence_refs": [
+        "sample:cache-03:2026-12-04T08:42:30Z",
+        "target-revision:rev-baseline-20261101",
+        "target-revision:rev-batch-20261203-tls-agent"
+      ]
+    },
+    {
+      "host_id": "mq-01",
+      "role": "mq",
+      "hostname": "mq-01.prod.local",
+      "ip": "10.40.4.41",
+      "zone": "az-a",
+      "owner": "middleware",
+      "env": "prod",
+      "as_of": "2026-12-04T09:00:00Z",
+      "sample": {
+        "status": "ok",
+        "collected_at": "2026-12-04T08:48:51Z",
+        "collector": "host-agent/2.4.1",
+        "missing_keys": [],
+        "error_count": 0,
+        "has_prior_sample": false
+      },
+      "classification": "drift_unauthorized",
+      "classification_label": "未授权偏离",
+      "needs_action": true,
+      "corrective_actions": [
+        {
+          "action_id": "act-mq-01-set-agent_version",
+          "type": "set_config",
+          "host_id": "mq-01",
+          "key": "agent.version",
+          "keys": [
+            "agent.version"
+          ],
+          "target": "2.4.1",
+          "observed": "2.4.0",
+          "reason_code": "DRIFT_NO_EXCEPTION",
+          "exception_id": null,
+          "evidence": [
+            {
+              "kind": "target",
+              "key": "agent.version",
+              "target_value": "2.4.1",
+              "revision_id": "rev-batch-20261203-tls-agent",
+              "revision_effective_at": "2026-12-03T00:00:00Z",
+              "revision_title": "批量修订：全站 TLS 最低版本升至 TLSv1.3、配置代理升至 2.4.1"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:48:51Z",
+              "sample_status": "ok",
+              "observed": "2.4.0"
+            }
+          ]
+        }
+      ],
+      "advisories": [],
+      "key_results": [
+        {
+          "key": "network.ip_forward",
+          "description": "内核 IPv4 转发开关",
+          "type": "int",
+          "target": 0,
+          "presence": "present",
+          "observed": 0,
+          "state": "compliant",
+          "reason_code": "MATCH_TARGET",
+          "exception": null,
+          "last_observed": null,
+          "last_observed_at": null,
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "network.ip_forward",
+              "target_value": 0,
+              "revision_id": "rev-baseline-20261101",
+              "revision_effective_at": "2026-11-01T00:00:00Z",
+              "revision_title": "目标状态基线（2026-11 版）"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:48:51Z",
+              "sample_status": "ok",
+              "observed": 0
+            }
+          ]
+        },
+        {
+          "key": "ssh.permit_root_login",
+          "description": "SSH 是否允许 root 直接登录",
+          "type": "str",
+          "target": "no",
+          "presence": "present",
+          "observed": "no",
+          "state": "compliant",
+          "reason_code": "MATCH_TARGET",
+          "exception": null,
+          "last_observed": null,
+          "last_observed_at": null,
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "ssh.permit_root_login",
+              "target_value": "no",
+              "revision_id": "rev-baseline-20261101",
+              "revision_effective_at": "2026-11-01T00:00:00Z",
+              "revision_title": "目标状态基线（2026-11 版）"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:48:51Z",
+              "sample_status": "ok",
+              "observed": "no"
+            }
+          ]
+        },
+        {
+          "key": "ssh.password_authentication",
+          "description": "SSH 是否允许密码认证",
+          "type": "str",
+          "target": "no",
+          "presence": "present",
+          "observed": "no",
+          "state": "compliant",
+          "reason_code": "MATCH_TARGET",
+          "exception": null,
+          "last_observed": null,
+          "last_observed_at": null,
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "ssh.password_authentication",
+              "target_value": "no",
+              "revision_id": "rev-baseline-20261101",
+              "revision_effective_at": "2026-11-01T00:00:00Z",
+              "revision_title": "目标状态基线（2026-11 版）"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:48:51Z",
+              "sample_status": "ok",
+              "observed": "no"
+            }
+          ]
+        },
+        {
+          "key": "tls.min_version",
+          "description": "TLS 最低协议版本",
+          "type": "str",
+          "target": "TLSv1.3",
+          "presence": "present",
+          "observed": "TLSv1.3",
+          "state": "compliant",
+          "reason_code": "MATCH_TARGET",
+          "exception": null,
+          "last_observed": null,
+          "last_observed_at": null,
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "tls.min_version",
+              "target_value": "TLSv1.3",
+              "revision_id": "rev-batch-20261203-tls-agent",
+              "revision_effective_at": "2026-12-03T00:00:00Z",
+              "revision_title": "批量修订：全站 TLS 最低版本升至 TLSv1.3、配置代理升至 2.4.1"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:48:51Z",
+              "sample_status": "ok",
+              "observed": "TLSv1.3"
+            }
+          ]
+        },
+        {
+          "key": "agent.version",
+          "description": "配置代理 agent 版本",
+          "type": "str",
+          "target": "2.4.1",
+          "presence": "present",
+          "observed": "2.4.0",
+          "state": "drift_unauthorized",
+          "reason_code": "DRIFT_NO_EXCEPTION",
+          "exception": null,
+          "last_observed": null,
+          "last_observed_at": null,
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "agent.version",
+              "target_value": "2.4.1",
+              "revision_id": "rev-batch-20261203-tls-agent",
+              "revision_effective_at": "2026-12-03T00:00:00Z",
+              "revision_title": "批量修订：全站 TLS 最低版本升至 TLSv1.3、配置代理升至 2.4.1"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:48:51Z",
+              "sample_status": "ok",
+              "observed": "2.4.0"
+            }
+          ]
+        },
+        {
+          "key": "nginx.worker_processes",
+          "description": "Nginx worker 进程数",
+          "type": "str",
+          "target": "auto",
+          "presence": "present",
+          "observed": "auto",
+          "state": "compliant",
+          "reason_code": "MATCH_TARGET",
+          "exception": null,
+          "last_observed": null,
+          "last_observed_at": null,
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "nginx.worker_processes",
+              "target_value": "auto",
+              "revision_id": "rev-baseline-20261101",
+              "revision_effective_at": "2026-11-01T00:00:00Z",
+              "revision_title": "目标状态基线（2026-11 版）"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:48:51Z",
+              "sample_status": "ok",
+              "observed": "auto"
+            }
+          ]
+        },
+        {
+          "key": "nginx.worker_connections",
+          "description": "Nginx 单个 worker 最大连接数",
+          "type": "int",
+          "target": 1024,
+          "presence": "present",
+          "observed": 1024,
+          "state": "compliant",
+          "reason_code": "MATCH_TARGET",
+          "exception": null,
+          "last_observed": null,
+          "last_observed_at": null,
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "nginx.worker_connections",
+              "target_value": 1024,
+              "revision_id": "rev-baseline-20261101",
+              "revision_effective_at": "2026-11-01T00:00:00Z",
+              "revision_title": "目标状态基线（2026-11 版）"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:48:51Z",
+              "sample_status": "ok",
+              "observed": 1024
+            }
+          ]
+        },
+        {
+          "key": "logging.level",
+          "description": "服务日志级别",
+          "type": "str",
+          "target": "info",
+          "presence": "present",
+          "observed": "info",
+          "state": "compliant",
+          "reason_code": "MATCH_TARGET",
+          "exception": null,
+          "last_observed": null,
+          "last_observed_at": null,
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "logging.level",
+              "target_value": "info",
+              "revision_id": "rev-baseline-20261101",
+              "revision_effective_at": "2026-11-01T00:00:00Z",
+              "revision_title": "目标状态基线（2026-11 版）"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:48:51Z",
+              "sample_status": "ok",
+              "observed": "info"
+            }
+          ]
+        }
+      ],
+      "evidence_refs": [
+        "sample:mq-01:2026-12-04T08:48:51Z",
+        "target-revision:rev-baseline-20261101",
+        "target-revision:rev-batch-20261203-tls-agent"
+      ]
+    },
+    {
+      "host_id": "mq-02",
+      "role": "mq",
+      "hostname": "mq-02.prod.local",
+      "ip": "10.40.4.42",
+      "zone": "az-b",
+      "owner": "middleware",
+      "env": "prod",
+      "as_of": "2026-12-04T09:00:00Z",
+      "sample": {
+        "status": "ok",
+        "collected_at": "2026-12-04T08:42:47Z",
+        "collector": "host-agent/2.4.1",
+        "missing_keys": [],
+        "error_count": 0,
+        "has_prior_sample": false
+      },
+      "classification": "authorized_exception",
+      "classification_label": "有效例外保护中",
+      "needs_action": false,
+      "corrective_actions": [],
+      "advisories": [],
+      "key_results": [
+        {
+          "key": "network.ip_forward",
+          "description": "内核 IPv4 转发开关",
+          "type": "int",
+          "target": 0,
+          "presence": "present",
+          "observed": 0,
+          "state": "compliant",
+          "reason_code": "MATCH_TARGET",
+          "exception": null,
+          "last_observed": null,
+          "last_observed_at": null,
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "network.ip_forward",
+              "target_value": 0,
+              "revision_id": "rev-baseline-20261101",
+              "revision_effective_at": "2026-11-01T00:00:00Z",
+              "revision_title": "目标状态基线（2026-11 版）"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:42:47Z",
+              "sample_status": "ok",
+              "observed": 0
+            }
+          ]
+        },
+        {
+          "key": "ssh.permit_root_login",
+          "description": "SSH 是否允许 root 直接登录",
+          "type": "str",
+          "target": "no",
+          "presence": "present",
+          "observed": "no",
+          "state": "compliant",
+          "reason_code": "MATCH_TARGET",
+          "exception": null,
+          "last_observed": null,
+          "last_observed_at": null,
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "ssh.permit_root_login",
+              "target_value": "no",
+              "revision_id": "rev-baseline-20261101",
+              "revision_effective_at": "2026-11-01T00:00:00Z",
+              "revision_title": "目标状态基线（2026-11 版）"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:42:47Z",
+              "sample_status": "ok",
+              "observed": "no"
+            }
+          ]
+        },
+        {
+          "key": "ssh.password_authentication",
+          "description": "SSH 是否允许密码认证",
+          "type": "str",
+          "target": "no",
+          "presence": "present",
+          "observed": "no",
+          "state": "compliant",
+          "reason_code": "MATCH_TARGET",
+          "exception": null,
+          "last_observed": null,
+          "last_observed_at": null,
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "ssh.password_authentication",
+              "target_value": "no",
+              "revision_id": "rev-baseline-20261101",
+              "revision_effective_at": "2026-11-01T00:00:00Z",
+              "revision_title": "目标状态基线（2026-11 版）"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:42:47Z",
+              "sample_status": "ok",
+              "observed": "no"
+            }
+          ]
+        },
+        {
+          "key": "tls.min_version",
+          "description": "TLS 最低协议版本",
+          "type": "str",
+          "target": "TLSv1.3",
+          "presence": "present",
+          "observed": "TLSv1.3",
+          "state": "compliant",
+          "reason_code": "MATCH_TARGET",
+          "exception": null,
+          "last_observed": null,
+          "last_observed_at": null,
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "tls.min_version",
+              "target_value": "TLSv1.3",
+              "revision_id": "rev-batch-20261203-tls-agent",
+              "revision_effective_at": "2026-12-03T00:00:00Z",
+              "revision_title": "批量修订：全站 TLS 最低版本升至 TLSv1.3、配置代理升至 2.4.1"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:42:47Z",
+              "sample_status": "ok",
+              "observed": "TLSv1.3"
+            }
+          ]
+        },
+        {
+          "key": "agent.version",
+          "description": "配置代理 agent 版本",
+          "type": "str",
+          "target": "2.4.1",
+          "presence": "present",
+          "observed": "2.4.0",
+          "state": "authorized_drift",
+          "reason_code": "AUTHORIZED_EXCEPTION",
+          "exception": {
+            "exception_id": "EX-MAINT-079",
+            "reason": "消息队列代理升级冻结，等待灰度发布窗口",
+            "owner": "middleware",
+            "valid_from": "2026-12-02T00:00:00Z",
+            "expires_at": "2026-12-12T00:00:00Z",
+            "granted": {
+              "agent.version": "2.4.0"
+            }
+          },
+          "last_observed": null,
+          "last_observed_at": null,
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "agent.version",
+              "target_value": "2.4.1",
+              "revision_id": "rev-batch-20261203-tls-agent",
+              "revision_effective_at": "2026-12-03T00:00:00Z",
+              "revision_title": "批量修订：全站 TLS 最低版本升至 TLSv1.3、配置代理升至 2.4.1"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:42:47Z",
+              "sample_status": "ok",
+              "observed": "2.4.0"
+            },
+            {
+              "kind": "exception",
+              "exception_id": "EX-MAINT-079",
+              "window": [
+                "2026-12-02T00:00:00Z",
+                "2026-12-12T00:00:00Z"
+              ],
+              "granted": {
+                "agent.version": "2.4.0"
+              },
+              "matches_granted": true,
+              "note": "偏离发生在有效维护例外窗口内且与授权状态一致，本次不纠正"
+            }
+          ]
+        },
+        {
+          "key": "nginx.worker_processes",
+          "description": "Nginx worker 进程数",
+          "type": "str",
+          "target": "auto",
+          "presence": "present",
+          "observed": "auto",
+          "state": "compliant",
+          "reason_code": "MATCH_TARGET",
+          "exception": null,
+          "last_observed": null,
+          "last_observed_at": null,
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "nginx.worker_processes",
+              "target_value": "auto",
+              "revision_id": "rev-baseline-20261101",
+              "revision_effective_at": "2026-11-01T00:00:00Z",
+              "revision_title": "目标状态基线（2026-11 版）"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:42:47Z",
+              "sample_status": "ok",
+              "observed": "auto"
+            }
+          ]
+        },
+        {
+          "key": "nginx.worker_connections",
+          "description": "Nginx 单个 worker 最大连接数",
+          "type": "int",
+          "target": 1024,
+          "presence": "present",
+          "observed": 1024,
+          "state": "compliant",
+          "reason_code": "MATCH_TARGET",
+          "exception": null,
+          "last_observed": null,
+          "last_observed_at": null,
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "nginx.worker_connections",
+              "target_value": 1024,
+              "revision_id": "rev-baseline-20261101",
+              "revision_effective_at": "2026-11-01T00:00:00Z",
+              "revision_title": "目标状态基线（2026-11 版）"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:42:47Z",
+              "sample_status": "ok",
+              "observed": 1024
+            }
+          ]
+        },
+        {
+          "key": "logging.level",
+          "description": "服务日志级别",
+          "type": "str",
+          "target": "info",
+          "presence": "present",
+          "observed": "info",
+          "state": "compliant",
+          "reason_code": "MATCH_TARGET",
+          "exception": null,
+          "last_observed": null,
+          "last_observed_at": null,
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "logging.level",
+              "target_value": "info",
+              "revision_id": "rev-baseline-20261101",
+              "revision_effective_at": "2026-11-01T00:00:00Z",
+              "revision_title": "目标状态基线（2026-11 版）"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:42:47Z",
+              "sample_status": "ok",
+              "observed": "info"
+            }
+          ]
+        }
+      ],
+      "evidence_refs": [
+        "sample:mq-02:2026-12-04T08:42:47Z",
+        "target-revision:rev-baseline-20261101",
+        "target-revision:rev-batch-20261203-tls-agent",
+        "exception:EX-MAINT-079:active"
+      ]
+    },
+    {
+      "host_id": "api-01",
+      "role": "api",
+      "hostname": "api-01.prod.local",
+      "ip": "10.50.5.51",
+      "zone": "az-a",
+      "owner": "api-platform",
+      "env": "prod",
+      "as_of": "2026-12-04T09:00:00Z",
+      "sample": {
+        "status": "ok",
+        "collected_at": "2026-12-04T08:56:13Z",
+        "collector": "host-agent/2.4.1",
+        "missing_keys": [],
+        "error_count": 0,
+        "has_prior_sample": false
+      },
+      "classification": "compliant",
+      "classification_label": "合规",
+      "needs_action": false,
+      "corrective_actions": [],
+      "advisories": [],
+      "key_results": [
+        {
+          "key": "network.ip_forward",
+          "description": "内核 IPv4 转发开关",
+          "type": "int",
+          "target": 0,
+          "presence": "present",
+          "observed": 0,
+          "state": "compliant",
+          "reason_code": "MATCH_TARGET",
+          "exception": null,
+          "last_observed": null,
+          "last_observed_at": null,
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "network.ip_forward",
+              "target_value": 0,
+              "revision_id": "rev-baseline-20261101",
+              "revision_effective_at": "2026-11-01T00:00:00Z",
+              "revision_title": "目标状态基线（2026-11 版）"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:56:13Z",
+              "sample_status": "ok",
+              "observed": 0
+            }
+          ]
+        },
+        {
+          "key": "ssh.permit_root_login",
+          "description": "SSH 是否允许 root 直接登录",
+          "type": "str",
+          "target": "no",
+          "presence": "present",
+          "observed": "no",
+          "state": "compliant",
+          "reason_code": "MATCH_TARGET",
+          "exception": null,
+          "last_observed": null,
+          "last_observed_at": null,
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "ssh.permit_root_login",
+              "target_value": "no",
+              "revision_id": "rev-baseline-20261101",
+              "revision_effective_at": "2026-11-01T00:00:00Z",
+              "revision_title": "目标状态基线（2026-11 版）"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:56:13Z",
+              "sample_status": "ok",
+              "observed": "no"
+            }
+          ]
+        },
+        {
+          "key": "ssh.password_authentication",
+          "description": "SSH 是否允许密码认证",
+          "type": "str",
+          "target": "no",
+          "presence": "present",
+          "observed": "no",
+          "state": "compliant",
+          "reason_code": "MATCH_TARGET",
+          "exception": null,
+          "last_observed": null,
+          "last_observed_at": null,
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "ssh.password_authentication",
+              "target_value": "no",
+              "revision_id": "rev-baseline-20261101",
+              "revision_effective_at": "2026-11-01T00:00:00Z",
+              "revision_title": "目标状态基线（2026-11 版）"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:56:13Z",
+              "sample_status": "ok",
+              "observed": "no"
+            }
+          ]
+        },
+        {
+          "key": "tls.min_version",
+          "description": "TLS 最低协议版本",
+          "type": "str",
+          "target": "TLSv1.3",
+          "presence": "present",
+          "observed": "TLSv1.3",
+          "state": "compliant",
+          "reason_code": "MATCH_TARGET",
+          "exception": null,
+          "last_observed": null,
+          "last_observed_at": null,
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "tls.min_version",
+              "target_value": "TLSv1.3",
+              "revision_id": "rev-batch-20261203-tls-agent",
+              "revision_effective_at": "2026-12-03T00:00:00Z",
+              "revision_title": "批量修订：全站 TLS 最低版本升至 TLSv1.3、配置代理升至 2.4.1"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:56:13Z",
+              "sample_status": "ok",
+              "observed": "TLSv1.3"
+            }
+          ]
+        },
+        {
+          "key": "agent.version",
+          "description": "配置代理 agent 版本",
+          "type": "str",
+          "target": "2.4.1",
+          "presence": "present",
+          "observed": "2.4.1",
+          "state": "compliant",
+          "reason_code": "MATCH_TARGET",
+          "exception": null,
+          "last_observed": null,
+          "last_observed_at": null,
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "agent.version",
+              "target_value": "2.4.1",
+              "revision_id": "rev-batch-20261203-tls-agent",
+              "revision_effective_at": "2026-12-03T00:00:00Z",
+              "revision_title": "批量修订：全站 TLS 最低版本升至 TLSv1.3、配置代理升至 2.4.1"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:56:13Z",
+              "sample_status": "ok",
+              "observed": "2.4.1"
+            }
+          ]
+        },
+        {
+          "key": "nginx.worker_processes",
+          "description": "Nginx worker 进程数",
+          "type": "str",
+          "target": "auto",
+          "presence": "present",
+          "observed": "auto",
+          "state": "compliant",
+          "reason_code": "MATCH_TARGET",
+          "exception": null,
+          "last_observed": null,
+          "last_observed_at": null,
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "nginx.worker_processes",
+              "target_value": "auto",
+              "revision_id": "rev-baseline-20261101",
+              "revision_effective_at": "2026-11-01T00:00:00Z",
+              "revision_title": "目标状态基线（2026-11 版）"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:56:13Z",
+              "sample_status": "ok",
+              "observed": "auto"
+            }
+          ]
+        },
+        {
+          "key": "nginx.worker_connections",
+          "description": "Nginx 单个 worker 最大连接数",
+          "type": "int",
+          "target": 1024,
+          "presence": "present",
+          "observed": 1024,
+          "state": "compliant",
+          "reason_code": "MATCH_TARGET",
+          "exception": null,
+          "last_observed": null,
+          "last_observed_at": null,
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "nginx.worker_connections",
+              "target_value": 1024,
+              "revision_id": "rev-baseline-20261101",
+              "revision_effective_at": "2026-11-01T00:00:00Z",
+              "revision_title": "目标状态基线（2026-11 版）"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:56:13Z",
+              "sample_status": "ok",
+              "observed": 1024
+            }
+          ]
+        },
+        {
+          "key": "logging.level",
+          "description": "服务日志级别",
+          "type": "str",
+          "target": "info",
+          "presence": "present",
+          "observed": "info",
+          "state": "compliant",
+          "reason_code": "MATCH_TARGET",
+          "exception": null,
+          "last_observed": null,
+          "last_observed_at": null,
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "logging.level",
+              "target_value": "info",
+              "revision_id": "rev-baseline-20261101",
+              "revision_effective_at": "2026-11-01T00:00:00Z",
+              "revision_title": "目标状态基线（2026-11 版）"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:56:13Z",
+              "sample_status": "ok",
+              "observed": "info"
+            }
+          ]
+        }
+      ],
+      "evidence_refs": [
+        "sample:api-01:2026-12-04T08:56:13Z",
+        "target-revision:rev-baseline-20261101",
+        "target-revision:rev-batch-20261203-tls-agent"
+      ]
+    },
+    {
+      "host_id": "lb-01",
+      "role": "lb",
+      "hostname": "lb-01.prod.local",
+      "ip": "10.60.6.61",
+      "zone": "az-c",
+      "owner": "net-ops",
+      "env": "prod",
+      "as_of": "2026-12-04T09:00:00Z",
+      "sample": {
+        "status": "ok",
+        "collected_at": "2026-12-04T08:59:57Z",
+        "collector": "host-agent/2.4.1",
+        "missing_keys": [],
+        "error_count": 0,
+        "has_prior_sample": false
+      },
+      "classification": "pending_exception_drift",
+      "classification_label": "例外未生效即漂移",
+      "needs_action": true,
+      "corrective_actions": [
+        {
+          "action_id": "act-lb-01-set-nginx_worker_connections",
+          "type": "set_config",
+          "host_id": "lb-01",
+          "key": "nginx.worker_connections",
+          "keys": [
+            "nginx.worker_connections"
+          ],
+          "target": 1024,
+          "observed": 2048,
+          "reason_code": "DRIFT_EXCEPTION_NOT_YET_ACTIVE",
+          "exception_id": "EX-MAINT-080",
+          "evidence": [
+            {
+              "kind": "target",
+              "key": "nginx.worker_connections",
+              "target_value": 1024,
+              "revision_id": "rev-baseline-20261101",
+              "revision_effective_at": "2026-11-01T00:00:00Z",
+              "revision_title": "目标状态基线（2026-11 版）"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:59:57Z",
+              "sample_status": "ok",
+              "observed": 2048
+            },
+            {
+              "kind": "exception_record",
+              "exception_id": "EX-MAINT-080",
+              "window": [
+                "2026-12-10T00:00:00Z",
+                "2026-12-11T00:00:00Z"
+              ],
+              "window_state": "pending",
+              "granted": {
+                "nginx.worker_connections": 2048
+              },
+              "note": "例外尚未生效，当前偏离不受保护"
+            }
+          ]
+        }
+      ],
+      "advisories": [],
+      "key_results": [
+        {
+          "key": "network.ip_forward",
+          "description": "内核 IPv4 转发开关",
+          "type": "int",
+          "target": 0,
+          "presence": "present",
+          "observed": 0,
+          "state": "compliant",
+          "reason_code": "MATCH_TARGET",
+          "exception": null,
+          "last_observed": null,
+          "last_observed_at": null,
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "network.ip_forward",
+              "target_value": 0,
+              "revision_id": "rev-baseline-20261101",
+              "revision_effective_at": "2026-11-01T00:00:00Z",
+              "revision_title": "目标状态基线（2026-11 版）"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:59:57Z",
+              "sample_status": "ok",
+              "observed": 0
+            }
+          ]
+        },
+        {
+          "key": "ssh.permit_root_login",
+          "description": "SSH 是否允许 root 直接登录",
+          "type": "str",
+          "target": "no",
+          "presence": "present",
+          "observed": "no",
+          "state": "compliant",
+          "reason_code": "MATCH_TARGET",
+          "exception": null,
+          "last_observed": null,
+          "last_observed_at": null,
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "ssh.permit_root_login",
+              "target_value": "no",
+              "revision_id": "rev-baseline-20261101",
+              "revision_effective_at": "2026-11-01T00:00:00Z",
+              "revision_title": "目标状态基线（2026-11 版）"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:59:57Z",
+              "sample_status": "ok",
+              "observed": "no"
+            }
+          ]
+        },
+        {
+          "key": "ssh.password_authentication",
+          "description": "SSH 是否允许密码认证",
+          "type": "str",
+          "target": "no",
+          "presence": "present",
+          "observed": "no",
+          "state": "compliant",
+          "reason_code": "MATCH_TARGET",
+          "exception": null,
+          "last_observed": null,
+          "last_observed_at": null,
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "ssh.password_authentication",
+              "target_value": "no",
+              "revision_id": "rev-baseline-20261101",
+              "revision_effective_at": "2026-11-01T00:00:00Z",
+              "revision_title": "目标状态基线（2026-11 版）"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:59:57Z",
+              "sample_status": "ok",
+              "observed": "no"
+            }
+          ]
+        },
+        {
+          "key": "tls.min_version",
+          "description": "TLS 最低协议版本",
+          "type": "str",
+          "target": "TLSv1.3",
+          "presence": "present",
+          "observed": "TLSv1.3",
+          "state": "compliant",
+          "reason_code": "MATCH_TARGET",
+          "exception": null,
+          "last_observed": null,
+          "last_observed_at": null,
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "tls.min_version",
+              "target_value": "TLSv1.3",
+              "revision_id": "rev-batch-20261203-tls-agent",
+              "revision_effective_at": "2026-12-03T00:00:00Z",
+              "revision_title": "批量修订：全站 TLS 最低版本升至 TLSv1.3、配置代理升至 2.4.1"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:59:57Z",
+              "sample_status": "ok",
+              "observed": "TLSv1.3"
+            }
+          ]
+        },
+        {
+          "key": "agent.version",
+          "description": "配置代理 agent 版本",
+          "type": "str",
+          "target": "2.4.1",
+          "presence": "present",
+          "observed": "2.4.1",
+          "state": "compliant",
+          "reason_code": "MATCH_TARGET",
+          "exception": null,
+          "last_observed": null,
+          "last_observed_at": null,
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "agent.version",
+              "target_value": "2.4.1",
+              "revision_id": "rev-batch-20261203-tls-agent",
+              "revision_effective_at": "2026-12-03T00:00:00Z",
+              "revision_title": "批量修订：全站 TLS 最低版本升至 TLSv1.3、配置代理升至 2.4.1"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:59:57Z",
+              "sample_status": "ok",
+              "observed": "2.4.1"
+            }
+          ]
+        },
+        {
+          "key": "nginx.worker_processes",
+          "description": "Nginx worker 进程数",
+          "type": "str",
+          "target": "auto",
+          "presence": "present",
+          "observed": "auto",
+          "state": "compliant",
+          "reason_code": "MATCH_TARGET",
+          "exception": null,
+          "last_observed": null,
+          "last_observed_at": null,
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "nginx.worker_processes",
+              "target_value": "auto",
+              "revision_id": "rev-baseline-20261101",
+              "revision_effective_at": "2026-11-01T00:00:00Z",
+              "revision_title": "目标状态基线（2026-11 版）"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:59:57Z",
+              "sample_status": "ok",
+              "observed": "auto"
+            }
+          ]
+        },
+        {
+          "key": "nginx.worker_connections",
+          "description": "Nginx 单个 worker 最大连接数",
+          "type": "int",
+          "target": 1024,
+          "presence": "present",
+          "observed": 2048,
+          "state": "drift_unauthorized",
+          "reason_code": "DRIFT_EXCEPTION_NOT_YET_ACTIVE",
+          "exception": {
+            "exception_id": "EX-MAINT-080",
+            "reason": "负载均衡连接数压测维护（计划 12-10 开始）",
+            "owner": "net-ops",
+            "valid_from": "2026-12-10T00:00:00Z",
+            "expires_at": "2026-12-11T00:00:00Z",
+            "granted": {
+              "nginx.worker_connections": 2048
+            }
+          },
+          "last_observed": null,
+          "last_observed_at": null,
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "nginx.worker_connections",
+              "target_value": 1024,
+              "revision_id": "rev-baseline-20261101",
+              "revision_effective_at": "2026-11-01T00:00:00Z",
+              "revision_title": "目标状态基线（2026-11 版）"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:59:57Z",
+              "sample_status": "ok",
+              "observed": 2048
+            },
+            {
+              "kind": "exception_record",
+              "exception_id": "EX-MAINT-080",
+              "window": [
+                "2026-12-10T00:00:00Z",
+                "2026-12-11T00:00:00Z"
+              ],
+              "window_state": "pending",
+              "granted": {
+                "nginx.worker_connections": 2048
+              },
+              "note": "例外尚未生效，当前偏离不受保护"
+            }
+          ]
+        },
+        {
+          "key": "logging.level",
+          "description": "服务日志级别",
+          "type": "str",
+          "target": "info",
+          "presence": "present",
+          "observed": "info",
+          "state": "compliant",
+          "reason_code": "MATCH_TARGET",
+          "exception": null,
+          "last_observed": null,
+          "last_observed_at": null,
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "logging.level",
+              "target_value": "info",
+              "revision_id": "rev-baseline-20261101",
+              "revision_effective_at": "2026-11-01T00:00:00Z",
+              "revision_title": "目标状态基线（2026-11 版）"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:59:57Z",
+              "sample_status": "ok",
+              "observed": "info"
+            }
+          ]
+        }
+      ],
+      "evidence_refs": [
+        "sample:lb-01:2026-12-04T08:59:57Z",
+        "target-revision:rev-baseline-20261101",
+        "target-revision:rev-batch-20261203-tls-agent",
+        "exception:EX-MAINT-080:pending"
+      ]
+    },
+    {
+      "host_id": "worker-01",
+      "role": "worker",
+      "hostname": "worker-01.prod.local",
+      "ip": "10.70.7.71",
+      "zone": "az-b",
+      "owner": "compute",
+      "env": "prod",
+      "as_of": "2026-12-04T09:00:00Z",
+      "sample": {
+        "status": "ok",
+        "collected_at": "2026-12-04T08:50:04Z",
+        "collector": "host-agent/2.4.1",
+        "missing_keys": [],
+        "error_count": 0,
+        "has_prior_sample": false
+      },
+      "classification": "drift_unauthorized",
+      "classification_label": "未授权偏离",
+      "needs_action": true,
+      "corrective_actions": [
+        {
+          "action_id": "act-worker-01-set-ssh_permit_root_login",
+          "type": "set_config",
+          "host_id": "worker-01",
+          "key": "ssh.permit_root_login",
+          "keys": [
+            "ssh.permit_root_login"
+          ],
+          "target": "no",
+          "observed": "yes",
+          "reason_code": "DRIFT_NO_EXCEPTION",
+          "exception_id": null,
+          "evidence": [
+            {
+              "kind": "target",
+              "key": "ssh.permit_root_login",
+              "target_value": "no",
+              "revision_id": "rev-baseline-20261101",
+              "revision_effective_at": "2026-11-01T00:00:00Z",
+              "revision_title": "目标状态基线（2026-11 版）"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:50:04Z",
+              "sample_status": "ok",
+              "observed": "yes"
+            }
+          ]
+        },
+        {
+          "action_id": "act-worker-01-set-nginx_worker_connections",
+          "type": "set_config",
+          "host_id": "worker-01",
+          "key": "nginx.worker_connections",
+          "keys": [
+            "nginx.worker_connections"
+          ],
+          "target": 1024,
+          "observed": 2048,
+          "reason_code": "DRIFT_NO_EXCEPTION",
+          "exception_id": null,
+          "evidence": [
+            {
+              "kind": "target",
+              "key": "nginx.worker_connections",
+              "target_value": 1024,
+              "revision_id": "rev-baseline-20261101",
+              "revision_effective_at": "2026-11-01T00:00:00Z",
+              "revision_title": "目标状态基线（2026-11 版）"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:50:04Z",
+              "sample_status": "ok",
+              "observed": 2048
+            }
+          ]
+        }
+      ],
+      "advisories": [],
+      "key_results": [
+        {
+          "key": "network.ip_forward",
+          "description": "内核 IPv4 转发开关",
+          "type": "int",
+          "target": 0,
+          "presence": "present",
+          "observed": 0,
+          "state": "compliant",
+          "reason_code": "MATCH_TARGET",
+          "exception": null,
+          "last_observed": null,
+          "last_observed_at": null,
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "network.ip_forward",
+              "target_value": 0,
+              "revision_id": "rev-baseline-20261101",
+              "revision_effective_at": "2026-11-01T00:00:00Z",
+              "revision_title": "目标状态基线（2026-11 版）"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:50:04Z",
+              "sample_status": "ok",
+              "observed": 0
+            }
+          ]
+        },
+        {
+          "key": "ssh.permit_root_login",
+          "description": "SSH 是否允许 root 直接登录",
+          "type": "str",
+          "target": "no",
+          "presence": "present",
+          "observed": "yes",
+          "state": "drift_unauthorized",
+          "reason_code": "DRIFT_NO_EXCEPTION",
+          "exception": null,
+          "last_observed": null,
+          "last_observed_at": null,
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "ssh.permit_root_login",
+              "target_value": "no",
+              "revision_id": "rev-baseline-20261101",
+              "revision_effective_at": "2026-11-01T00:00:00Z",
+              "revision_title": "目标状态基线（2026-11 版）"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:50:04Z",
+              "sample_status": "ok",
+              "observed": "yes"
+            }
+          ]
+        },
+        {
+          "key": "ssh.password_authentication",
+          "description": "SSH 是否允许密码认证",
+          "type": "str",
+          "target": "no",
+          "presence": "present",
+          "observed": "no",
+          "state": "compliant",
+          "reason_code": "MATCH_TARGET",
+          "exception": null,
+          "last_observed": null,
+          "last_observed_at": null,
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "ssh.password_authentication",
+              "target_value": "no",
+              "revision_id": "rev-baseline-20261101",
+              "revision_effective_at": "2026-11-01T00:00:00Z",
+              "revision_title": "目标状态基线（2026-11 版）"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:50:04Z",
+              "sample_status": "ok",
+              "observed": "no"
+            }
+          ]
+        },
+        {
+          "key": "tls.min_version",
+          "description": "TLS 最低协议版本",
+          "type": "str",
+          "target": "TLSv1.3",
+          "presence": "present",
+          "observed": "TLSv1.3",
+          "state": "compliant",
+          "reason_code": "MATCH_TARGET",
+          "exception": null,
+          "last_observed": null,
+          "last_observed_at": null,
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "tls.min_version",
+              "target_value": "TLSv1.3",
+              "revision_id": "rev-batch-20261203-tls-agent",
+              "revision_effective_at": "2026-12-03T00:00:00Z",
+              "revision_title": "批量修订：全站 TLS 最低版本升至 TLSv1.3、配置代理升至 2.4.1"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:50:04Z",
+              "sample_status": "ok",
+              "observed": "TLSv1.3"
+            }
+          ]
+        },
+        {
+          "key": "agent.version",
+          "description": "配置代理 agent 版本",
+          "type": "str",
+          "target": "2.4.1",
+          "presence": "present",
+          "observed": "2.4.1",
+          "state": "compliant",
+          "reason_code": "MATCH_TARGET",
+          "exception": null,
+          "last_observed": null,
+          "last_observed_at": null,
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "agent.version",
+              "target_value": "2.4.1",
+              "revision_id": "rev-batch-20261203-tls-agent",
+              "revision_effective_at": "2026-12-03T00:00:00Z",
+              "revision_title": "批量修订：全站 TLS 最低版本升至 TLSv1.3、配置代理升至 2.4.1"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:50:04Z",
+              "sample_status": "ok",
+              "observed": "2.4.1"
+            }
+          ]
+        },
+        {
+          "key": "nginx.worker_processes",
+          "description": "Nginx worker 进程数",
+          "type": "str",
+          "target": "auto",
+          "presence": "present",
+          "observed": "auto",
+          "state": "compliant",
+          "reason_code": "MATCH_TARGET",
+          "exception": null,
+          "last_observed": null,
+          "last_observed_at": null,
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "nginx.worker_processes",
+              "target_value": "auto",
+              "revision_id": "rev-baseline-20261101",
+              "revision_effective_at": "2026-11-01T00:00:00Z",
+              "revision_title": "目标状态基线（2026-11 版）"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:50:04Z",
+              "sample_status": "ok",
+              "observed": "auto"
+            }
+          ]
+        },
+        {
+          "key": "nginx.worker_connections",
+          "description": "Nginx 单个 worker 最大连接数",
+          "type": "int",
+          "target": 1024,
+          "presence": "present",
+          "observed": 2048,
+          "state": "drift_unauthorized",
+          "reason_code": "DRIFT_NO_EXCEPTION",
+          "exception": null,
+          "last_observed": null,
+          "last_observed_at": null,
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "nginx.worker_connections",
+              "target_value": 1024,
+              "revision_id": "rev-baseline-20261101",
+              "revision_effective_at": "2026-11-01T00:00:00Z",
+              "revision_title": "目标状态基线（2026-11 版）"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:50:04Z",
+              "sample_status": "ok",
+              "observed": 2048
+            }
+          ]
+        },
+        {
+          "key": "logging.level",
+          "description": "服务日志级别",
+          "type": "str",
+          "target": "info",
+          "presence": "present",
+          "observed": "info",
+          "state": "compliant",
+          "reason_code": "MATCH_TARGET",
+          "exception": null,
+          "last_observed": null,
+          "last_observed_at": null,
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "logging.level",
+              "target_value": "info",
+              "revision_id": "rev-baseline-20261101",
+              "revision_effective_at": "2026-11-01T00:00:00Z",
+              "revision_title": "目标状态基线（2026-11 版）"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:50:04Z",
+              "sample_status": "ok",
+              "observed": "info"
+            }
+          ]
+        }
+      ],
+      "evidence_refs": [
+        "sample:worker-01:2026-12-04T08:50:04Z",
+        "target-revision:rev-baseline-20261101",
+        "target-revision:rev-batch-20261203-tls-agent"
+      ]
+    },
+    {
+      "host_id": "worker-02",
+      "role": "worker",
+      "hostname": "worker-02.prod.local",
+      "ip": "10.70.7.72",
+      "zone": "az-b",
+      "owner": "compute",
+      "env": "prod",
+      "as_of": "2026-12-04T09:00:00Z",
+      "sample": {
+        "status": "ok",
+        "collected_at": "2026-12-04T08:39:58Z",
+        "collector": "host-agent/2.4.1",
+        "missing_keys": [],
+        "error_count": 0,
+        "has_prior_sample": false
+      },
+      "classification": "compliant",
+      "classification_label": "合规",
+      "needs_action": false,
+      "corrective_actions": [],
+      "advisories": [],
+      "key_results": [
+        {
+          "key": "network.ip_forward",
+          "description": "内核 IPv4 转发开关",
+          "type": "int",
+          "target": 0,
+          "presence": "present",
+          "observed": 0,
+          "state": "compliant",
+          "reason_code": "MATCH_TARGET",
+          "exception": null,
+          "last_observed": null,
+          "last_observed_at": null,
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "network.ip_forward",
+              "target_value": 0,
+              "revision_id": "rev-baseline-20261101",
+              "revision_effective_at": "2026-11-01T00:00:00Z",
+              "revision_title": "目标状态基线（2026-11 版）"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:39:58Z",
+              "sample_status": "ok",
+              "observed": 0
+            }
+          ]
+        },
+        {
+          "key": "ssh.permit_root_login",
+          "description": "SSH 是否允许 root 直接登录",
+          "type": "str",
+          "target": "no",
+          "presence": "present",
+          "observed": "no",
+          "state": "compliant",
+          "reason_code": "MATCH_TARGET",
+          "exception": null,
+          "last_observed": null,
+          "last_observed_at": null,
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "ssh.permit_root_login",
+              "target_value": "no",
+              "revision_id": "rev-baseline-20261101",
+              "revision_effective_at": "2026-11-01T00:00:00Z",
+              "revision_title": "目标状态基线（2026-11 版）"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:39:58Z",
+              "sample_status": "ok",
+              "observed": "no"
+            }
+          ]
+        },
+        {
+          "key": "ssh.password_authentication",
+          "description": "SSH 是否允许密码认证",
+          "type": "str",
+          "target": "no",
+          "presence": "present",
+          "observed": "no",
+          "state": "compliant",
+          "reason_code": "MATCH_TARGET",
+          "exception": null,
+          "last_observed": null,
+          "last_observed_at": null,
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "ssh.password_authentication",
+              "target_value": "no",
+              "revision_id": "rev-baseline-20261101",
+              "revision_effective_at": "2026-11-01T00:00:00Z",
+              "revision_title": "目标状态基线（2026-11 版）"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:39:58Z",
+              "sample_status": "ok",
+              "observed": "no"
+            }
+          ]
+        },
+        {
+          "key": "tls.min_version",
+          "description": "TLS 最低协议版本",
+          "type": "str",
+          "target": "TLSv1.3",
+          "presence": "present",
+          "observed": "TLSv1.3",
+          "state": "compliant",
+          "reason_code": "MATCH_TARGET",
+          "exception": null,
+          "last_observed": null,
+          "last_observed_at": null,
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "tls.min_version",
+              "target_value": "TLSv1.3",
+              "revision_id": "rev-batch-20261203-tls-agent",
+              "revision_effective_at": "2026-12-03T00:00:00Z",
+              "revision_title": "批量修订：全站 TLS 最低版本升至 TLSv1.3、配置代理升至 2.4.1"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:39:58Z",
+              "sample_status": "ok",
+              "observed": "TLSv1.3"
+            }
+          ]
+        },
+        {
+          "key": "agent.version",
+          "description": "配置代理 agent 版本",
+          "type": "str",
+          "target": "2.4.1",
+          "presence": "present",
+          "observed": "2.4.1",
+          "state": "compliant",
+          "reason_code": "MATCH_TARGET",
+          "exception": null,
+          "last_observed": null,
+          "last_observed_at": null,
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "agent.version",
+              "target_value": "2.4.1",
+              "revision_id": "rev-batch-20261203-tls-agent",
+              "revision_effective_at": "2026-12-03T00:00:00Z",
+              "revision_title": "批量修订：全站 TLS 最低版本升至 TLSv1.3、配置代理升至 2.4.1"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:39:58Z",
+              "sample_status": "ok",
+              "observed": "2.4.1"
+            }
+          ]
+        },
+        {
+          "key": "nginx.worker_processes",
+          "description": "Nginx worker 进程数",
+          "type": "str",
+          "target": "auto",
+          "presence": "present",
+          "observed": "auto",
+          "state": "compliant",
+          "reason_code": "MATCH_TARGET",
+          "exception": null,
+          "last_observed": null,
+          "last_observed_at": null,
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "nginx.worker_processes",
+              "target_value": "auto",
+              "revision_id": "rev-baseline-20261101",
+              "revision_effective_at": "2026-11-01T00:00:00Z",
+              "revision_title": "目标状态基线（2026-11 版）"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:39:58Z",
+              "sample_status": "ok",
+              "observed": "auto"
+            }
+          ]
+        },
+        {
+          "key": "nginx.worker_connections",
+          "description": "Nginx 单个 worker 最大连接数",
+          "type": "int",
+          "target": 1024,
+          "presence": "present",
+          "observed": 1024,
+          "state": "compliant",
+          "reason_code": "MATCH_TARGET",
+          "exception": null,
+          "last_observed": null,
+          "last_observed_at": null,
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "nginx.worker_connections",
+              "target_value": 1024,
+              "revision_id": "rev-baseline-20261101",
+              "revision_effective_at": "2026-11-01T00:00:00Z",
+              "revision_title": "目标状态基线（2026-11 版）"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:39:58Z",
+              "sample_status": "ok",
+              "observed": 1024
+            }
+          ]
+        },
+        {
+          "key": "logging.level",
+          "description": "服务日志级别",
+          "type": "str",
+          "target": "info",
+          "presence": "present",
+          "observed": "info",
+          "state": "compliant",
+          "reason_code": "MATCH_TARGET",
+          "exception": null,
+          "last_observed": null,
+          "last_observed_at": null,
+          "last_known_drift": false,
+          "basis": [
+            {
+              "kind": "target",
+              "key": "logging.level",
+              "target_value": "info",
+              "revision_id": "rev-baseline-20261101",
+              "revision_effective_at": "2026-11-01T00:00:00Z",
+              "revision_title": "目标状态基线（2026-11 版）"
+            },
+            {
+              "kind": "sample",
+              "collected_at": "2026-12-04T08:39:58Z",
+              "sample_status": "ok",
+              "observed": "info"
+            }
+          ]
+        }
+      ],
+      "evidence_refs": [
+        "sample:worker-02:2026-12-04T08:39:58Z",
+        "target-revision:rev-baseline-20261101",
+        "target-revision:rev-batch-20261203-tls-agent",
+        "exception:EX-MAINT-055:expired"
+      ]
+    }
+  ],
+  "expectation_checks": [
+    {
+      "host_id": "web-01",
+      "tags": [
+        "compliant"
+      ],
+      "expect": {
+        "needs_action": false,
+        "classification": "compliant",
+        "set_keys": [],
+        "recollect": false,
+        "review": false
+      },
+      "passed": true,
+      "mismatches": []
+    },
+    {
+      "host_id": "web-02",
+      "tags": [
+        "confirmed_drift"
+      ],
+      "expect": {
+        "needs_action": true,
+        "classification": "drift_unauthorized",
+        "set_keys": [
+          "nginx.worker_connections"
+        ],
+        "recollect": false,
+        "review": false
+      },
+      "passed": true,
+      "mismatches": []
+    },
+    {
+      "host_id": "web-03",
+      "tags": [
+        "active_exception_protected"
+      ],
+      "expect": {
+        "needs_action": false,
+        "classification": "authorized_exception",
+        "set_keys": [],
+        "recollect": false,
+        "review": false,
+        "protected_keys": [
+          "nginx.worker_processes"
+        ]
+      },
+      "passed": true,
+      "mismatches": []
+    },
+    {
+      "host_id": "web-04",
+      "tags": [
+        "expired_exception_drift"
+      ],
+      "expect": {
+        "needs_action": true,
+        "classification": "expired_exception_drift",
+        "set_keys": [
+          "logging.level"
+        ],
+        "recollect": false,
+        "review": false
+      },
+      "passed": true,
+      "mismatches": []
+    },
+    {
+      "host_id": "db-01",
+      "tags": [
+        "active_exception_expiring_soon"
+      ],
+      "expect": {
+        "needs_action": false,
+        "classification": "authorized_exception",
+        "set_keys": [],
+        "recollect": false,
+        "review": false,
+        "protected_keys": [
+          "tls.min_version"
+        ],
+        "watch_exception": "EX-MAINT-074"
+      },
+      "passed": true,
+      "mismatches": []
+    },
+    {
+      "host_id": "db-02",
+      "tags": [
+        "expired_exception_drift"
+      ],
+      "expect": {
+        "needs_action": true,
+        "classification": "expired_exception_drift",
+        "set_keys": [
+          "ssh.permit_root_login"
+        ],
+        "recollect": false,
+        "review": false
+      },
+      "passed": true,
+      "mismatches": []
+    },
+    {
+      "host_id": "db-03",
+      "tags": [
+        "exception_grant_conflict"
+      ],
+      "expect": {
+        "needs_action": true,
+        "classification": "exception_conflict",
+        "set_keys": [],
+        "recollect": false,
+        "review": true,
+        "protected_keys": [
+          "tls.min_version"
+        ]
+      },
+      "passed": true,
+      "mismatches": []
+    },
+    {
+      "host_id": "cache-01",
+      "tags": [
+        "partial_collection",
+        "last_known_drift"
+      ],
+      "expect": {
+        "needs_action": true,
+        "classification": "partial_collection_with_drift",
+        "set_keys": [
+          "logging.level"
+        ],
+        "recollect": true,
+        "review": false,
+        "unknown_keys": [
+          "agent.version"
+        ]
+      },
+      "passed": true,
+      "mismatches": []
+    },
+    {
+      "host_id": "cache-02",
+      "tags": [
+        "collection_failure",
+        "last_known_drift"
+      ],
+      "expect": {
+        "needs_action": true,
+        "classification": "collection_failed",
+        "set_keys": [],
+        "recollect": true,
+        "review": false,
+        "unknown_keys": [
+          "network.ip_forward",
+          "ssh.permit_root_login",
+          "ssh.password_authentication",
+          "tls.min_version",
+          "agent.version",
+          "nginx.worker_processes",
+          "nginx.worker_connections",
+          "logging.level"
+        ]
+      },
+      "passed": true,
+      "mismatches": []
+    },
+    {
+      "host_id": "cache-03",
+      "tags": [
+        "partial_collection_unverified_compliant"
+      ],
+      "expect": {
+        "needs_action": true,
+        "classification": "collection_gap",
+        "set_keys": [],
+        "recollect": true,
+        "review": false,
+        "unknown_keys": [
+          "logging.level"
+        ]
+      },
+      "passed": true,
+      "mismatches": []
+    },
+    {
+      "host_id": "mq-01",
+      "tags": [
+        "batch_revision_drift"
+      ],
+      "expect": {
+        "needs_action": true,
+        "classification": "drift_unauthorized",
+        "set_keys": [
+          "agent.version"
+        ],
+        "recollect": false,
+        "review": false
+      },
+      "passed": true,
+      "mismatches": []
+    },
+    {
+      "host_id": "mq-02",
+      "tags": [
+        "active_exception_protected",
+        "batch_revision"
+      ],
+      "expect": {
+        "needs_action": false,
+        "classification": "authorized_exception",
+        "set_keys": [],
+        "recollect": false,
+        "review": false,
+        "protected_keys": [
+          "agent.version"
+        ]
+      },
+      "passed": true,
+      "mismatches": []
+    },
+    {
+      "host_id": "api-01",
+      "tags": [
+        "compliant"
+      ],
+      "expect": {
+        "needs_action": false,
+        "classification": "compliant",
+        "set_keys": [],
+        "recollect": false,
+        "review": false
+      },
+      "passed": true,
+      "mismatches": []
+    },
+    {
+      "host_id": "lb-01",
+      "tags": [
+        "pending_exception_not_active"
+      ],
+      "expect": {
+        "needs_action": true,
+        "classification": "pending_exception_drift",
+        "set_keys": [
+          "nginx.worker_connections"
+        ],
+        "recollect": false,
+        "review": false
+      },
+      "passed": true,
+      "mismatches": []
+    },
+    {
+      "host_id": "worker-01",
+      "tags": [
+        "multi_drift"
+      ],
+      "expect": {
+        "needs_action": true,
+        "classification": "drift_unauthorized",
+        "set_keys": [
+          "ssh.permit_root_login",
+          "nginx.worker_connections"
+        ],
+        "recollect": false,
+        "review": false
+      },
+      "passed": true,
+      "mismatches": []
+    },
+    {
+      "host_id": "worker-02",
+      "tags": [
+        "expired_exception_already_remediated"
+      ],
+      "expect": {
+        "needs_action": false,
+        "classification": "compliant",
+        "set_keys": [],
+        "recollect": false,
+        "review": false
+      },
+      "passed": true,
+      "mismatches": []
+    }
+  ],
+  "time_travel": [
+    {
+      "at": "2026-12-05T13:00:00Z",
+      "note": "EX-MAINT-074 于 2026-12-05T12:00Z 到期；推进 1 小时后 db-01 的 TLS 偏离应从“授权”翻转为“到期未纠正”，需要动作。",
+      "expect_hosts": [
+        "db-01"
+      ],
+      "passed": true,
+      "actual": [
+        {
+          "host_id": "db-01",
+          "classification": "expired_exception_drift",
+          "classification_label": "例外到期仍漂移",
+          "needs_action": true,
+          "actions": [
+            {
+              "type": "set_config",
+              "key": "tls.min_version",
+              "reason_code": "DRIFT_EXCEPTION_EXPIRED",
+              "exception_id": "EX-MAINT-074"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "scenario_expectations",
+      "name": "16 个场景的预期判定全部与引擎一致",
+      "passed": true,
+      "detail": "16/16 通过"
+    },
+    {
+      "id": "missing_evidence_not_recovered",
+      "name": "采集缺失/失败主机均未被判定合规，且都生成补采动作",
+      "passed": true,
+      "detail": "cache-01 / cache-02 / cache-03 的未知键保持 unknown 并触发 recollect"
+    },
+    {
+      "id": "evidence_plan_no_exception_overwrite",
+      "name": "按证据处理的全部回放写入均未触及有效例外保护键",
+      "passed": true,
+      "detail": "证据策略违规写入 0 处；保护键状态变化 0 处"
+    },
+    {
+      "id": "evidence_grants_preserved",
+      "name": "回放后所有与授权值一致的有效例外仍保持授权值",
+      "passed": true,
+      "detail": "EX-MAINT-071.nginx.worker_processes='1'保持；EX-MAINT-074.tls.min_version='TLSv1.2'保持；EX-MAINT-079.agent.version='2.4.0'保持"
+    },
+    {
+      "id": "group_plan_hazard_detected",
+      "name": "负面对照：整组纠正回放确实误覆盖至少 4 条有效例外（校验有牙齿）",
+      "passed": true,
+      "detail": "整组策略命中例外 ['EX-MAINT-071', 'EX-MAINT-074', 'EX-MAINT-075', 'EX-MAINT-079']，共 4 处保护键改写"
+    },
+    {
+      "id": "time_travel_expiry",
+      "name": "时间推进到例外到期后，db-01 判定翻转为到期未纠正",
+      "passed": true,
+      "detail": "2026-12-05T13:00Z 重跑：db-01 产生 DRIFT_EXCEPTION_EXPIRED 的 set 动作"
+    },
+    {
+      "id": "evidence_loop_catches_hidden_drift",
+      "name": "补采闭环抓到缺失键背后的旧漂移（cache-01 agent.version 2.3.0）并修复",
+      "passed": true,
+      "detail": "第二波修复记录：cache-01.agent.version 2.3.0→2.4.1"
+    }
+  ]
+}

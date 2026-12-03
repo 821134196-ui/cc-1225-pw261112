@@ -1,0 +1,2647 @@
+{
+  "group": {
+    "strategy": "group_enforce",
+    "title": "整组纠正：对全组所有主机、所有配置项无条件下发当前目标",
+    "as_of": "2026-12-04T09:00:00Z",
+    "batch_id": "BATCH-GROUP-ENFORCE",
+    "scope": {
+      "host_ids": [
+        "web-01",
+        "web-02",
+        "web-03",
+        "web-04",
+        "db-01",
+        "db-02",
+        "db-03",
+        "cache-01",
+        "cache-02",
+        "cache-03",
+        "mq-01",
+        "mq-02",
+        "api-01",
+        "lb-01",
+        "worker-01",
+        "worker-02"
+      ],
+      "keys": [
+        "network.ip_forward",
+        "ssh.permit_root_login",
+        "ssh.password_authentication",
+        "tls.min_version",
+        "agent.version",
+        "nginx.worker_processes",
+        "nginx.worker_connections",
+        "logging.level"
+      ]
+    },
+    "policies": [
+      "对组内全部主机执行全量目标下发（幂等 set）",
+      "不查询临时例外记录，维护窗口内的授权值也会被覆盖",
+      "不区分采样 ok/partial/failed；缺失键同样写入"
+    ],
+    "operation_count": 128,
+    "operations": [
+      {
+        "op_id": "grp-001",
+        "seq": 1,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "web-01",
+        "key": "network.ip_forward",
+        "value": 0,
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-baseline-20261101",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-002",
+        "seq": 2,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "web-01",
+        "key": "ssh.permit_root_login",
+        "value": "no",
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-baseline-20261101",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-003",
+        "seq": 3,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "web-01",
+        "key": "ssh.password_authentication",
+        "value": "no",
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-baseline-20261101",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-004",
+        "seq": 4,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "web-01",
+        "key": "tls.min_version",
+        "value": "TLSv1.3",
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-batch-20261203-tls-agent",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-005",
+        "seq": 5,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "web-01",
+        "key": "agent.version",
+        "value": "2.4.1",
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-batch-20261203-tls-agent",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-006",
+        "seq": 6,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "web-01",
+        "key": "nginx.worker_processes",
+        "value": "auto",
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-baseline-20261101",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-007",
+        "seq": 7,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "web-01",
+        "key": "nginx.worker_connections",
+        "value": 1024,
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-baseline-20261101",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-008",
+        "seq": 8,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "web-01",
+        "key": "logging.level",
+        "value": "info",
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-baseline-20261101",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-009",
+        "seq": 9,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "web-02",
+        "key": "network.ip_forward",
+        "value": 0,
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-baseline-20261101",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-010",
+        "seq": 10,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "web-02",
+        "key": "ssh.permit_root_login",
+        "value": "no",
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-baseline-20261101",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-011",
+        "seq": 11,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "web-02",
+        "key": "ssh.password_authentication",
+        "value": "no",
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-baseline-20261101",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-012",
+        "seq": 12,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "web-02",
+        "key": "tls.min_version",
+        "value": "TLSv1.3",
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-batch-20261203-tls-agent",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-013",
+        "seq": 13,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "web-02",
+        "key": "agent.version",
+        "value": "2.4.1",
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-batch-20261203-tls-agent",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-014",
+        "seq": 14,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "web-02",
+        "key": "nginx.worker_processes",
+        "value": "auto",
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-baseline-20261101",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-015",
+        "seq": 15,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "web-02",
+        "key": "nginx.worker_connections",
+        "value": 1024,
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-baseline-20261101",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-016",
+        "seq": 16,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "web-02",
+        "key": "logging.level",
+        "value": "info",
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-baseline-20261101",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-017",
+        "seq": 17,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "web-03",
+        "key": "network.ip_forward",
+        "value": 0,
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-baseline-20261101",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-018",
+        "seq": 18,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "web-03",
+        "key": "ssh.permit_root_login",
+        "value": "no",
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-baseline-20261101",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-019",
+        "seq": 19,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "web-03",
+        "key": "ssh.password_authentication",
+        "value": "no",
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-baseline-20261101",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-020",
+        "seq": 20,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "web-03",
+        "key": "tls.min_version",
+        "value": "TLSv1.3",
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-batch-20261203-tls-agent",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-021",
+        "seq": 21,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "web-03",
+        "key": "agent.version",
+        "value": "2.4.1",
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-batch-20261203-tls-agent",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-022",
+        "seq": 22,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "web-03",
+        "key": "nginx.worker_processes",
+        "value": "auto",
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-baseline-20261101",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-023",
+        "seq": 23,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "web-03",
+        "key": "nginx.worker_connections",
+        "value": 1024,
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-baseline-20261101",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-024",
+        "seq": 24,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "web-03",
+        "key": "logging.level",
+        "value": "info",
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-baseline-20261101",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-025",
+        "seq": 25,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "web-04",
+        "key": "network.ip_forward",
+        "value": 0,
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-baseline-20261101",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-026",
+        "seq": 26,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "web-04",
+        "key": "ssh.permit_root_login",
+        "value": "no",
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-baseline-20261101",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-027",
+        "seq": 27,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "web-04",
+        "key": "ssh.password_authentication",
+        "value": "no",
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-baseline-20261101",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-028",
+        "seq": 28,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "web-04",
+        "key": "tls.min_version",
+        "value": "TLSv1.3",
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-batch-20261203-tls-agent",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-029",
+        "seq": 29,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "web-04",
+        "key": "agent.version",
+        "value": "2.4.1",
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-batch-20261203-tls-agent",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-030",
+        "seq": 30,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "web-04",
+        "key": "nginx.worker_processes",
+        "value": "auto",
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-baseline-20261101",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-031",
+        "seq": 31,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "web-04",
+        "key": "nginx.worker_connections",
+        "value": 1024,
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-baseline-20261101",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-032",
+        "seq": 32,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "web-04",
+        "key": "logging.level",
+        "value": "info",
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-baseline-20261101",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-033",
+        "seq": 33,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "db-01",
+        "key": "network.ip_forward",
+        "value": 0,
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-baseline-20261101",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-034",
+        "seq": 34,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "db-01",
+        "key": "ssh.permit_root_login",
+        "value": "no",
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-baseline-20261101",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-035",
+        "seq": 35,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "db-01",
+        "key": "ssh.password_authentication",
+        "value": "no",
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-baseline-20261101",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-036",
+        "seq": 36,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "db-01",
+        "key": "tls.min_version",
+        "value": "TLSv1.3",
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-batch-20261203-tls-agent",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-037",
+        "seq": 37,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "db-01",
+        "key": "agent.version",
+        "value": "2.4.1",
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-batch-20261203-tls-agent",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-038",
+        "seq": 38,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "db-01",
+        "key": "nginx.worker_processes",
+        "value": "auto",
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-baseline-20261101",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-039",
+        "seq": 39,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "db-01",
+        "key": "nginx.worker_connections",
+        "value": 1024,
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-baseline-20261101",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-040",
+        "seq": 40,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "db-01",
+        "key": "logging.level",
+        "value": "info",
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-baseline-20261101",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-041",
+        "seq": 41,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "db-02",
+        "key": "network.ip_forward",
+        "value": 0,
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-baseline-20261101",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-042",
+        "seq": 42,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "db-02",
+        "key": "ssh.permit_root_login",
+        "value": "no",
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-baseline-20261101",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-043",
+        "seq": 43,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "db-02",
+        "key": "ssh.password_authentication",
+        "value": "no",
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-baseline-20261101",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-044",
+        "seq": 44,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "db-02",
+        "key": "tls.min_version",
+        "value": "TLSv1.3",
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-batch-20261203-tls-agent",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-045",
+        "seq": 45,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "db-02",
+        "key": "agent.version",
+        "value": "2.4.1",
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-batch-20261203-tls-agent",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-046",
+        "seq": 46,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "db-02",
+        "key": "nginx.worker_processes",
+        "value": "auto",
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-baseline-20261101",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-047",
+        "seq": 47,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "db-02",
+        "key": "nginx.worker_connections",
+        "value": 1024,
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-baseline-20261101",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-048",
+        "seq": 48,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "db-02",
+        "key": "logging.level",
+        "value": "info",
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-baseline-20261101",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-049",
+        "seq": 49,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "db-03",
+        "key": "network.ip_forward",
+        "value": 0,
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-baseline-20261101",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-050",
+        "seq": 50,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "db-03",
+        "key": "ssh.permit_root_login",
+        "value": "no",
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-baseline-20261101",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-051",
+        "seq": 51,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "db-03",
+        "key": "ssh.password_authentication",
+        "value": "no",
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-baseline-20261101",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-052",
+        "seq": 52,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "db-03",
+        "key": "tls.min_version",
+        "value": "TLSv1.3",
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-batch-20261203-tls-agent",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-053",
+        "seq": 53,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "db-03",
+        "key": "agent.version",
+        "value": "2.4.1",
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-batch-20261203-tls-agent",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-054",
+        "seq": 54,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "db-03",
+        "key": "nginx.worker_processes",
+        "value": "auto",
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-baseline-20261101",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-055",
+        "seq": 55,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "db-03",
+        "key": "nginx.worker_connections",
+        "value": 1024,
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-baseline-20261101",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-056",
+        "seq": 56,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "db-03",
+        "key": "logging.level",
+        "value": "info",
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-baseline-20261101",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-057",
+        "seq": 57,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "cache-01",
+        "key": "network.ip_forward",
+        "value": 0,
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-baseline-20261101",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-058",
+        "seq": 58,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "cache-01",
+        "key": "ssh.permit_root_login",
+        "value": "no",
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-baseline-20261101",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-059",
+        "seq": 59,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "cache-01",
+        "key": "ssh.password_authentication",
+        "value": "no",
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-baseline-20261101",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-060",
+        "seq": 60,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "cache-01",
+        "key": "tls.min_version",
+        "value": "TLSv1.3",
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-batch-20261203-tls-agent",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-061",
+        "seq": 61,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "cache-01",
+        "key": "agent.version",
+        "value": "2.4.1",
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-batch-20261203-tls-agent",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-062",
+        "seq": 62,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "cache-01",
+        "key": "nginx.worker_processes",
+        "value": "auto",
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-baseline-20261101",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-063",
+        "seq": 63,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "cache-01",
+        "key": "nginx.worker_connections",
+        "value": 1024,
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-baseline-20261101",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-064",
+        "seq": 64,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "cache-01",
+        "key": "logging.level",
+        "value": "info",
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-baseline-20261101",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-065",
+        "seq": 65,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "cache-02",
+        "key": "network.ip_forward",
+        "value": 0,
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-baseline-20261101",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-066",
+        "seq": 66,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "cache-02",
+        "key": "ssh.permit_root_login",
+        "value": "no",
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-baseline-20261101",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-067",
+        "seq": 67,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "cache-02",
+        "key": "ssh.password_authentication",
+        "value": "no",
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-baseline-20261101",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-068",
+        "seq": 68,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "cache-02",
+        "key": "tls.min_version",
+        "value": "TLSv1.3",
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-batch-20261203-tls-agent",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-069",
+        "seq": 69,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "cache-02",
+        "key": "agent.version",
+        "value": "2.4.1",
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-batch-20261203-tls-agent",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-070",
+        "seq": 70,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "cache-02",
+        "key": "nginx.worker_processes",
+        "value": "auto",
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-baseline-20261101",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-071",
+        "seq": 71,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "cache-02",
+        "key": "nginx.worker_connections",
+        "value": 1024,
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-baseline-20261101",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-072",
+        "seq": 72,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "cache-02",
+        "key": "logging.level",
+        "value": "info",
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-baseline-20261101",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-073",
+        "seq": 73,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "cache-03",
+        "key": "network.ip_forward",
+        "value": 0,
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-baseline-20261101",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-074",
+        "seq": 74,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "cache-03",
+        "key": "ssh.permit_root_login",
+        "value": "no",
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-baseline-20261101",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-075",
+        "seq": 75,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "cache-03",
+        "key": "ssh.password_authentication",
+        "value": "no",
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-baseline-20261101",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-076",
+        "seq": 76,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "cache-03",
+        "key": "tls.min_version",
+        "value": "TLSv1.3",
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-batch-20261203-tls-agent",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-077",
+        "seq": 77,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "cache-03",
+        "key": "agent.version",
+        "value": "2.4.1",
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-batch-20261203-tls-agent",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-078",
+        "seq": 78,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "cache-03",
+        "key": "nginx.worker_processes",
+        "value": "auto",
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-baseline-20261101",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-079",
+        "seq": 79,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "cache-03",
+        "key": "nginx.worker_connections",
+        "value": 1024,
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-baseline-20261101",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-080",
+        "seq": 80,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "cache-03",
+        "key": "logging.level",
+        "value": "info",
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-baseline-20261101",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-081",
+        "seq": 81,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "mq-01",
+        "key": "network.ip_forward",
+        "value": 0,
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-baseline-20261101",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-082",
+        "seq": 82,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "mq-01",
+        "key": "ssh.permit_root_login",
+        "value": "no",
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-baseline-20261101",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-083",
+        "seq": 83,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "mq-01",
+        "key": "ssh.password_authentication",
+        "value": "no",
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-baseline-20261101",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-084",
+        "seq": 84,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "mq-01",
+        "key": "tls.min_version",
+        "value": "TLSv1.3",
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-batch-20261203-tls-agent",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-085",
+        "seq": 85,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "mq-01",
+        "key": "agent.version",
+        "value": "2.4.1",
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-batch-20261203-tls-agent",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-086",
+        "seq": 86,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "mq-01",
+        "key": "nginx.worker_processes",
+        "value": "auto",
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-baseline-20261101",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-087",
+        "seq": 87,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "mq-01",
+        "key": "nginx.worker_connections",
+        "value": 1024,
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-baseline-20261101",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-088",
+        "seq": 88,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "mq-01",
+        "key": "logging.level",
+        "value": "info",
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-baseline-20261101",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-089",
+        "seq": 89,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "mq-02",
+        "key": "network.ip_forward",
+        "value": 0,
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-baseline-20261101",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-090",
+        "seq": 90,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "mq-02",
+        "key": "ssh.permit_root_login",
+        "value": "no",
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-baseline-20261101",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-091",
+        "seq": 91,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "mq-02",
+        "key": "ssh.password_authentication",
+        "value": "no",
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-baseline-20261101",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-092",
+        "seq": 92,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "mq-02",
+        "key": "tls.min_version",
+        "value": "TLSv1.3",
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-batch-20261203-tls-agent",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-093",
+        "seq": 93,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "mq-02",
+        "key": "agent.version",
+        "value": "2.4.1",
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-batch-20261203-tls-agent",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-094",
+        "seq": 94,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "mq-02",
+        "key": "nginx.worker_processes",
+        "value": "auto",
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-baseline-20261101",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-095",
+        "seq": 95,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "mq-02",
+        "key": "nginx.worker_connections",
+        "value": 1024,
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-baseline-20261101",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-096",
+        "seq": 96,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "mq-02",
+        "key": "logging.level",
+        "value": "info",
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-baseline-20261101",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-097",
+        "seq": 97,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "api-01",
+        "key": "network.ip_forward",
+        "value": 0,
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-baseline-20261101",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-098",
+        "seq": 98,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "api-01",
+        "key": "ssh.permit_root_login",
+        "value": "no",
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-baseline-20261101",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-099",
+        "seq": 99,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "api-01",
+        "key": "ssh.password_authentication",
+        "value": "no",
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-baseline-20261101",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-100",
+        "seq": 100,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "api-01",
+        "key": "tls.min_version",
+        "value": "TLSv1.3",
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-batch-20261203-tls-agent",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-101",
+        "seq": 101,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "api-01",
+        "key": "agent.version",
+        "value": "2.4.1",
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-batch-20261203-tls-agent",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-102",
+        "seq": 102,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "api-01",
+        "key": "nginx.worker_processes",
+        "value": "auto",
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-baseline-20261101",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-103",
+        "seq": 103,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "api-01",
+        "key": "nginx.worker_connections",
+        "value": 1024,
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-baseline-20261101",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-104",
+        "seq": 104,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "api-01",
+        "key": "logging.level",
+        "value": "info",
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-baseline-20261101",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-105",
+        "seq": 105,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "lb-01",
+        "key": "network.ip_forward",
+        "value": 0,
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-baseline-20261101",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-106",
+        "seq": 106,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "lb-01",
+        "key": "ssh.permit_root_login",
+        "value": "no",
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-baseline-20261101",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-107",
+        "seq": 107,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "lb-01",
+        "key": "ssh.password_authentication",
+        "value": "no",
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-baseline-20261101",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-108",
+        "seq": 108,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "lb-01",
+        "key": "tls.min_version",
+        "value": "TLSv1.3",
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-batch-20261203-tls-agent",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-109",
+        "seq": 109,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "lb-01",
+        "key": "agent.version",
+        "value": "2.4.1",
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-batch-20261203-tls-agent",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-110",
+        "seq": 110,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "lb-01",
+        "key": "nginx.worker_processes",
+        "value": "auto",
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-baseline-20261101",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-111",
+        "seq": 111,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "lb-01",
+        "key": "nginx.worker_connections",
+        "value": 1024,
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-baseline-20261101",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-112",
+        "seq": 112,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "lb-01",
+        "key": "logging.level",
+        "value": "info",
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-baseline-20261101",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-113",
+        "seq": 113,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "worker-01",
+        "key": "network.ip_forward",
+        "value": 0,
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-baseline-20261101",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-114",
+        "seq": 114,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "worker-01",
+        "key": "ssh.permit_root_login",
+        "value": "no",
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-baseline-20261101",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-115",
+        "seq": 115,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "worker-01",
+        "key": "ssh.password_authentication",
+        "value": "no",
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-baseline-20261101",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-116",
+        "seq": 116,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "worker-01",
+        "key": "tls.min_version",
+        "value": "TLSv1.3",
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-batch-20261203-tls-agent",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-117",
+        "seq": 117,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "worker-01",
+        "key": "agent.version",
+        "value": "2.4.1",
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-batch-20261203-tls-agent",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-118",
+        "seq": 118,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "worker-01",
+        "key": "nginx.worker_processes",
+        "value": "auto",
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-baseline-20261101",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-119",
+        "seq": 119,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "worker-01",
+        "key": "nginx.worker_connections",
+        "value": 1024,
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-baseline-20261101",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-120",
+        "seq": 120,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "worker-01",
+        "key": "logging.level",
+        "value": "info",
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-baseline-20261101",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-121",
+        "seq": 121,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "worker-02",
+        "key": "network.ip_forward",
+        "value": 0,
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-baseline-20261101",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-122",
+        "seq": 122,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "worker-02",
+        "key": "ssh.permit_root_login",
+        "value": "no",
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-baseline-20261101",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-123",
+        "seq": 123,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "worker-02",
+        "key": "ssh.password_authentication",
+        "value": "no",
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-baseline-20261101",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-124",
+        "seq": 124,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "worker-02",
+        "key": "tls.min_version",
+        "value": "TLSv1.3",
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-batch-20261203-tls-agent",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-125",
+        "seq": 125,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "worker-02",
+        "key": "agent.version",
+        "value": "2.4.1",
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-batch-20261203-tls-agent",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-126",
+        "seq": 126,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "worker-02",
+        "key": "nginx.worker_processes",
+        "value": "auto",
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-baseline-20261101",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-127",
+        "seq": 127,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "worker-02",
+        "key": "nginx.worker_connections",
+        "value": 1024,
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-baseline-20261101",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      },
+      {
+        "op_id": "grp-128",
+        "seq": 128,
+        "wave": 1,
+        "type": "set_config",
+        "strategy": "group_enforce",
+        "host_id": "worker-02",
+        "key": "logging.level",
+        "value": "info",
+        "source": "target_current",
+        "basis": {
+          "kind": "target_enforcement",
+          "target_revision_id": "rev-baseline-20261101",
+          "rule": "fleet_wide_unconditional_set"
+        }
+      }
+    ]
+  },
+  "evidence": {
+    "strategy": "evidence_driven",
+    "title": "按证据处理：仅纠正有证据的未授权偏离；缺失先补采；有效例外不触碰",
+    "as_of": "2026-12-04T09:00:00Z",
+    "batch_id": "BATCH-EVIDENCE-FIRST",
+    "policies": [
+      "仅对当前采样中“实测值与目标不一致且无有效例外覆盖”的键下发 set",
+      "采集缺失 / 采集失败只生成 recollect，不猜测、不盲写",
+      "有效例外（含授权值一致）覆盖的键不产生任何写操作",
+      "例外授权值与实测冲突时生成 review_exception，交人工裁决，不自动覆盖",
+      "到期例外不再保护偏离，按未授权偏离纠正",
+      "未来才生效的例外不保护当前偏离"
+    ],
+    "action_type_counts": {
+      "set_config": 8,
+      "review_exception": 1,
+      "recollect": 3
+    },
+    "operation_count": 12,
+    "operations": [
+      {
+        "op_id": "ev1-001",
+        "seq": 1,
+        "wave": 1,
+        "strategy": "evidence_driven",
+        "action_id": "act-web-02-set-nginx_worker_connections",
+        "type": "set_config",
+        "host_id": "web-02",
+        "key": "nginx.worker_connections",
+        "keys": [
+          "nginx.worker_connections"
+        ],
+        "target": 1024,
+        "observed": 512,
+        "reason_code": "DRIFT_NO_EXCEPTION",
+        "exception_id": null,
+        "evidence": [
+          {
+            "kind": "target",
+            "key": "nginx.worker_connections",
+            "target_value": 1024,
+            "revision_id": "rev-baseline-20261101",
+            "revision_effective_at": "2026-11-01T00:00:00Z",
+            "revision_title": "目标状态基线（2026-11 版）"
+          },
+          {
+            "kind": "sample",
+            "collected_at": "2026-12-04T08:30:53Z",
+            "sample_status": "ok",
+            "observed": 512
+          }
+        ],
+        "value": 1024
+      },
+      {
+        "op_id": "ev1-002",
+        "seq": 2,
+        "wave": 1,
+        "strategy": "evidence_driven",
+        "action_id": "act-web-04-set-logging_level",
+        "type": "set_config",
+        "host_id": "web-04",
+        "key": "logging.level",
+        "keys": [
+          "logging.level"
+        ],
+        "target": "info",
+        "observed": "debug",
+        "reason_code": "DRIFT_EXCEPTION_EXPIRED",
+        "exception_id": "EX-MAINT-058",
+        "evidence": [
+          {
+            "kind": "target",
+            "key": "logging.level",
+            "target_value": "info",
+            "revision_id": "rev-baseline-20261101",
+            "revision_effective_at": "2026-11-01T00:00:00Z",
+            "revision_title": "目标状态基线（2026-11 版）"
+          },
+          {
+            "kind": "sample",
+            "collected_at": "2026-12-04T08:34:40Z",
+            "sample_status": "ok",
+            "observed": "debug"
+          },
+          {
+            "kind": "exception_record",
+            "exception_id": "EX-MAINT-058",
+            "window": [
+              "2026-11-20T00:00:00Z",
+              "2026-11-27T23:59:00Z"
+            ],
+            "window_state": "expired",
+            "granted": {
+              "logging.level": "debug"
+            },
+            "note": "例外已到期，不再覆盖当前偏离"
+          }
+        ],
+        "value": "info"
+      },
+      {
+        "op_id": "ev1-003",
+        "seq": 3,
+        "wave": 1,
+        "strategy": "evidence_driven",
+        "action_id": "act-db-02-set-ssh_permit_root_login",
+        "type": "set_config",
+        "host_id": "db-02",
+        "key": "ssh.permit_root_login",
+        "keys": [
+          "ssh.permit_root_login"
+        ],
+        "target": "no",
+        "observed": "yes",
+        "reason_code": "DRIFT_EXCEPTION_EXPIRED",
+        "exception_id": "EX-MAINT-066",
+        "evidence": [
+          {
+            "kind": "target",
+            "key": "ssh.permit_root_login",
+            "target_value": "no",
+            "revision_id": "rev-baseline-20261101",
+            "revision_effective_at": "2026-11-01T00:00:00Z",
+            "revision_title": "目标状态基线（2026-11 版）"
+          },
+          {
+            "kind": "sample",
+            "collected_at": "2026-12-04T08:38:58Z",
+            "sample_status": "ok",
+            "observed": "yes"
+          },
+          {
+            "kind": "exception_record",
+            "exception_id": "EX-MAINT-066",
+            "window": [
+              "2026-11-24T00:00:00Z",
+              "2026-11-28T12:00:00Z"
+            ],
+            "window_state": "expired",
+            "granted": {
+              "ssh.permit_root_login": "yes"
+            },
+            "note": "例外已到期，不再覆盖当前偏离"
+          }
+        ],
+        "value": "no"
+      },
+      {
+        "op_id": "ev1-004",
+        "seq": 4,
+        "wave": 1,
+        "strategy": "evidence_driven",
+        "action_id": "act-db-03-review-tls_min_version",
+        "type": "review_exception",
+        "host_id": "db-03",
+        "key": "tls.min_version",
+        "keys": [
+          "tls.min_version"
+        ],
+        "target": null,
+        "observed": "TLSv1.0",
+        "reason_code": "EXCEPTION_GRANT_MISMATCH",
+        "exception_id": "EX-MAINT-075",
+        "evidence": [
+          {
+            "kind": "sample",
+            "collected_at": "2026-12-04T08:37:07Z",
+            "sample_status": "ok",
+            "observed": "TLSv1.0"
+          },
+          {
+            "kind": "exception_conflict",
+            "exception_id": "EX-MAINT-075",
+            "window": [
+              "2026-12-03T20:00:00Z",
+              "2026-12-06T20:00:00Z"
+            ],
+            "granted": {
+              "tls.min_version": "TLSv1.2"
+            },
+            "observed": "TLSv1.0",
+            "note": "有效例外的授权值与实测不一致；例外不能为该实际值背书，需人工复核，自动计划不得写入该键"
+          }
+        ]
+      },
+      {
+        "op_id": "ev1-005",
+        "seq": 5,
+        "wave": 1,
+        "strategy": "evidence_driven",
+        "action_id": "act-cache-01-set-logging_level",
+        "type": "set_config",
+        "host_id": "cache-01",
+        "key": "logging.level",
+        "keys": [
+          "logging.level"
+        ],
+        "target": "info",
+        "observed": "debug",
+        "reason_code": "DRIFT_NO_EXCEPTION",
+        "exception_id": null,
+        "evidence": [
+          {
+            "kind": "target",
+            "key": "logging.level",
+            "target_value": "info",
+            "revision_id": "rev-baseline-20261101",
+            "revision_effective_at": "2026-11-01T00:00:00Z",
+            "revision_title": "目标状态基线（2026-11 版）"
+          },
+          {
+            "kind": "sample",
+            "collected_at": "2026-12-04T08:52:20Z",
+            "sample_status": "partial",
+            "observed": "debug"
+          }
+        ],
+        "value": "info"
+      },
+      {
+        "op_id": "ev1-006",
+        "seq": 6,
+        "wave": 1,
+        "strategy": "evidence_driven",
+        "action_id": "act-cache-01-recollect-host",
+        "type": "recollect",
+        "host_id": "cache-01",
+        "key": null,
+        "keys": [
+          "agent.version"
+        ],
+        "target": null,
+        "observed": null,
+        "reason_code": "EVIDENCE_MISSING_KEY",
+        "exception_id": null,
+        "evidence": [
+          {
+            "kind": "collection_gap",
+            "sample_status": "partial",
+            "collected_at": "2026-12-04T08:52:20Z",
+            "missing_keys": [
+              "agent.version"
+            ],
+            "errors": [
+              {
+                "scope": "key",
+                "key": "agent.version",
+                "code": "KEY_READ_TIMEOUT",
+                "message": "读取 agent.version 超时（30s），该项未出现在采样中"
+              }
+            ]
+          },
+          {
+            "kind": "prior_sample",
+            "collected_at": "2026-12-03T08:31:00Z",
+            "observed": "2.3.0",
+            "last_known_drift": true,
+            "note": "当前采集缺失；历史采样仅为线索，不能据此认定配置已恢复"
+          }
+        ]
+      },
+      {
+        "op_id": "ev1-007",
+        "seq": 7,
+        "wave": 1,
+        "strategy": "evidence_driven",
+        "action_id": "act-cache-02-recollect-host",
+        "type": "recollect",
+        "host_id": "cache-02",
+        "key": null,
+        "keys": [
+          "network.ip_forward",
+          "ssh.permit_root_login",
+          "ssh.password_authentication",
+          "tls.min_version",
+          "agent.version",
+          "nginx.worker_processes",
+          "nginx.worker_connections",
+          "logging.level"
+        ],
+        "target": null,
+        "observed": null,
+        "reason_code": "COLLECTION_FAILED",
+        "exception_id": null,
+        "evidence": [
+          {
+            "kind": "collection_gap",
+            "sample_status": "failed",
+            "collected_at": "2026-12-04T08:54:03Z",
+            "missing_keys": [
+              "network.ip_forward",
+              "ssh.permit_root_login",
+              "ssh.password_authentication",
+              "tls.min_version",
+              "agent.version",
+              "nginx.worker_processes",
+              "nginx.worker_connections",
+              "logging.level"
+            ],
+            "errors": [
+              {
+                "scope": "host",
+                "key": null,
+                "code": "HOST_UNREACHABLE",
+                "message": "agent 端口 9100 连接被拒绝，整主机采集失败"
+              }
+            ]
+          },
+          {
+            "kind": "prior_sample",
+            "collected_at": "2026-12-03T08:31:00Z",
+            "observed": 1,
+            "last_known_drift": true,
+            "note": "当前采集缺失；历史采样仅为线索，不能据此认定配置已恢复"
+          },
+          {
+            "kind": "prior_sample",
+            "collected_at": "2026-12-03T08:31:00Z",
+            "observed": "no",
+            "last_known_drift": false,
+            "note": "当前采集缺失；历史采样仅为线索，不能据此认定配置已恢复"
+          },
+          {
+            "kind": "prior_sample",
+            "collected_at": "2026-12-03T08:31:00Z",
+            "observed": "yes",
+            "last_known_drift": true,
+            "note": "当前采集缺失；历史采样仅为线索，不能据此认定配置已恢复"
+          },
+          {
+            "kind": "prior_sample",
+            "collected_at": "2026-12-03T08:31:00Z",
+            "observed": "TLSv1.3",
+            "last_known_drift": false,
+            "note": "当前采集缺失；历史采样仅为线索，不能据此认定配置已恢复"
+          },
+          {
+            "kind": "prior_sample",
+            "collected_at": "2026-12-03T08:31:00Z",
+            "observed": "2.4.1",
+            "last_known_drift": false,
+            "note": "当前采集缺失；历史采样仅为线索，不能据此认定配置已恢复"
+          },
+          {
+            "kind": "prior_sample",
+            "collected_at": "2026-12-03T08:31:00Z",
+            "observed": "auto",
+            "last_known_drift": false,
+            "note": "当前采集缺失；历史采样仅为线索，不能据此认定配置已恢复"
+          },
+          {
+            "kind": "prior_sample",
+            "collected_at": "2026-12-03T08:31:00Z",
+            "observed": 1024,
+            "last_known_drift": false,
+            "note": "当前采集缺失；历史采样仅为线索，不能据此认定配置已恢复"
+          },
+          {
+            "kind": "prior_sample",
+            "collected_at": "2026-12-03T08:31:00Z",
+            "observed": "info",
+            "last_known_drift": false,
+            "note": "当前采集缺失；历史采样仅为线索，不能据此认定配置已恢复"
+          }
+        ]
+      },
+      {
+        "op_id": "ev1-008",
+        "seq": 8,
+        "wave": 1,
+        "strategy": "evidence_driven",
+        "action_id": "act-cache-03-recollect-host",
+        "type": "recollect",
+        "host_id": "cache-03",
+        "key": null,
+        "keys": [
+          "logging.level"
+        ],
+        "target": null,
+        "observed": null,
+        "reason_code": "EVIDENCE_MISSING_KEY",
+        "exception_id": null,
+        "evidence": [
+          {
+            "kind": "collection_gap",
+            "sample_status": "partial",
+            "collected_at": "2026-12-04T08:42:30Z",
+            "missing_keys": [
+              "logging.level"
+            ],
+            "errors": [
+              {
+                "scope": "key",
+                "key": "logging.level",
+                "code": "KEY_UNSUPPORTED",
+                "message": "当前采集器版本不支持 logging.level 的批量读取"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "op_id": "ev1-009",
+        "seq": 9,
+        "wave": 1,
+        "strategy": "evidence_driven",
+        "action_id": "act-mq-01-set-agent_version",
+        "type": "set_config",
+        "host_id": "mq-01",
+        "key": "agent.version",
+        "keys": [
+          "agent.version"
+        ],
+        "target": "2.4.1",
+        "observed": "2.4.0",
+        "reason_code": "DRIFT_NO_EXCEPTION",
+        "exception_id": null,
+        "evidence": [
+          {
+            "kind": "target",
+            "key": "agent.version",
+            "target_value": "2.4.1",
+            "revision_id": "rev-batch-20261203-tls-agent",
+            "revision_effective_at": "2026-12-03T00:00:00Z",
+            "revision_title": "批量修订：全站 TLS 最低版本升至 TLSv1.3、配置代理升至 2.4.1"
+          },
+          {
+            "kind": "sample",
+            "collected_at": "2026-12-04T08:48:51Z",
+            "sample_status": "ok",
+            "observed": "2.4.0"
+          }
+        ],
+        "value": "2.4.1"
+      },
+      {
+        "op_id": "ev1-010",
+        "seq": 10,
+        "wave": 1,
+        "strategy": "evidence_driven",
+        "action_id": "act-lb-01-set-nginx_worker_connections",
+        "type": "set_config",
+        "host_id": "lb-01",
+        "key": "nginx.worker_connections",
+        "keys": [
+          "nginx.worker_connections"
+        ],
+        "target": 1024,
+        "observed": 2048,
+        "reason_code": "DRIFT_EXCEPTION_NOT_YET_ACTIVE",
+        "exception_id": "EX-MAINT-080",
+        "evidence": [
+          {
+            "kind": "target",
+            "key": "nginx.worker_connections",
+            "target_value": 1024,
+            "revision_id": "rev-baseline-20261101",
+            "revision_effective_at": "2026-11-01T00:00:00Z",
+            "revision_title": "目标状态基线（2026-11 版）"
+          },
+          {
+            "kind": "sample",
+            "collected_at": "2026-12-04T08:59:57Z",
+            "sample_status": "ok",
+            "observed": 2048
+          },
+          {
+            "kind": "exception_record",
+            "exception_id": "EX-MAINT-080",
+            "window": [
+              "2026-12-10T00:00:00Z",
+              "2026-12-11T00:00:00Z"
+            ],
+            "window_state": "pending",
+            "granted": {
+              "nginx.worker_connections": 2048
+            },
+            "note": "例外尚未生效，当前偏离不受保护"
+          }
+        ],
+        "value": 1024
+      },
+      {
+        "op_id": "ev1-011",
+        "seq": 11,
+        "wave": 1,
+        "strategy": "evidence_driven",
+        "action_id": "act-worker-01-set-ssh_permit_root_login",
+        "type": "set_config",
+        "host_id": "worker-01",
+        "key": "ssh.permit_root_login",
+        "keys": [
+          "ssh.permit_root_login"
+        ],
+        "target": "no",
+        "observed": "yes",
+        "reason_code": "DRIFT_NO_EXCEPTION",
+        "exception_id": null,
+        "evidence": [
+          {
+            "kind": "target",
+            "key": "ssh.permit_root_login",
+            "target_value": "no",
+            "revision_id": "rev-baseline-20261101",
+            "revision_effective_at": "2026-11-01T00:00:00Z",
+            "revision_title": "目标状态基线（2026-11 版）"
+          },
+          {
+            "kind": "sample",
+            "collected_at": "2026-12-04T08:50:04Z",
+            "sample_status": "ok",
+            "observed": "yes"
+          }
+        ],
+        "value": "no"
+      },
+      {
+        "op_id": "ev1-012",
+        "seq": 12,
+        "wave": 1,
+        "strategy": "evidence_driven",
+        "action_id": "act-worker-01-set-nginx_worker_connections",
+        "type": "set_config",
+        "host_id": "worker-01",
+        "key": "nginx.worker_connections",
+        "keys": [
+          "nginx.worker_connections"
+        ],
+        "target": 1024,
+        "observed": 2048,
+        "reason_code": "DRIFT_NO_EXCEPTION",
+        "exception_id": null,
+        "evidence": [
+          {
+            "kind": "target",
+            "key": "nginx.worker_connections",
+            "target_value": 1024,
+            "revision_id": "rev-baseline-20261101",
+            "revision_effective_at": "2026-11-01T00:00:00Z",
+            "revision_title": "目标状态基线（2026-11 版）"
+          },
+          {
+            "kind": "sample",
+            "collected_at": "2026-12-04T08:50:04Z",
+            "sample_status": "ok",
+            "observed": 2048
+          }
+        ],
+        "value": 1024
+      }
+    ]
+  }
+}

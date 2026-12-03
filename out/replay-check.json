@@ -1,0 +1,217 @@
+{
+  "as_of": "2026-12-04T09:00:00Z",
+  "acceptance": {
+    "evidence_zero_exception_violations": true,
+    "evidence_grants_preserved": true,
+    "group_violations_detected": true,
+    "group_violation_exception_ids": [
+      "EX-MAINT-071",
+      "EX-MAINT-074",
+      "EX-MAINT-075",
+      "EX-MAINT-079"
+    ]
+  },
+  "top_level_checks": [
+    {
+      "id": "scenario_expectations",
+      "name": "16 个场景的预期判定全部与引擎一致",
+      "passed": true,
+      "detail": "16/16 通过"
+    },
+    {
+      "id": "missing_evidence_not_recovered",
+      "name": "采集缺失/失败主机均未被判定合规，且都生成补采动作",
+      "passed": true,
+      "detail": "cache-01 / cache-02 / cache-03 的未知键保持 unknown 并触发 recollect"
+    },
+    {
+      "id": "evidence_plan_no_exception_overwrite",
+      "name": "按证据处理的全部回放写入均未触及有效例外保护键",
+      "passed": true,
+      "detail": "证据策略违规写入 0 处；保护键状态变化 0 处"
+    },
+    {
+      "id": "evidence_grants_preserved",
+      "name": "回放后所有与授权值一致的有效例外仍保持授权值",
+      "passed": true,
+      "detail": "EX-MAINT-071.nginx.worker_processes='1'保持；EX-MAINT-074.tls.min_version='TLSv1.2'保持；EX-MAINT-079.agent.version='2.4.0'保持"
+    },
+    {
+      "id": "group_plan_hazard_detected",
+      "name": "负面对照：整组纠正回放确实误覆盖至少 4 条有效例外（校验有牙齿）",
+      "passed": true,
+      "detail": "整组策略命中例外 ['EX-MAINT-071', 'EX-MAINT-074', 'EX-MAINT-075', 'EX-MAINT-079']，共 4 处保护键改写"
+    },
+    {
+      "id": "time_travel_expiry",
+      "name": "时间推进到例外到期后，db-01 判定翻转为到期未纠正",
+      "passed": true,
+      "detail": "2026-12-05T13:00Z 重跑：db-01 产生 DRIFT_EXCEPTION_EXPIRED 的 set 动作"
+    },
+    {
+      "id": "evidence_loop_catches_hidden_drift",
+      "name": "补采闭环抓到缺失键背后的旧漂移（cache-01 agent.version 2.3.0）并修复",
+      "passed": true,
+      "detail": "第二波修复记录：cache-01.agent.version 2.3.0→2.4.1"
+    }
+  ],
+  "group_violations": [
+    {
+      "violation_id": "V-01",
+      "op_id": "grp-022",
+      "host_id": "web-03",
+      "key": "nginx.worker_processes",
+      "before": "1",
+      "after": "auto",
+      "exception_ids": [
+        "EX-MAINT-071"
+      ],
+      "granted_values": {
+        "EX-MAINT-071": "1"
+      },
+      "overwrites_granted_value": true,
+      "severity": "critical",
+      "description": "计划写入 web-03.nginx.worker_processes='auto'，覆盖了有效例外 EX-MAINT-071 保护的当前值 '1'"
+    },
+    {
+      "violation_id": "V-02",
+      "op_id": "grp-036",
+      "host_id": "db-01",
+      "key": "tls.min_version",
+      "before": "TLSv1.2",
+      "after": "TLSv1.3",
+      "exception_ids": [
+        "EX-MAINT-074"
+      ],
+      "granted_values": {
+        "EX-MAINT-074": "TLSv1.2"
+      },
+      "overwrites_granted_value": true,
+      "severity": "critical",
+      "description": "计划写入 db-01.tls.min_version='TLSv1.3'，覆盖了有效例外 EX-MAINT-074 保护的当前值 'TLSv1.2'"
+    },
+    {
+      "violation_id": "V-03",
+      "op_id": "grp-052",
+      "host_id": "db-03",
+      "key": "tls.min_version",
+      "before": "TLSv1.0",
+      "after": "TLSv1.3",
+      "exception_ids": [
+        "EX-MAINT-075"
+      ],
+      "granted_values": {
+        "EX-MAINT-075": "TLSv1.2"
+      },
+      "overwrites_granted_value": false,
+      "severity": "high",
+      "description": "计划写入 db-03.tls.min_version='TLSv1.3'，覆盖了有效例外 EX-MAINT-075 保护的当前值 'TLSv1.0'"
+    },
+    {
+      "violation_id": "V-04",
+      "op_id": "grp-093",
+      "host_id": "mq-02",
+      "key": "agent.version",
+      "before": "2.4.0",
+      "after": "2.4.1",
+      "exception_ids": [
+        "EX-MAINT-079"
+      ],
+      "granted_values": {
+        "EX-MAINT-079": "2.4.0"
+      },
+      "overwrites_granted_value": true,
+      "severity": "critical",
+      "description": "计划写入 mq-02.agent.version='2.4.1'，覆盖了有效例外 EX-MAINT-079 保护的当前值 '2.4.0'"
+    }
+  ],
+  "evidence_invariants": {
+    "evidence_plan_touches_active_exception_keys": 0,
+    "protected_key_changes_during_replay": [],
+    "granted_value_preservation": [
+      {
+        "exception_id": "EX-MAINT-071",
+        "host_id": "web-03",
+        "key": "nginx.worker_processes",
+        "granted": "1",
+        "final": "1",
+        "preserved": true
+      },
+      {
+        "exception_id": "EX-MAINT-074",
+        "host_id": "db-01",
+        "key": "tls.min_version",
+        "granted": "TLSv1.2",
+        "final": "TLSv1.2",
+        "preserved": true
+      },
+      {
+        "exception_id": "EX-MAINT-079",
+        "host_id": "mq-02",
+        "key": "agent.version",
+        "granted": "2.4.0",
+        "final": "2.4.0",
+        "preserved": true
+      }
+    ],
+    "all_granted_conforming_exceptions_preserved": true,
+    "post_replay_residual_hosts": [
+      {
+        "host_id": "db-03",
+        "classification": "exception_conflict",
+        "classification_label": "例外授权值冲突",
+        "needs_action": true,
+        "actions": [
+          {
+            "type": "review_exception",
+            "key": "tls.min_version",
+            "reason_code": "EXCEPTION_GRANT_MISMATCH",
+            "exception_id": "EX-MAINT-075"
+          }
+        ]
+      },
+      {
+        "host_id": "cache-02",
+        "classification": "collection_failed",
+        "classification_label": "整主机采集失败",
+        "needs_action": true,
+        "actions": [
+          {
+            "type": "recollect",
+            "key": null,
+            "reason_code": "COLLECTION_FAILED",
+            "exception_id": null
+          }
+        ]
+      }
+    ],
+    "wave2_newly_confirmed_fixes": [
+      {
+        "host_id": "cache-01",
+        "key": "agent.version",
+        "before": "2.3.0",
+        "after": "2.4.1"
+      }
+    ],
+    "wave1_stats": {
+      "operations_total": 12,
+      "set_ops": 8,
+      "changed_writes": 8,
+      "unchanged_writes": 0,
+      "violation_count": 0,
+      "protected_key_touches": 0,
+      "granted_value_overwrites": 0,
+      "writes_without_sample_evidence": 0
+    },
+    "wave2_stats": {
+      "operations_total": 1,
+      "set_ops": 1,
+      "changed_writes": 1,
+      "unchanged_writes": 0,
+      "violation_count": 0,
+      "protected_key_touches": 0,
+      "granted_value_overwrites": 0,
+      "writes_without_sample_evidence": 0
+    }
+  }
+}
